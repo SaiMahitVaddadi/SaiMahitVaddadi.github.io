@@ -6,8 +6,11 @@ exclude:
   - scripts
   - dist
   - README.md
+  - DESIGN.md
   - requirements.txt
   - .site-generated
+  - docs
+  - canvas_sync.md
 include:
   - _headers
   - _redirects
