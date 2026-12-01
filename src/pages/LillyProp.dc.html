@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LillyPROP / openPROP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center" data-t="LillyProp.001">
+        <a href="Main.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="Cv.dc.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="About.dc.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="Consulting.dc.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="MorphogenHome.dc.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+      <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="Glyph: a model registry serving six modality tokens" style="flex: none">
+        <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linejoin="round"><rect x="34" y="40" width="52" height="30" rx="4"/><path d="M34 50h52M34 60h52"/></g>
+        <g class="m-pulse" fill="#F6B84D"><circle cx="18" cy="26" r="4"/><circle cx="42" cy="18" r="4"/><circle cx="66" cy="18" r="4"/><circle cx="90" cy="26" r="4"/><circle cx="30" cy="86" r="4"/><circle cx="90" cy="86" r="4"/></g>
+        <g fill="none" stroke="#9BB0AF" stroke-width="1.2"><path d="M20 30 40 40M44 22 52 40M66 22 70 40M88 30 80 40M34 82 48 70M88 82 74 70"/></g>
+        <text x="60" y="56" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#122323">registry</text>
+      </svg>
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px" data-t="LillyProp.002"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Industry 2024–present · client work at Eli Lilly</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em" data-t="LillyProp.003">LillyPROP</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5" data-t="LillyProp.004">A registry-driven property-prediction framework spanning six molecular modalities, with the validation machinery that decides whether a prediction should be trusted.</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="LillyProp.005"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">in development</span> · manuscript in preparation · GNNs · language models · uncertainty</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px" data-t="LillyProp.006">
+          <a href="ModelGateway.dc.html" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">Related: Model Gateway</a>
+        </div>
+      </div>
+    </div>
+
+    <aside style="margin-top: 48px; border: 1px dashed #AF7100; border-radius: 6px; background: #FBEFD6; padding: 18px 22px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #915B00" data-t="LillyProp.007">Dev only · not published</p>
+      <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55" data-t="LillyProp.008">This page describes current, unpublished client work. The manuscript is in preparation for an ACS journal, and an open release as <b>openPROP</b> is planned with OpenADMET. Until both are out, this page stays in the dev build and off github.io. Anything here beyond what eventually appears in the paper belongs to the client.</p>
+    </aside>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif" data-t="LillyProp.009">6</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F" data-t="LillyProp.010">Modalities under one registry: small molecules, peptides, proteins, antibodies, nucleic acids and conjugates</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif" data-t="LillyProp.011">70%</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F" data-t="LillyProp.012">Reduction in model development time after training was automated into one pipeline and CLI</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif" data-t="LillyProp.013">Top 10</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F" data-t="LillyProp.014">Placement on Therapeutics Data Commons tasks</p></div>
+    </div>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start" data-t="LillyProp.015"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The project</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em" data-t="LillyProp.016">One framework, many modalities</h2>
+        <p style="margin: 0 0 16px" data-t="LillyProp.017">Property prediction in a large pharma company is not one problem. Small molecules, peptides, proteins, antibodies, nucleic acids and conjugates each have their own representations, their own assays and, historically, their own one-off models built by whoever needed them. That makes results hard to compare, hard to reproduce and hard to trust.</p>
+        <p style="margin: 0 0 16px" data-t="LillyProp.018">LillyPROP is the framework that pulls those together: a registry of graph neural network and language-model predictors, trained through a shared pipeline, validated by a shared set of checks, and served through <a href="ModelGateway.dc.html">Model Gateway</a> to the scientists and design tools that actually use them.</p>
+        <p style="margin: 0 0 16px" data-t="LillyProp.019"><b>My part.</b> I develop the framework, set technical direction and make build-versus-buy calls for it. Concretely: the multi-task and multi-objective training setup, the temporal and leakage-aware splitting, the uncertainty and validation layer, the automated training pipeline and CLI, and the collaboration with Lilly’s TuneLab on multi-task learning, splitting, influence analysis and conformal uncertainty.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start" data-t="LillyProp.020"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em" data-t="LillyProp.021">How it is built</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.022">Registry-driven models</h3>
+        <p style="margin: 0 0 16px" data-t="LillyProp.023">Every model is a registry entry rather than a script: its modality, architecture, data version, split and evaluation are declared once, so a model can be rebuilt, compared against its predecessors, and re-run automatically when its data, code or dependencies change. Architectures span graph neural networks and language models, including protein and antibody language models.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.024">Training</h3>
+        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px" data-t="LillyProp.025"><b>Multi-task learning</b> across assays that share underlying chemistry, so sparse endpoints borrow strength from dense ones.</li><li style="margin: 0 0 10px" data-t="LillyProp.026"><b>Temporal and leakage-aware splits.</b> Random splits flatter a model that will be used on next quarter’s compounds. Split dates are chosen by multi-objective optimisation, taking a point on the Pareto front between how much training data a split leaves and how honest the resulting estimate is.</li><li style="margin: 0 0 10px" data-t="LillyProp.027"><b>One pipeline for everything.</b> Hyperparameter search (Ray, Optuna), ensemble and K-fold training and evaluation inference were consolidated into a single automated pipeline and CLI on PyTorch Lightning, with distributed training; most datasets now finish inside a day.</li><li style="margin: 0 0 10px" data-t="LillyProp.028"><b>Scheduled retraining.</b> Triggers re-run a model when its data, code or version changes, with CI and staged releases.</li></ul>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.029">Validation, which is the point</h3>
+        <p style="margin: 0 0 16px" data-t="LillyProp.030">A property model that is confidently wrong on the compounds a chemist cares about is worse than no model. Every LillyPROP model carries:</p>
+        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px" data-t="LillyProp.031"><b>Out-of-distribution detection</b>, voting across several methods so a flag does not depend on one detector’s quirks.</li><li style="margin: 0 0 10px" data-t="LillyProp.032"><b>Conformal prediction</b> for calibrated intervals rather than bare point estimates.</li><li style="margin: 0 0 10px" data-t="LillyProp.033"><b>Influence analysis</b>, to see which training examples a given prediction leans on.</li><li style="margin: 0 0 10px" data-t="LillyProp.034"><b>Domain-of-applicability</b> checks, and input sanity checks such as whether a submitted antibody sequence is a variable region or a full antibody.</li></ul>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start" data-t="LillyProp.035"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em" data-t="LillyProp.036">What it has shown</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.037">Accuracy</h3>
+        <p style="margin: 0 0 16px" data-t="LillyProp.038">The framework reaches top-10 placement on Therapeutics Data Commons tasks, which is the public benchmark closest to what it is actually used for.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.039">Validation catches real problems</h3>
+        <p style="margin: 0 0 16px" data-t="LillyProp.040">The validation layer earns its place by finding things that accuracy metrics hide. On a recent release, a handful of the highest-value assay results were out-of-distribution but <em>not</em> flagged as uncertain by the models themselves: exactly the failure mode that matters in hit-finding, where the valuable results are rare outliers rather than the bulk of the distribution. Separately, the pipeline’s own checks caught models whose cross-validation folds had collapsed; that release was rolled back and re-run rather than shipped.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.041">Throughput</h3>
+        <p style="margin: 0 0 16px" data-t="LillyProp.042">Automating training cut model development time by about 70% and manual run time several-fold. A full retraining of eleven models ran across more than a hundred GPUs over a single weekend. On-premises deployment through BioNova, with the software engineering team, sped environment setup roughly tenfold using mamba and uv.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif" data-t="LillyProp.043">Reach</h3>
+        <p style="margin: 0 0 16px" data-t="LillyProp.044">Models from the framework are served to thousands of scientists through <a href="ModelGateway.dc.html">Model Gateway</a>, feeding virtual-screening and generative-design pipelines, molecular design suites and LLM agents.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start" data-t="LillyProp.045"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>What comes next</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em" data-t="LillyProp.046">openPROP</h2>
+        <p style="margin: 0 0 16px" data-t="LillyProp.047">The framework is slated for an ACS journal, and the plan is an open release as <b>openPROP</b>, hosted in collaboration with OpenADMET. That matters more than the paper: the validation machinery here (leakage-aware splits, voted out-of-distribution detection, conformal intervals, influence analysis) is the part the wider field most often leaves out, and it is the part that generalises beyond any one company’s assays.</p>
+        <p style="margin: 0 0 16px" data-t="LillyProp.048">It is also the industrial counterpart of a thread that runs through my academic work. The <a href="Egat.dc.html">reaction paper</a> found that a model can hit a dataset’s error floor and still fail on anything outside its training distribution; the <a href="EgatMolecules.dc.html">molecules work</a> found that error and uncertainty track local data density. LillyPROP is what it looks like to take those findings seriously in a setting where someone acts on the prediction.</p>
+      </div>
+    </section>
+
+    <p style="margin: 64px 0 0" data-t="LillyProp.049"><a href="Main.dc.html" style="font-size: 16px">← All projects</a></p>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none" data-t="LillyProp.050">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F" data-t="LillyProp.051">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start" data-t="LillyProp.052">
+        <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="LillyProp.053">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2250}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

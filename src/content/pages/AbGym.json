@@ -1,0 +1,246 @@
+{
+ "page": "AbGym",
+ "route": "/projects/abgym/",
+ "blocks": [
+  {
+   "key": "AbGym.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "AbGym.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2025–present · client work at Eli Lilly"
+  },
+  {
+   "key": "AbGym.003",
+   "where": "h1 · AbGym",
+   "text": "AbGym"
+  },
+  {
+   "key": "AbGym.004",
+   "where": "p · AbGym",
+   "text": "A zero-shot benchmark for antibodies: can a protein language model rank developability before it is fine-tuned on a single assay point?"
+  },
+  {
+   "key": "AbGym.005",
+   "where": "p · AbGym",
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">in preparation</span> · ML conference paper · protein language models · benchmarks"
+  },
+  {
+   "key": "AbGym.006",
+   "where": "div · AbGym",
+   "text": "\n          <a href=\"LillyProp.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Related: LillyPROP</a>\n        "
+  },
+  {
+   "key": "AbGym.007",
+   "where": "p · AbGym",
+   "text": "Dev only · not published"
+  },
+  {
+   "key": "AbGym.008",
+   "where": "p · AbGym",
+   "text": "This page describes current, unpublished client work; the conference paper is in preparation. It stays in the dev build and off github.io until that is out, and the numbers here are internal."
+  },
+  {
+   "key": "AbGym.009",
+   "where": "p · AbGym",
+   "text": "0"
+  },
+  {
+   "key": "AbGym.010",
+   "where": "p · AbGym",
+   "text": "Assay points a model sees before it is scored: that is the whole premise"
+  },
+  {
+   "key": "AbGym.011",
+   "where": "p · AbGym",
+   "text": "4 <span style=\"font-size: 20px\">families</span>"
+  },
+  {
+   "key": "AbGym.012",
+   "where": "p · AbGym",
+   "text": "Encoders, decoders, T5-style models and structure-based models, scored on the same tasks"
+  },
+  {
+   "key": "AbGym.013",
+   "where": "p · AbGym",
+   "text": "~40%"
+  },
+  {
+   "key": "AbGym.014",
+   "where": "p · AbGym",
+   "text": "Spearman improvement from a trained prediction head over zero-shot scoring on internal data"
+  },
+  {
+   "key": "AbGym.015",
+   "where": "p · AbGym",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
+  },
+  {
+   "key": "AbGym.016",
+   "where": "h2 · Scoring antibodies before you have data",
+   "text": "Scoring antibodies before you have data"
+  },
+  {
+   "key": "AbGym.017",
+   "where": "p · Scoring antibodies before you have data",
+   "text": "Antibody programmes generate assay data slowly and expensively, and the decisions that matter most come early, when there is least data. Protein language models are supposed to help here: having learned the statistics of natural sequences, they should already encode something about whether a sequence will express, stay soluble, or aggregate — before anyone fine-tunes them."
+  },
+  {
+   "key": "AbGym.018",
+   "where": "p · Scoring antibodies before you have data",
+   "text": "Whether they actually do is an empirical question that the literature answers inconsistently, partly because every paper scores a different model on a different set of properties with a different definition of \"zero-shot\". AbGym is the benchmark that makes those comparable: the same antibody developability tasks, the same scoring protocol, across model families that are rarely evaluated side by side."
+  },
+  {
+   "key": "AbGym.019",
+   "where": "p · Scoring antibodies before you have data",
+   "text": "<b>My part.</b> I built the zero-shot scoring workflow and the evaluation harness, and ran the comparison."
+  },
+  {
+   "key": "AbGym.020",
+   "where": "p · Scoring antibodies before you have data",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
+  },
+  {
+   "key": "AbGym.021",
+   "where": "h2 · How the benchmark works",
+   "text": "How the benchmark works"
+  },
+  {
+   "key": "AbGym.022",
+   "where": "h3 · What is being scored",
+   "text": "What is being scored"
+  },
+  {
+   "key": "AbGym.023",
+   "where": "p · What is being scored",
+   "text": "Antibody developability properties — the behaviours that decide whether a candidate survives to manufacturing — framed as regression tasks so that models are judged on how well they <em>rank</em> candidates, not on a classification threshold someone picked."
+  },
+  {
+   "key": "AbGym.024",
+   "where": "h3 · What is being compared",
+   "text": "What is being compared"
+  },
+  {
+   "key": "AbGym.025",
+   "where": "li · What is being compared",
+   "text": "<b>Encoder models</b>, scored by pseudo-likelihood over the sequence."
+  },
+  {
+   "key": "AbGym.026",
+   "where": "li · What is being compared",
+   "text": "<b>Decoder models</b>, scored by sequence likelihood."
+  },
+  {
+   "key": "AbGym.027",
+   "where": "li · What is being compared",
+   "text": "<b>T5-style encoder-decoder models.</b>"
+  },
+  {
+   "key": "AbGym.028",
+   "where": "li · What is being compared",
+   "text": "<b>Structure-based models</b> such as ProteinMPNN, which score a sequence against a fold rather than against sequence statistics alone."
+  },
+  {
+   "key": "AbGym.029",
+   "where": "p · What is being compared",
+   "text": "Putting these in one harness is most of the work: each family has its own natural notion of \"how likely is this sequence\", and a benchmark is only meaningful if those are normalised into something comparable."
+  },
+  {
+   "key": "AbGym.030",
+   "where": "h3 · The fine-tuned reference point",
+   "text": "The fine-tuned reference point"
+  },
+  {
+   "key": "AbGym.031",
+   "where": "p · The fine-tuned reference point",
+   "text": "Zero-shot scores are only interesting relative to what the same backbone achieves once it has seen data. For that, AbGym is run alongside <b>abllama</b>, a LLaMA-backbone model that takes both sequence and structure inputs, fine-tuned through the LillyPROP workflow with Weights & Biases tracking, and evaluated on both zero-shot and fine-tuned regression and classification."
+  },
+  {
+   "key": "AbGym.032",
+   "where": "p · The fine-tuned reference point",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
+  },
+  {
+   "key": "AbGym.033",
+   "where": "h2 · What we are finding",
+   "text": "What we are finding"
+  },
+  {
+   "key": "AbGym.034",
+   "where": "h3 · Fine-tuning still wins, by a knowable margin",
+   "text": "Fine-tuning still wins, by a knowable margin"
+  },
+  {
+   "key": "AbGym.035",
+   "where": "p · Fine-tuning still wins, by a knowable margin",
+   "text": "On internal data, abllama’s trained prediction head improves Spearman correlation by roughly 40% over zero-shot scoring of the same backbone. That number is the useful output of the comparison: it is the price of having no assay data, and it tells a programme how much a first batch of measurements is worth."
+  },
+  {
+   "key": "AbGym.036",
+   "where": "h3 · Parameter-efficient fine-tuning did not help",
+   "text": "Parameter-efficient fine-tuning did not help"
+  },
+  {
+   "key": "AbGym.037",
+   "where": "p · Parameter-efficient fine-tuning did not help",
+   "text": "Tested against full fine-tuning on these tasks, parameter-efficient methods gave no real gain, so the production path uses full fine-tuning. A negative result, but one worth publishing — the assumption usually runs the other way."
+  },
+  {
+   "key": "AbGym.038",
+   "where": "h3 · Related: folding models",
+   "text": "Related: folding models"
+  },
+  {
+   "key": "AbGym.039",
+   "where": "p · Related: folding models",
+   "text": "Running alongside this is a benchmark of folding models for antibody-antigen binding, which asks a neighbouring question: how far can a predicted structure be trusted when the decision depends on an interface."
+  },
+  {
+   "key": "AbGym.040",
+   "where": "p · Related: folding models",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>What comes next"
+  },
+  {
+   "key": "AbGym.041",
+   "where": "h2 · Publication",
+   "text": "Publication"
+  },
+  {
+   "key": "AbGym.042",
+   "where": "p · Publication",
+   "text": "AbGym is headed for an ML conference, with the paper in preparation. The benchmark is the deliverable: a zero-shot evaluation that other groups can run against their own models and their own antibody data, so that \"the language model already knows\" stops being an assertion and becomes a measurement."
+  },
+  {
+   "key": "AbGym.043",
+   "where": "p · Publication",
+   "text": "The framing is the same one behind my <a href=\"Egat.dc.html\">reaction work</a> and <a href=\"EgatMolecules.dc.html\">molecule work</a>: the interesting number is rarely the headline accuracy, it is what the model does when it is outside what it was trained on."
+  },
+  {
+   "key": "AbGym.044",
+   "where": "p · Publication",
+   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+  },
+  {
+   "key": "AbGym.045",
+   "where": "a · Publication",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "AbGym.046",
+   "where": "p · Publication",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "AbGym.047",
+   "where": "div · Publication",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "AbGym.048",
+   "where": "div · Publication",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

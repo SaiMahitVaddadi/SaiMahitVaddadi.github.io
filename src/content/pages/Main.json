@@ -20,7 +20,7 @@
   {
    "key": "Main.004",
    "where": "p · Things I’ve built and measured",
-   "text": "Six projects, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly, and a viewer that’s still being built."
+   "text": "<span data-dev-only>Eight projects</span><span data-prod-only>Six projects</span>, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly<span data-dev-only> and the framework and benchmarks behind them</span>, and a viewer that’s still being built."
   },
   {
    "key": "Main.005",
