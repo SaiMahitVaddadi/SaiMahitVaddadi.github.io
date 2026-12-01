@@ -65,7 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/deploy_prod.py
-          git add -A -- . ':!dist'
+          git add -A .   # dist/ is in .gitignore, so it stays out
           if git diff --cached --quiet; then echo "prod unchanged"; else
             git commit -m "build: prod from ${GITHUB_SHA::7} [skip ci]"
             git push origin HEAD:main
