@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Schedule a discovery call</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0F1D1D}
+a{color:#5FD8CC}a:hover{color:#E3F0F0}
+@keyframes cSpin{to{transform:rotate(360deg)}}
+@keyframes cDash{to{stroke-dashoffset:-48}}
+@keyframes cRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes cBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.c-spin{transform-box:view-box;transform-origin:center;animation:cSpin 80s linear infinite}
+.c-flow{stroke-dasharray:10 8;animation:cDash 2.2s linear infinite}
+.c-rise{animation:cRise .8s ease-out both}
+.c-rise2{animation:cRise .8s .15s ease-out both}
+.c-rise3{animation:cRise .8s .3s ease-out both}
+.c-pulse{animation:cPulse 2.4s ease-in-out infinite}
+.c-bob{transform-box:fill-box;transform-origin:center;animation:cBob 4.5s ease-in-out infinite}
+.c-grow{transform-origin:left center;animation:cGrow 1.2s ease-out both}
+.c-card{transition:transform .25s ease,border-color .25s ease}
+.c-card:hover{transform:translateY(-3px);border-color:#F6B84D!important}
+@media (prefers-reduced-motion: reduce){.c-spin,.c-flow,.c-rise,.c-rise2,.c-rise3,.c-pulse,.c-bob,.c-grow{animation:none!important}.c-card{transition:none}}
+</style>
+</helmet>
+<div style="background: #0F1D1D; color: #E3F0F0; font-family: 'STIX Two Text', Georgia, serif; min-height: 1900px">
+  <div style="background: #F6B84D; color: #0A1919">
+    <p style="max-width: 1180px; margin: 0 auto; padding: 10px 32px; font: 500 13px 'IBM Plex Mono', monospace; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center"><span>Draft · visible only in your development build.</span><a href="ConsultPublic.dc.html" style="color: #0A1919; font-weight: 600">Visitors see “Under construction” →</a></p>
+  </div>
+  <header style="border-bottom: 1px solid #2B4242">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 32px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+      <a href="Home.dc.html" style="font: 500 13px 'IBM Plex Mono', monospace; color: #A9BDBD; text-decoration: none">← Portfolio</a>
+      <a href="ConsultHub.dc.html" style="font: 760 19px 'Bricolage Grotesque', sans-serif; color: #E3F0F0; text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#F6B84D" stroke-width="1.8"/></svg>Vaddadi.ai</a>
+    </div>
+    <nav aria-label="Consulting" style="max-width: 1180px; margin: 0 auto; padding: 6px 32px 0; display: flex; gap: 22px; overflow-x: auto; font: 600 14.5px 'Bricolage Grotesque', sans-serif"><a href="ConsultHub.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">Overview</a><a href="ConsultStrategy.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">Strategy</a><a href="ConsultSchedule.dc.html" style="color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap" aria-current="page">Schedule</a><a href="ConsultProjects.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">Projects</a><a href="ConsultNews.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">News</a><a href="ConsultSkills.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">Skills Hub</a><a href="ConsultMcp.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">MCP Hub</a><a href="ConsultAgents.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">Agents Hub</a><a href="ConsultContact.dc.html" style="color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap">Contact</a></nav>
+  </header>
+  <main style="max-width: 1180px; margin: 0 auto; padding: 72px 32px 96px">
+    <p class="c-rise" style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #F6B84D; letter-spacing: .08em; display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 22px; height: 2px; background: #F6B84D"></span>03 — SCHEDULE</p>
+    <h1 class="c-rise2" style="margin: 12px 0 18px; font: 760 clamp(40px, 5.6vw, 72px)/1.0 'Bricolage Grotesque', sans-serif; letter-spacing: -0.035em; color: #E3F0F0">Book a call.</h1>
+    <p class="c-rise3" style="margin: 0; font-size: 20px; line-height: 1.55; color: #E3F0F0; max-width: 680px">A 30-minute discovery call to understand your situation and whether I can help. No sales pitch. We talk through where you are, what you want to build, and what the realistic path looks like.</p>
+    <section style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px">
+      <div>
+        <p style="margin: 0 0 6px; font: 500 12.5px 'IBM Plex Mono', monospace; color: #5FD8CC">01 · PICK A TIME</p><h2 style="margin: 0 0 14px; font: 720 34px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; color: #E3F0F0">Discovery Call — 30 min</h2>
+        <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.6; color: #A9BDBD; max-width: 680px">Calls are via Google Meet. After booking you&#x27;ll receive a confirmation with the link. All times are Eastern.</p>
+        <p style="margin: 18px 0 0; font-size: 16px">Prefer email? <a href="ConsultContact.dc.html">Contact me directly →</a></p>
+      </div>
+      <div style="background: #152A2A; border: 1px dashed #F6B84D; border-radius: 14px; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center">
+        <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="14" width="52" height="46" rx="6" fill="none" stroke="#F6B84D" stroke-width="2"/><path d="M10 26h52M24 8v12M48 8v12" stroke="#F6B84D" stroke-width="2" stroke-linecap="round"/><circle class="c-pulse" cx="36" cy="43" r="6" fill="#5FD8CC"/></svg>
+        <p style="margin: 0; font: 600 17px 'Bricolage Grotesque', sans-serif">Cal.com booking embed</p>
+        <p style="margin: 0; font: 400 13.5px 'IBM Plex Mono', monospace; color: #A9BDBD">cal.com/mahit/discovery · live availability loads here<br>(overridable with PUBLIC_CAL_URL at build time)</p>
+      </div>
+    </section>
+    <section style="margin-top: 64px">
+      <p style="margin: 0 0 6px; font: 500 12.5px 'IBM Plex Mono', monospace; color: #5FD8CC">02 · WHAT TO EXPECT</p><h2 style="margin: 0 0 14px; font: 720 38px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; color: #E3F0F0">How the call goes.</h2>
+      <ol style="margin: 10px 0 0; padding: 0"><li class="c-rise" style="list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid #2B4242"><span style="font: 500 22px 'IBM Plex Mono', monospace; color: #F6B84D">01</span><div><p style="margin: 0 0 4px; font: 700 20px 'Bricolage Grotesque', sans-serif">Your situation</p><p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #A9BDBD">Tell me about your business, your workflows, and where the friction is. No preparation needed.</p></div></li><li class="c-rise" style="list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid #2B4242"><span style="font: 500 22px 'IBM Plex Mono', monospace; color: #F6B84D">02</span><div><p style="margin: 0 0 4px; font: 700 20px 'Bricolage Grotesque', sans-serif">The gap</p><p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #A9BDBD">I listen for where AI creates real leverage vs. where it would add complexity without value.</p></div></li><li class="c-rise" style="list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid #2B4242"><span style="font: 500 22px 'IBM Plex Mono', monospace; color: #F6B84D">03</span><div><p style="margin: 0 0 4px; font: 700 20px 'Bricolage Grotesque', sans-serif">Next steps</p><p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #A9BDBD">If there&#x27;s a fit, I&#x27;ll sketch the shape of what an engagement might look like. You decide if you want to proceed.</p></div></li></ol>
+    </section>
+  </main>
+  <footer style="border-top: 1px solid #2B4242">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #A9BDBD">
+      <a href="ConsultStrategy.dc.html" style="color: #5FD8CC; text-decoration: none">← Strategy</a><span>Vaddadi.ai © 2026</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

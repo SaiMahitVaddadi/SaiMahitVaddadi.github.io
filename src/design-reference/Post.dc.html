@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post · A right-looking map can push electrons the wrong way</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+
+@keyframes gx1{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gx2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gy1{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gy2{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ad1{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ad2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.gx1{transform-origin:left center;animation:gx1 1.1s cubic-bezier(.2,.7,.2,1) both}
+.gx2{transform-origin:left center;animation:gx2 1.1s cubic-bezier(.2,.7,.2,1) both}
+.gy1{transform-origin:center bottom;animation:gy1 .9s cubic-bezier(.2,.7,.2,1) both}
+.gy2{transform-origin:center bottom;animation:gy2 .9s cubic-bezier(.2,.7,.2,1) both}
+.ra .rx-arrow{stroke-dasharray:1;stroke-dashoffset:1;animation:ad1 .7s ease-out both}
+.rb .rx-arrow{stroke-dasharray:1;stroke-dashoffset:1;animation:ad2 .7s ease-out both}
+@media (prefers-reduced-motion: reduce){.gx1,.gx2,.gy1,.gy2{animation:none!important}.ra .rx-arrow,.rb .rx-arrow{animation:none!important;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif; min-height: 3400px">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="Main.dc.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="Writing.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="Cv.dc.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="About.dc.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="Consulting.dc.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="MorphogenHome.dc.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+  <main style="max-width: 1180px; margin: 0 auto; padding: 48px 32px 88px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
+    <article style="flex: 999 1 640px; min-width: 0; max-width: 760px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span><a href="Writing.dc.html">Reaction data, honestly</a> · 05 of 19 · 2026-12-01 · 3 min read</p>
+      <h1 class="m-rise" style="margin: 12px 0 18px; font: 760 clamp(34px, 4.4vw, 52px)/1.04 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">A right-looking map can push electrons the wrong way</h1>
+      <p style="margin: 0 0 22px; font-size: 20px; line-height: 1.5">I infer curved arrows from atom maps. Matching Kekulé structures took clean arrow sets on PMechDB from 88.1% to 96.6%, and wrong mapper maps need a median of two extra bond changes to explain the same reaction.</p>
+      <p style="margin: 0 0 16px; font-size: 17.5px; line-height: 1.6">An atom map is a hypothesis about a mechanism. Once you say which atom became which, the bonds that broke and formed are fixed, and so — for a single elementary step — are the curved arrows. That makes the arrows a good lie detector for maps.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin: 26px 0">
+        <div style="border-top: 3px solid #b33a1a; padding-top: 10px; font-size: 16px; line-height: 1.5"><p style="margin: 0 0 4px; font: 700 30px 'Bricolage Grotesque', sans-serif">88.1% → 96.6%</p>clean arrow sets on 1,336 PMechDB polar steps once bonds are counted on Kekulé structures</div>
+        <div style="border-top: 3px solid #122323; padding-top: 10px; font-size: 16px; line-height: 1.5"><p style="margin: 0 0 4px; font: 700 30px 'Bricolage Grotesque', sans-serif">+2 bond changes</p>median extra a wrong mapper map needs, over 3,869 wrong maps that still give arrows</div>
+      </div>
+
+      <figure style="margin: 36px 0; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 22px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px">
+          <p style="margin: 0; font: 600 16px 'Bricolage Grotesque', sans-serif">1,336 single polar steps from PMechDB: clean arrow sets</p>
+          <a href="#" onClick="{{ replay }}" style="font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; text-decoration: none; min-height: 34px; display: inline-flex; align-items: center">Replay ↻</a>
+        </div>
+        <div style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; margin: 10px 0; font-size: 14.5px"><span>RXNMapper → arrows (aromatic = 1.5)</span><div style="background: #EEF8F8; height: 22px; border-radius: 3px"><div class="{{gx}}" title="1,177 / 1,336" style="width: 88.1%; height: 22px; background: #6b6660; border-radius: 3px; animation-delay: 0.00s"></div></div><b style="font: 600 15px 'IBM Plex Mono', monospace">88.1%</b></div><div style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; margin: 10px 0; font-size: 14.5px"><span>RXNMapper → arrows (Kekulé matched)</span><div style="background: #EEF8F8; height: 22px; border-radius: 3px"><div class="{{gx}}" title="1,290 / 1,336" style="width: 96.6%; height: 22px; background: #b33a1a; border-radius: 3px; animation-delay: 0.15s"></div></div><b style="font: 600 15px 'IBM Plex Mono', monospace">96.6%</b></div><div style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; margin: 10px 0; font-size: 14.5px"><span>Indigo → arrows</span><div style="background: #EEF8F8; height: 22px; border-radius: 3px"><div class="{{gx}}" title="99 / 1,336" style="width: 7.4%; height: 22px; background: #8a8277; border-radius: 3px; animation-delay: 0.30s"></div></div><b style="font: 600 15px 'IBM Plex Mono', monospace">7.4%</b></div>
+        <figcaption style="margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: #4D5F5F"><b style="color: #122323">Figure 1.</b> Share of PMechDB polar steps for which map-then-infer gives a clean arrow set. Indigo’s automapper feeding the same code gives 7.4%: the arrows can only be as good as the map.</figcaption>
+      </figure>
+
+      <p style="margin: 0 0 16px; font-size: 17.5px; line-height: 1.6">Counting an aromatic bond as 1.5 broke arrow pushing whenever a ring gained or lost aromaticity: a bond-order change of ±0.5 is something no whole electron pair can account for. Enumerating the Kekulé forms of each side and picking the pair whose bond orders differ least fixed it.</p>
+
+      <figure style="margin: 36px 0; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 22px">
+        <p style="margin: 0 0 14px; font: 600 16px 'Bricolage Grotesque', sans-serif">3,869 wrong heavy-atom maps that still give arrows</p>
+        <div style="display: flex; gap: 3px; align-items: flex-end; border-bottom: 1px solid #122323"><div title="0 maps at -8" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 1px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.00s"></div></div><div title="2 maps at -7" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 1px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.03s"></div></div><div title="32 maps at -6" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 7px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.06s"></div></div><div title="9 maps at -5" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 2px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.09s"></div></div><div title="124 maps at -4" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 27px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.12s"></div></div><div title="20 maps at -3" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 4px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.15s"></div></div><div title="251 maps at -2" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 55px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.18s"></div></div><div title="70 maps at -1" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 15px; background: #8a8277; border-radius: 2px 2px 0 0; animation-delay: 0.21s"></div></div><div title="767 maps at +0" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 167px; background: #122323; border-radius: 2px 2px 0 0; animation-delay: 0.24s"></div></div><div title="309 maps at +1" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 67px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.27s"></div></div><div title="782 maps at +2" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 170px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.30s"></div></div><div title="354 maps at +3" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 77px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.33s"></div></div><div title="434 maps at +4" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 94px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.36s"></div></div><div title="168 maps at +5" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 37px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.39s"></div></div><div title="145 maps at +6" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 32px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.42s"></div></div><div title="81 maps at +7" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 18px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.45s"></div></div><div title="106 maps at +8" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 23px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.48s"></div></div><div title="54 maps at +9" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 12px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.51s"></div></div><div title="36 maps at +10" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 8px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.54s"></div></div><div title="22 maps at +11" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 5px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.57s"></div></div><div title="31 maps at +12" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 7px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.60s"></div></div><div title="10 maps at +13" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 2px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.63s"></div></div><div title="14 maps at +14" style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 180px"><div class="{{gy}}" style="height: 3px; background: #b33a1a; border-radius: 2px 2px 0 0; animation-delay: 0.66s"></div></div></div>
+        <div style="display: flex; gap: 3px; font: 400 11.5px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-top: 6px"><span style="flex: 1 1 0; text-align: center">-8</span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center">-4</span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center">0</span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center">4</span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center">8</span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center">12</span><span style="flex: 1 1 0; text-align: center"></span><span style="flex: 1 1 0; text-align: center"></span></div>
+        <p style="margin: 6px 0 0; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F; text-align: center">bond changes (wrong map) − bond changes (gold map)</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font: 500 13px 'IBM Plex Mono', monospace"><span style="color: #b33a1a">67% need more</span><span>20% the same</span><span style="color: #6b6660">13% fewer</span></div>
+        <figcaption style="margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: #4D5F5F"><b style="color: #122323">Figure 2.</b> All eight mappers on all three gold sets. A wrong pairing forces the reaction to break and re-form bonds the real chemistry leaves alone.</figcaption>
+      </figure>
+
+      <figure style="margin: 36px 0; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 22px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px">
+          <p style="margin: 0; font: 600 16px 'Bricolage Grotesque', sans-serif">Diels–Alder of butadiene and ethylene: same reaction, two maps</p>
+          <div role="group" aria-label="Which map" style="display: flex; gap: 6px; flex-wrap: wrap">
+            <a href="#" onClick="{{ showGold }}" style="{{ goldChip }}">Gold map · 6 changes</a>
+            <a href="#" onClick="{{ showWrong }}" style="{{ wrongChip }}">Wrong map · 8 changes</a>
+            <a href="#" onClick="{{ replay }}" style="font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; text-decoration: none; min-height: 34px; display: inline-flex; align-items: center">Play arrows ↻</a>
+          </div>
+        </div>
+        <div style="overflow-x: auto">
+          <sc-if value="{{ goldA }}" hint-placeholder-val="{{ true }}"><div class="ra"><svg viewBox="-70 -155 347 261" width="100%" style="max-width: 347px; display: block" role="img" aria-label="Gold map: 6 bond changes"><defs><marker id="rxheadg1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b33a1a"/></marker></defs><line x1="-42.9" y1="23.0" x2="-42.8" y2="-23.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-36.9" y1="23.0" x2="-36.8" y2="-23.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-39.8" y1="-23.0" x2="0.0" y2="-46.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1.5" y1="-48.6" x2="41.4" y2="-25.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-1.5" y1="-43.4" x2="38.4" y2="-20.4" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="58.5" y1="55.5" x2="18.7" y2="78.5" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="55.5" y1="50.3" x2="15.7" y2="73.3" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="-30.9" y="15.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="-30.8" y="-31.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="9.0" y="-54.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="48.9" y="-31.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="66.0" y="44.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="26.2" y="67.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text>
+<path class="rx-arrow a" style="animation-delay:0.25s" pathLength="1" d="M-39.8 -0.0 Q-43.1 42.8 -2.8 57.4" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadg1)"/>
+<path class="rx-arrow a" style="animation-delay:0.80s" pathLength="1" d="M19.9 -34.5 Q0.0 -60.5 -19.9 -34.5" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadg1)"/>
+<path class="rx-arrow a" style="animation-delay:1.35s" pathLength="1" d="M37.1 64.4 Q67.2 37.7 45.9 3.6" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadg1)"/><line x1="87.0" y1="-24.6" x2="137.0" y2="-24.6" stroke="#122323" stroke-width="1.8"/><path d="M145.0 -24.6 l-10 -4.5 v9 z" fill="#122323"/><line x1="167.0" y1="-46.1" x2="206.9" y2="-23.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="205.4" y1="-25.6" x2="245.2" y2="-48.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="208.4" y1="-20.4" x2="248.2" y2="-43.4" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="246.7" y1="-46.0" x2="246.8" y2="-92.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="246.8" y1="-92.0" x2="206.9" y2="-115.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="206.9" y1="-115.0" x2="167.1" y2="-92.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="167.1" y1="-92.1" x2="167.0" y2="-46.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="176.0" y="-54.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="215.9" y="-31.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="255.7" y="-54.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="255.8" y="-100.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="215.9" y="-123.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="176.1" y="-100.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text></svg></div></sc-if>
+          <sc-if value="{{ goldB }}" hint-placeholder-val="{{ false }}"><div class="rb"><svg viewBox="-70 -155 347 261" width="100%" style="max-width: 347px; display: block" role="img" aria-label="Gold map: 6 bond changes"><defs><marker id="rxheadg2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b33a1a"/></marker></defs><line x1="-42.9" y1="23.0" x2="-42.8" y2="-23.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-36.9" y1="23.0" x2="-36.8" y2="-23.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-39.8" y1="-23.0" x2="0.0" y2="-46.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1.5" y1="-48.6" x2="41.4" y2="-25.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-1.5" y1="-43.4" x2="38.4" y2="-20.4" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="58.5" y1="55.5" x2="18.7" y2="78.5" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="55.5" y1="50.3" x2="15.7" y2="73.3" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="-30.9" y="15.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="-30.8" y="-31.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="9.0" y="-54.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="48.9" y="-31.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="66.0" y="44.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="26.2" y="67.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text>
+<path class="rx-arrow a" style="animation-delay:0.25s" pathLength="1" d="M-39.8 -0.0 Q-43.1 42.8 -2.8 57.4" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadg2)"/>
+<path class="rx-arrow a" style="animation-delay:0.80s" pathLength="1" d="M19.9 -34.5 Q0.0 -60.5 -19.9 -34.5" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadg2)"/>
+<path class="rx-arrow a" style="animation-delay:1.35s" pathLength="1" d="M37.1 64.4 Q67.2 37.7 45.9 3.6" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadg2)"/><line x1="87.0" y1="-24.6" x2="137.0" y2="-24.6" stroke="#122323" stroke-width="1.8"/><path d="M145.0 -24.6 l-10 -4.5 v9 z" fill="#122323"/><line x1="167.0" y1="-46.1" x2="206.9" y2="-23.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="205.4" y1="-25.6" x2="245.2" y2="-48.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="208.4" y1="-20.4" x2="248.2" y2="-43.4" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="246.7" y1="-46.0" x2="246.8" y2="-92.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="246.8" y1="-92.0" x2="206.9" y2="-115.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="206.9" y1="-115.0" x2="167.1" y2="-92.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="167.1" y1="-92.1" x2="167.0" y2="-46.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="176.0" y="-54.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="215.9" y="-31.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="255.7" y="-54.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="255.8" y="-100.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="215.9" y="-123.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="176.1" y="-100.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text></svg></div></sc-if>
+          <sc-if value="{{ wrongA }}" hint-placeholder-val="{{ false }}"><div class="ra"><svg viewBox="-87 -83 376 190" width="100%" style="max-width: 376px; display: block" role="img" aria-label="Wrong mapper map: 8 bond changes"><defs><marker id="rxheadw1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b33a1a"/></marker></defs><line x1="13.2" y1="-37.9" x2="-13.1" y2="-37.9" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="13.2" y1="-43.9" x2="-13.1" y2="-43.9" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="10.5" y1="35.9" x2="-10.6" y2="76.8" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="5.2" y1="33.1" x2="-15.9" y2="74.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-13.3" y1="75.4" x2="13.0" y2="75.4" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="10.4" y1="76.8" x2="-10.6" y2="35.9" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="15.7" y1="74.0" x2="-5.3" y2="33.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="13.2" y1="-40.9" x2="50.2" y2="-6.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-13.1" y1="-40.9" x2="-50.2" y2="-6.2" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="22.2" y="-48.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="-4.1" y="-48.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="16.8" y="26.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="-4.3" y="67.4" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="22.0" y="67.4" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="1.1" y="26.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text>
+<circle cx="56.8" cy="0.1" r="9" fill="#FFFFFF"/><text x="56.8" y="5.1" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="65.8" y="-7.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">15</text>
+<circle cx="-56.8" cy="-0.1" r="9" fill="#FFFFFF"/><text x="-56.8" y="4.9" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="-47.8" y="-8.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">16</text>
+<path class="rx-arrow a" style="animation-delay:0.25s" pathLength="1" d="M35.0 -20.4 Q1.0 -26.4 -0.5 8.1" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw1)"/>
+<path class="rx-arrow a" style="animation-delay:0.80s" pathLength="1" d="M-35.0 -20.5 Q-33.5 14.0 0.5 8.1" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw1)"/>
+<path class="rx-arrow a" style="animation-delay:1.35s" pathLength="1" d="M-2.7 54.9 Q-6.7 19.7 -41.6 26.3" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw1)"/>
+<path class="rx-arrow a" style="animation-delay:1.90s" pathLength="1" d="M2.6 54.9 Q37.4 61.7 41.5 26.4" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw1)"/><line x1="86.8" y1="12.3" x2="136.8" y2="12.3" stroke="#122323" stroke-width="1.8"/><path d="M144.8 12.3 l-10 -4.5 v9 z" fill="#122323"/><line x1="236.0" y1="-39.5" x2="190.0" y2="-39.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="236.0" y1="-45.5" x2="190.0" y2="-45.5" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="190.0" y1="-42.6" x2="166.9" y2="-2.8" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="166.9" y1="-2.8" x2="189.9" y2="37.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="189.9" y1="37.1" x2="235.9" y2="37.2" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="235.9" y1="37.2" x2="258.9" y2="-2.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="258.9" y1="-2.6" x2="236.0" y2="-42.5" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="189.9" y1="37.1" x2="171.3" y2="69.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="235.9" y1="37.2" x2="254.3" y2="69.3" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="245.0" y="-50.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="199.0" y="-50.6" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="175.9" y="-10.8" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="198.9" y="29.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="244.9" y="29.2" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="267.9" y="-10.6" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text>
+<circle cx="166.8" cy="76.9" r="9" fill="#FFFFFF"/><text x="166.8" y="81.9" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="175.8" y="68.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">16</text>
+<circle cx="258.8" cy="77.1" r="9" fill="#FFFFFF"/><text x="258.8" y="82.1" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="267.8" y="69.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">15</text></svg></div></sc-if>
+          <sc-if value="{{ wrongB }}" hint-placeholder-val="{{ false }}"><div class="rb"><svg viewBox="-87 -83 376 190" width="100%" style="max-width: 376px; display: block" role="img" aria-label="Wrong mapper map: 8 bond changes"><defs><marker id="rxheadw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b33a1a"/></marker></defs><line x1="13.2" y1="-37.9" x2="-13.1" y2="-37.9" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="13.2" y1="-43.9" x2="-13.1" y2="-43.9" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="10.5" y1="35.9" x2="-10.6" y2="76.8" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="5.2" y1="33.1" x2="-15.9" y2="74.0" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-13.3" y1="75.4" x2="13.0" y2="75.4" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="10.4" y1="76.8" x2="-10.6" y2="35.9" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="15.7" y1="74.0" x2="-5.3" y2="33.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="13.2" y1="-40.9" x2="50.2" y2="-6.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="-13.1" y1="-40.9" x2="-50.2" y2="-6.2" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="22.2" y="-48.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="-4.1" y="-48.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="16.8" y="26.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="-4.3" y="67.4" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="22.0" y="67.4" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="1.1" y="26.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text>
+<circle cx="56.8" cy="0.1" r="9" fill="#FFFFFF"/><text x="56.8" y="5.1" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="65.8" y="-7.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">15</text>
+<circle cx="-56.8" cy="-0.1" r="9" fill="#FFFFFF"/><text x="-56.8" y="4.9" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="-47.8" y="-8.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">16</text>
+<path class="rx-arrow a" style="animation-delay:0.25s" pathLength="1" d="M35.0 -20.4 Q1.0 -26.4 -0.5 8.1" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw2)"/>
+<path class="rx-arrow a" style="animation-delay:0.80s" pathLength="1" d="M-35.0 -20.5 Q-33.5 14.0 0.5 8.1" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw2)"/>
+<path class="rx-arrow a" style="animation-delay:1.35s" pathLength="1" d="M-2.7 54.9 Q-6.7 19.7 -41.6 26.3" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw2)"/>
+<path class="rx-arrow a" style="animation-delay:1.90s" pathLength="1" d="M2.6 54.9 Q37.4 61.7 41.5 26.4" fill="none" stroke="#b33a1a" stroke-width="2" marker-end="url(#rxheadw2)"/><line x1="86.8" y1="12.3" x2="136.8" y2="12.3" stroke="#122323" stroke-width="1.8"/><path d="M144.8 12.3 l-10 -4.5 v9 z" fill="#122323"/><line x1="236.0" y1="-39.5" x2="190.0" y2="-39.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="236.0" y1="-45.5" x2="190.0" y2="-45.5" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="190.0" y1="-42.6" x2="166.9" y2="-2.8" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="166.9" y1="-2.8" x2="189.9" y2="37.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="189.9" y1="37.1" x2="235.9" y2="37.2" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="235.9" y1="37.2" x2="258.9" y2="-2.6" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="258.9" y1="-2.6" x2="236.0" y2="-42.5" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="189.9" y1="37.1" x2="171.3" y2="69.1" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="235.9" y1="37.2" x2="254.3" y2="69.3" stroke="#122323" stroke-width="1.8" stroke-linecap="round"/>
+<text x="245.0" y="-50.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">1</text>
+<text x="199.0" y="-50.6" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">2</text>
+<text x="175.9" y="-10.8" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">3</text>
+<text x="198.9" y="29.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">4</text>
+<text x="244.9" y="29.2" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">5</text>
+<text x="267.9" y="-10.6" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">6</text>
+<circle cx="166.8" cy="76.9" r="9" fill="#FFFFFF"/><text x="166.8" y="81.9" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="175.8" y="68.9" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">16</text>
+<circle cx="258.8" cy="77.1" r="9" fill="#FFFFFF"/><text x="258.8" y="82.1" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#122323">H</text>
+<text x="267.8" y="69.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#007273">15</text></svg></div></sc-if>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: #4D5F5F"><b style="color: #122323">Figure 3.</b> Arrows inferred from each map, drawn one at a time. The wrong map pulls two hydrogens into the mechanism, so a 6-change cycloaddition becomes an 8-change reaction. Blue numbers are atom-map numbers.</figcaption>
+      </figure>
+
+      <div style="overflow-x: auto; margin: 0 0 24px"><table style="border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px">
+        <thead><tr style="text-align: left; font: 500 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F"><th style="padding: 8px; border-bottom: 1px solid #122323">gold set</th><th style="padding: 8px; border-bottom: 1px solid #122323">wrong maps</th><th style="padding: 8px; border-bottom: 1px solid #122323">changes, gold</th><th style="padding: 8px; border-bottom: 1px solid #122323">changes, wrong</th><th style="padding: 8px; border-bottom: 1px solid #122323">wrong needs more</th></tr></thead>
+        <tbody><tr><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">RGD1</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">2,268</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">4</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">7</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">70%</td></tr><tr><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">RDB7</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">907</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">5</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">7</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">66%</td></tr><tr><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">Patent</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">694</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">10</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">12</td><td style="padding: 8px; border-bottom: 1px solid #C5D5D5">60%</td></tr></tbody>
+      </table></div>
+      <p style="margin: 0 0 16px; font-size: 17.5px; line-height: 1.6">A cheap plausibility check falls out of this: if two candidate maps both balance, prefer the one that needs fewer bond changes. It’s not proof — a fifth of the wrong maps need the same number, and 13% need fewer.</p>
+      <p style="margin: 28px 0 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px"><a href="https://saimahitvaddadi.github.io/blog/the-bug-in-my-metric/">← 04 The bug in my metric</a><a href="https://saimahitvaddadi.github.io/blog/ml-as-priors-not-answers/">06 ML as priors, not answers →</a></p>
+    </article>
+    <aside style="flex: 1 1 280px; min-width: 0">
+      <p style="margin: 0 0 10px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The series · 19 posts</p>
+      <ol style="list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #C5D5D5"><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">01</span><a href="https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/" style="color: #122323">Same reaction, different numbers</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">02</span><a href="https://saimahitvaddadi.github.io/blog/eight-atom-mappers/" style="color: #122323">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">03</span><a href="https://saimahitvaddadi.github.io/blog/mapper-agreement-beats-confidence/" style="color: #122323">Two mappers agreeing beats any single mapper&#x27;s confidence</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">04</span><a href="https://saimahitvaddadi.github.io/blog/the-bug-in-my-metric/" style="color: #122323">The bug in my metric</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">05</span><b>A right-looking map can push electrons the wrong way</b></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">06</span><a href="https://saimahitvaddadi.github.io/blog/ml-as-priors-not-answers/" style="color: #122323">ML as priors, not answers</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">07</span><a href="https://saimahitvaddadi.github.io/blog/experiments-for-information-conditions-for-robustness/" style="color: #122323">Choose experiments for information, and conditions for robustness</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">08</span><a href="https://saimahitvaddadi.github.io/blog/bo-vs-slsqp-vs-de/" style="color: #122323">Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">09</span><a href="https://saimahitvaddadi.github.io/blog/which-map-keeps-its-neighbours/" style="color: #122323">Which map of reaction space keeps its neighbours?</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">10</span><a href="https://saimahitvaddadi.github.io/blog/who-owns-reaction-data/" style="color: #122323">Who owns reaction data? Licences across the thermo and kinetics datasets</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">11</span><a href="https://saimahitvaddadi.github.io/blog/open-data-landscape/" style="color: #122323">Bond dissociation, A-factors and selectivity: the open data landscape</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">12</span><a href="https://saimahitvaddadi.github.io/blog/reaction-datasets-are-islands/" style="color: #122323">Reaction datasets are islands</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">13</span><a href="https://saimahitvaddadi.github.io/blog/count-the-hydrogens/" style="color: #122323">Count the hydrogens</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">14</span><a href="https://saimahitvaddadi.github.io/blog/barrier-trends-survive-the-level-of-theory/" style="color: #122323">Barrier trends survive the level of theory; the offset doesn&#x27;t</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">15</span><a href="https://saimahitvaddadi.github.io/blog/the-spread-ranks-errors/" style="color: #122323">An ensemble&#x27;s spread ranks its errors; it doesn&#x27;t size them</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">16</span><a href="https://saimahitvaddadi.github.io/blog/searching-a-reaction-network-on-a-budget/" style="color: #122323">Searching a reaction network on a budget</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">17</span><a href="https://saimahitvaddadi.github.io/blog/one-edit-away-reaction-cliffs/" style="color: #122323">One edit away: reaction cliffs and what fingerprints see</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">18</span><a href="https://saimahitvaddadi.github.io/blog/can-your-fingerprint-tell-reactions-apart/" style="color: #122323">Can your reaction fingerprint tell two reactions apart?</a></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.35"><span style="font: 500 12px 'IBM Plex Mono', monospace; color: #4D5F5F">19</span><a href="https://saimahitvaddadi.github.io/blog/a-butina-cutoff-is-not-a-dial/" style="color: #122323">A Butina cutoff is not a dial</a></li></ol>
+    </aside>
+  </main>
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { run: 0, view: 'gold' }; }
+  renderVals() {
+    const odd = this.state.run % 2 === 1, gold = this.state.view === 'gold';
+    const chip = (on) => 'font: 500 12.5px "IBM Plex Mono", monospace; border-radius: 999px; padding: 8px 14px; min-height: 34px; display: inline-flex; align-items: center; text-decoration: none; ' + (on ? 'background: #122323; color: #EEF8F8; border: 1px solid #122323' : 'background: #FFFFFF; color: #122323; border: 1px solid #C5D5D5');
+    const stop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    return {
+      gx: odd ? 'gx2' : 'gx1', gy: odd ? 'gy2' : 'gy1',
+      goldA: gold && !odd, goldB: gold && odd, wrongA: !gold && !odd, wrongB: !gold && odd,
+      goldChip: chip(gold), wrongChip: chip(!gold),
+      replay: (e) => { stop(e); this.setState({ run: this.state.run + 1 }); },
+      showGold: (e) => { stop(e); this.setState({ view: 'gold', run: this.state.run + 1 }); },
+      showWrong: (e) => { stop(e); this.setState({ view: 'wrong', run: this.state.run + 1 }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

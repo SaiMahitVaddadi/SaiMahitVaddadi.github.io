@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<div id="main-content"></div>
+{% if app_link %}<div class="dev-app"><a href="{{ app_link }}">Open the InteractiveRxn app (dev build) <small>Draw · Mechanism · Networks · Reactions · Explore · Reactor · Degradation · Benchmark · Data →</small></a></div>{% endif %}
+<div id="dc-root" data-props='{{ props_json }}'><!--dc:pre-->{{ prerender | safe }}<!--/dc:pre--></div>
+<template id="dc-tpl">{{ markup | safe }}</template>
+{% endblock %}

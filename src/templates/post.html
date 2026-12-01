@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+{{ header | safe }}
+{% if app_link %}<div class="dev-app"><a href="{{ app_link }}">Open InteractiveRxn (dev build) <small>the app this series was built with →</small></a></div>{% endif %}
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icon | safe }}</svg><a href="{{ u('/blog/') }}">{{ post.series }}</a> · {{ '%02d' % post.order }} of {{ total }} · {{ thread.label }} · {{ post.date }} · {{ post.read_minutes }} min read{% if post.status != 'published' %} · <b style="color:#AF7100">draft</b>{% endif %}</p>
+    <h1 class="v3-h1 m-rise">{{ post.title }}</h1>
+    <p class="v3-dek">{{ post.dek_html | safe }}</p>
+    <div class="v3-body">
+{{ body | safe }}
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      {% if prev %}<a href="{{ u('/blog/' ~ prev.slug ~ '/') }}"><small>← {{ '%02d' % prev.order }}</small><b>{{ prev.title }}</b></a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="next" href="{{ u('/blog/' ~ next.slug ~ '/') }}"><small>{{ '%02d' % next.order }} →</small><b>{{ next.title }}</b></a>{% endif %}
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · {{ total }} posts</p>
+    <ol class="v3-series">
+    {% for p in posts %}<li{% if p.slug == post.slug %} class="cur"{% endif %}><span class="n">{{ '%02d' % p.order }}</span><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg>{% if p.slug == post.slug %}<b>{{ p.title }}</b>{% else %}<a href="{{ u('/blog/' ~ p.slug ~ '/') }}">{{ p.title }}</a>{% endif %}</li>
+    {% endfor %}</ol>
+  </aside>
+</main>
+{{ footer | safe }}
+</div>
+{% endblock %}

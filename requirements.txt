@@ -1,0 +1,4 @@
+# build: python scripts/build.py --target prod|dev
+Jinja2==3.1.6
+# pre-render and checks (then: python -m playwright install chromium)
+playwright==1.56.0

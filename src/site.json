@@ -1,0 +1,70 @@
+{
+  "site": {
+    "name": "Mahit Vaddadi",
+    "origin": "https://saimahitvaddadi.github.io",
+    "description": "AI/ML engineer and computational chemist: reaction data, molecular ML, and the tooling around them.",
+    "email": "mahit@vaddadi.ai",
+    "linkedin": "https://www.linkedin.com/in/mahitvaddadi",
+    "github": "https://github.com/SaiMahitVaddadi"
+  },
+
+  "dev_only": {
+    "_about": "Everything here is built only with --target dev (the private Claude artifact). Prod (github.io) never contains it.",
+    "consulting_full_hub": true,
+    "draft_posts": true,
+    "interactiverxn_app": true,
+    "interactiverxn_app_links": true,
+    "gated_data_rows": true,
+    "dev_banner": true
+  },
+
+  "pages": [
+    {"route": "/", "dc": "Home", "title": "Mahit Vaddadi", "description": "AI/ML engineer and computational chemist. Projects, papers and a blog series on reaction data."},
+    {"route": "/projects/", "dc": "Main", "title": "Projects — Mahit Vaddadi", "description": "EGAT, RGD1, Model Gateway and InteractiveRxn."},
+    {"route": "/projects/egat/", "dc": "Egat", "title": "EGAT — Mahit Vaddadi"},
+    {"route": "/projects/rgd1/", "dc": "Rgd1", "title": "RGD1 reaction dataset — Mahit Vaddadi"},
+    {"route": "/projects/model-gateway/", "dc": "ModelGateway", "title": "Model Gateway — Mahit Vaddadi"},
+    {"route": "/projects/interactiverxn/", "dc": "InteractiveRxn", "title": "InteractiveRxn (work in progress) — Mahit Vaddadi", "app_banner": true},
+    {"route": "/papers/", "dc": "Papers", "title": "Papers and talks — Mahit Vaddadi"},
+    {"route": "/resume/", "dc": "Cv", "title": "CV — Mahit Vaddadi"},
+    {"route": "/about/", "dc": "About", "title": "About — Mahit Vaddadi"},
+    {"route": "/about/colophon/", "dc": "Colophon", "title": "How this site is built — Mahit Vaddadi"},
+
+    {"route": "/consulting/", "dc": {"prod": "ConsultPublic", "dev": "ConsultHub"}, "title": "Consulting — Mahit Vaddadi"},
+    {"route": "/consulting/strategy/", "dc": {"prod": "ConsultPublic", "dev": "ConsultStrategy"}, "title": "Consulting · Strategy — Mahit Vaddadi"},
+    {"route": "/consulting/schedule/", "dc": {"prod": "ConsultPublic", "dev": "ConsultSchedule"}, "title": "Consulting · Schedule a call — Mahit Vaddadi"},
+    {"route": "/consulting/projects/", "dc": {"prod": "ConsultPublic", "dev": "ConsultProjects"}, "title": "Consulting · Projects — Mahit Vaddadi"},
+    {"route": "/consulting/news/", "dc": {"prod": "ConsultPublic", "dev": "ConsultNews"}, "title": "Consulting · News — Mahit Vaddadi"},
+    {"route": "/consulting/skills-hub/", "dc": {"prod": "ConsultPublic", "dev": "ConsultSkills"}, "title": "Consulting · Skills hub — Mahit Vaddadi"},
+    {"route": "/consulting/mcp-hub/", "dc": {"prod": "ConsultPublic", "dev": "ConsultMcp"}, "title": "Consulting · MCP hub — Mahit Vaddadi"},
+    {"route": "/consulting/agents-hub/", "dc": {"prod": "ConsultPublic", "dev": "ConsultAgents"}, "title": "Consulting · Agents hub — Mahit Vaddadi"},
+    {"route": "/consulting/contact/", "dc": {"prod": "ConsultPublic", "dev": "ConsultContact"}, "title": "Consulting · Contact — Mahit Vaddadi"},
+    {"route": "/consulting/visitor-view/", "dc": {"dev": "ConsultPublic"}, "title": "Consulting · what visitors see — Mahit Vaddadi", "dev_only": true}
+  ],
+
+  "redirects": {
+    "/contact/": "/about/#contact"
+  },
+
+  "links": {
+    "_about": "Where each design-canvas artboard (X.dc.html) lives on the built site.",
+    "Home": "/", "Main": "/projects/", "Papers": "/papers/", "Cv": "/resume/", "About": "/about/",
+    "Colophon": "/about/colophon/", "Writing": "/blog/", "Post": "/blog/right-looking-maps-wrong-arrows/",
+    "Egat": "/projects/egat/", "Rgd1": "/projects/rgd1/", "ModelGateway": "/projects/model-gateway/",
+    "InteractiveRxn": "/projects/interactiverxn/",
+    "Consulting": "/consulting/", "ConsultHub": "/consulting/", "ConsultStrategy": "/consulting/strategy/",
+    "ConsultSchedule": "/consulting/schedule/", "ConsultProjects": "/consulting/projects/", "ConsultNews": "/consulting/news/",
+    "ConsultSkills": "/consulting/skills-hub/", "ConsultMcp": "/consulting/mcp-hub/", "ConsultAgents": "/consulting/agents-hub/",
+    "ConsultContact": "/consulting/contact/",
+    "ConsultPublic": {"prod": "/consulting/", "dev": "/consulting/visitor-view/"},
+    "MorphogenHome": "/about/colophon/", "MorphogenEngine": "/about/colophon/", "MorphogenDemo": "/about/colophon/",
+    "MorphogenCase": "/about/colophon/", "MorphogenPricing": "/about/colophon/", "MorphogenCompany": "/about/colophon/"
+  },
+
+  "threads": {
+    "data": {"label": "Data", "colour": "#007273", "blurb": "Where reaction numbers come from, and how much they disagree."},
+    "maps": {"label": "Atom maps", "colour": "#B33A1A", "blurb": "Which atom becomes which, and what breaks when the map is wrong."},
+    "kinetics": {"label": "Kinetics & search", "colour": "#915B00", "blurb": "Rates, optimisers and searching reaction networks on a budget."},
+    "space": {"label": "Reaction space", "colour": "#122323", "blurb": "Fingerprints, maps and splits: what 'similar reaction' means."}
+  }
+}

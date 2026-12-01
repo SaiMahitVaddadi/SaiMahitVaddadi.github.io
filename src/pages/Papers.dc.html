@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Papers and talks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="Main.dc.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="Papers.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Papers</a>
+        <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="Cv.dc.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="About.dc.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="Consulting.dc.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="MorphogenHome.dc.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Table 1</p>
+    <h1 class="m-rise" style="margin: 10px 0 14px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Papers and talks</h1>
+    <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.55; max-width: 620px">Numbered like a reference list. My name is in bold; each entry has a DOI and a BibTeX record you can copy.</p>
+
+    <h2 style="margin: 0 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLISHED</h2>
+    <ol style="margin: 0; padding: 0; list-style: none">
+      <sc-for list="{{ papers }}" as="p" hint-placeholder-count="3">
+        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[{{ p.n }}]</span>
+          <div style="min-width: 0">
+            <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">{{ p.title }}</h3>
+            <p style="margin: 0 0 4px; font-size: 16px">{{ p.before }}<sc-if value="{{ p.me }}" hint-placeholder-val="{{ true }}"><b>S. M. Vaddadi</b></sc-if>{{ p.after }}</p>
+            <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">{{ p.venue }}</p>
+            <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">{{ p.summary }}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
+              <sc-if value="{{ p.first }}" hint-placeholder-val="{{ false }}"><span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span></sc-if>
+              <a href="{{ p.url }}" style="padding: 8px 2px">{{ p.doiLabel }}</a>
+              <button type="button" onClick="{{ p.toggle }}" aria-expanded="{{ p.open }}" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+            </div>
+            <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">{{ p.bib }}</pre>
+                <button type="button" onClick="{{ p.copy }}" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">{{ p.copyLabel }}</button>
+              </div>
+            </sc-if>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+
+    <h2 style="margin: 48px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">IN PREPARATION</h2>
+    <p style="margin: 0; padding: 18px 0; border-top: 1px solid #C5D5D5; font-size: 16.5px; line-height: 1.5">Two manuscripts from industry work on multi-modality property prediction and antibody benchmarks. Details once they’re public.</p>
+
+    <h2 style="margin: 40px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">TABLE 2 · TALKS AND AWARDS</h2>
+    <div style="overflow-x: auto">
+      <table style="border-collapse: collapse; width: 100%; min-width: 560px; font-size: 16px">
+        <tbody>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F; width: 64px">2025</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #007273; width: 70px">TALK</td><td style="padding: 14px 0"><b>EGAT: a graph attention network for your chemical property prediction needs.</b> APS March Meeting.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #007273">TALK</td><td style="padding: 14px 0"><b>Predicting activation energies.</b> Pfizer Chemistry Connect Symposium.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #915B00">AWARD</td><td style="padding: 14px 0"><b>Second place, Three Minute Thesis.</b> Graduate Industrial Research Symposium, Purdue.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #915B00">AWARD</td><td style="padding: 14px 0"><b>Second place, poster.</b> Graduate Industrial Research Symposium, Purdue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: null, copied: null }; }
+  renderVals() {
+    const list = [
+      { n: 1, key: 'vaddadi2024', title: 'Graph to Activation Energy Models Easily Reach Irreducible Errors but Show Limited Transferability', before: '', after: ', Q. Zhao, B. M. Savoie', venue: 'J. Phys. Chem. A 128 (13), 2024', doi: '10.1021/acs.jpca.3c07240', first: true, summary: 'Several graph attention models reach the noise floor of the RGD1 data on held-out reactions (about 4 kcal/mol), but transfer poorly to new mechanisms, molecularity or molecule sizes.', bib: '@article{vaddadi2024graph,\n  title   = {Graph to Activation Energy Models Easily Reach Irreducible Errors but Show Limited Transferability},\n  author  = {Vaddadi, Sai Mahit and Zhao, Qiyuan and Savoie, Brett M.},\n  journal = {The Journal of Physical Chemistry A},\n  volume  = {128}, number = {13}, year = {2024},\n  doi     = {10.1021/acs.jpca.3c07240}\n}' },
+      { n: 2, key: 'zhao2023', title: 'Comprehensive Exploration of Graphically Defined Reaction Spaces', before: 'Q. Zhao, ', after: ', M. Woulfe, L. A. Ogunfowora, S. S. Garimella, O. Isayev, B. M. Savoie', venue: 'Scientific Data 10, 145, 2023', doi: '10.1038/s41597-023-02043-z', first: false, summary: 'RGD1: a large dataset of reactions and transition states enumerated from molecular graphs, built for training reaction models.', bib: '@article{zhao2023comprehensive,\n  title   = {Comprehensive Exploration of Graphically Defined Reaction Spaces},\n  author  = {Zhao, Qiyuan and Vaddadi, Sai Mahit and Woulfe, M. and Ogunfowora, L. A. and Garimella, S. S. and Isayev, O. and Savoie, Brett M.},\n  journal = {Scientific Data},\n  volume  = {10}, pages = {145}, year = {2023},\n  doi     = {10.1038/s41597-023-02043-z}\n}' },
+      { n: 3, key: 'wu2026', title: 'Model Gateway: Model Management Platform for Model-Driven Drug Discovery', before: 'Y.-S. Wu, N. A. Morin, et al.', after: '', me: false, venue: 'Drug Discovery Today, 2026 · preprint arXiv:2512.05462', doi: '', url: 'https://arxiv.org/abs/2512.05462', linkLabel: 'arXiv:2512.05462', first: false, summary: 'The platform that serves machine-learning and computational models across drug discovery: versioning, access control, asynchronous execution and autoscaling, with no failures up to 10,000 simultaneous clients in load tests.', bib: '@article{wu2026modelgateway,\n  title   = {Model Gateway: Model Management Platform for Model-Driven Drug Discovery},\n  author  = {Wu, Yan-Shiun and Morin, Nathan A. and others},\n  journal = {Drug Discovery Today},\n  year    = {2026},\n  note    = {Preprint: arXiv:2512.05462}\n}' },
+      { n: 4, key: 'thesis2025', title: 'Can Computers Be Good Chemists? Graph Attention Networks for General Chemical Property Prediction', before: '', after: '', venue: 'PhD dissertation, Davidson School of Chemical Engineering, Purdue University, 2025', doi: '', url: 'Egat.dc.html', first: true, summary: 'The thesis behind EGAT: edge-featured graph attention for reactions, molecular properties and mass spectra, and where those models stop transferring.', bib: '@phdthesis{vaddadi2025thesis,\n  title  = {Can Computers Be Good Chemists? Graph Attention Networks for General Chemical Property Prediction},\n  author = {Vaddadi, Sai Mahit},\n  school = {Purdue University},\n  year   = {2025}\n}' }
+    ];
+    const papers = list.map(p => ({ me: true, ...p,
+      url: p.doi ? 'https://doi.org/' + p.doi : p.url,
+      doiLabel: p.doi ? 'doi:' + p.doi : (p.linkLabel || 'Read about the work →'),
+      open: this.state.open === p.key,
+      copyLabel: this.state.copied === p.key ? 'Copied' : 'Copy BibTeX',
+      toggle: () => this.setState({ open: this.state.open === p.key ? null : p.key, copied: null }),
+      copy: () => { try { navigator.clipboard.writeText(p.bib); } catch (e) {} this.setState({ copied: p.key }); }
+    }));
+    return { papers };
+  }
+}
+</script>
+</body>
+</html>

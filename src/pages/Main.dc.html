@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif; min-height: 1180px">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="Main.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="Cv.dc.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="About.dc.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="Consulting.dc.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="MorphogenHome.dc.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px">
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Projects</p>
+    <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 64px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 620px">Things I’ve built and measured</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px">Four projects, each with a paper or code you can check. A reaction dataset, the graph network I trained on it, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
+
+    <fieldset style="border: 0; padding: 0; margin: 44px 0 0">
+      <legend style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 10px">Show</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+      </div>
+    </fieldset>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); column-gap: 48px; margin-top: 32px">
+
+      <sc-if value="{{ showResearch }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a molecular graph with one attention-weighted bond" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M45 28 64 39v22L45 72 26 61V39z"/>
+            <path d="M84 28 104 39"/>
+            <path d="M58 30 A13 13 0 0 1 72 36" stroke="#AF7100" stroke-dasharray="2 3"/>
+          </g>
+          <path class="m-pulse" d="M64 39 84 28" stroke="#F6B84D" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#EEF8F8" stroke="#122323" stroke-width="1.6">
+            <circle cx="45" cy="28" r="3.4"/><circle cx="64" cy="39" r="3.4"/><circle cx="64" cy="61" r="3.4"/><circle cx="26" cy="61" r="3.4"/><circle cx="26" cy="39" r="3.4"/><circle cx="84" cy="28" r="3.4"/><circle cx="104" cy="39" r="3.4"/>
+          </g>
+          <text x="45" y="77" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#3568B2" font-weight="500">N</text>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="Egat.dc.html" style="color: #122323; text-decoration: none">EGAT</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2021–2025 · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">complete</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A graph neural network that lets bond features take part in attention, for predicting reaction and molecular properties. <em>J. Phys. Chem. A</em>, 2024.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showResearch }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a stack of reaction transition states, one ring opening into two alkenes" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <g opacity=".3"><path d="M24 26h26v26"/></g>
+            <g opacity=".55"><path d="M18 32h26v26"/></g>
+            <path d="M12 38h26"/><path d="M38 38v26"/><path d="M12 64h26"/>
+            <path class="m-flow" d="M12 38v26" stroke-dasharray="3 3.5"/>
+            <path d="M50 51h20m-6-5 6 5-6 5"/>
+            <path d="M80 34h28M80 39h28"/>
+            <path d="M80 63h28M80 68h28"/>
+          </g>
+          <text x="44" y="33" font-family="STIX Two Text" font-size="15" fill="#AF7100">‡</text>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="Rgd1.dc.html" style="color: #122323; text-decoration: none">RGD1 reaction dataset</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2021–2023 · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">complete</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs. <em>Scientific Data</em>, 2023.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showIndustry }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a hexagonal hub joining agents above to models below" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60 36 72 43v14l-12 7-12-7V43z"/>
+            <path d="M48 43 28 22M60 36V14M72 43 92 22"/>
+            <path d="M48 57 28 78M60 64v22M72 57 92 78"/>
+          </g>
+          <g class="m-pulse" fill="#F6B84D" stroke="#122323" stroke-width="1.5"><circle cx="28" cy="20" r="5"/><circle cx="60" cy="12" r="5"/><circle cx="92" cy="20" r="5"/></g>
+          <g fill="#EEF8F8" stroke="#122323" stroke-width="1.5"><rect x="23" y="76" width="10" height="10"/><rect x="55" y="84" width="10" height="10"/><rect x="87" y="76" width="10" height="10"/></g>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="ModelGateway.dc.html" style="color: #122323; text-decoration: none">Model Gateway</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Industry · 2025–present · <span style="border: 1px solid #007273; color: #007273; padding: 1px 6px">active</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">The Kubernetes platform that serves Lilly’s models to scientists, pipelines and LLM agents. I built the path from a local training run to a registered, served model. <em>Drug Discovery Today</em>, 2026.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showTools }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a five-membered ring with alkyl chains" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 54 22 45l14 7"/>
+            <path d="M36 52 52 41l16 11-6 18H42z"/>
+            <path d="M68 52 84 43l12 10"/>
+            <path d="M62 70 74 82h14"/>
+          </g>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="InteractiveRxn.dc.html" style="color: #122323; text-decoration: none">InteractiveRxn</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Tool · 2023–present · <span style="border: 1px dashed #915B00; color: #915B00; padding: 1px 6px">WIP</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A reaction viewer that draws to publication style, a benchmark of eight atom mappers on 2,100 verified reactions, maps of reaction space, ML-guided network search, reactor optimisation and an open-data catalogue. Written up as <a href="Writing.dc.html">a 19-post series</a>.</p>
+        </div>
+      </article>
+      </sc-if>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all' }; }
+  renderVals() {
+    const f = this.state.f;
+    const chips = [['all', 'All'], ['research', 'Research'], ['tools', 'Tools'], ['industry', 'Industry']].map(([k, l]) => ({ label: l, on: f === k, pick: () => this.setState({ f: k }),
+      style: 'font: 500 13px "IBM Plex Mono", monospace; border-radius: 999px; padding: 9px 16px; min-height: 38px; cursor: pointer; ' + (f === k ? 'background: #122323; color: #EEF8F8; border: 1px solid #122323' : 'background: transparent; color: #122323; border: 1px solid #C5D5D5') }));
+    return { chips, showResearch: f === 'all' || f === 'research', showTools: f === 'all' || f === 'tools', showIndustry: f === 'all' || f === 'industry' };
+  }
+}
+</script>
+</body>
+</html>

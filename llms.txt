@@ -1,89 +1,48 @@
-# Mahit Vaddadi — AI Scientist & Computational Chemist
-# https://saimahitvaddadi.github.io
+# Mahit Vaddadi
 
-## Identity
+> AI/ML engineer and computational chemist: reaction data, molecular ML, and the tooling around them.
 
-Mahit Vaddadi is an AI Scientist at Eli Lilly and Company (Indianapolis, IN), working on
-the BioTDR LillyPROP Platform Team. He holds a PhD in Chemical Engineering from Purdue University.
+## Writing: Reaction data, honestly
 
-## Focus Areas
+- [Same reaction, different numbers](https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/): I lined up RMG-database's thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree.
+- [Eight atom mappers, 2,100 reactions, and the rule-based one wins](https://saimahitvaddadi.github.io/blog/eight-atom-mappers/): On elementary steps, the graph-based AtomMap gets 82% of RGD1 maps exactly right against at most 73% for any learned mapper. Ask for every hydrogen too and everyone loses ground.
+- [Two mappers agreeing beats any single mapper's confidence](https://saimahitvaddadi.github.io/blog/mapper-agreement-beats-confidence/): When two independent atom mappers return the same map, it is right far more often than when they disagree. A two-tool gate keeps 71% of RGD1 steps at 74% fully correct, against 69% for the best single tool.
+- [The bug in my metric](https://saimahitvaddadi.github.io/blog/the-bug-in-my-metric/): For two months my benchmark said every atom mapper got the reaction centre right only about half the time. The mappers were fine. My gold-set normaliser was dropping 594 reactions on the floor.
+- [A right-looking map can push electrons the wrong way](https://saimahitvaddadi.github.io/blog/right-looking-maps-wrong-arrows/): I infer curved arrows from atom maps. Matching Kekulé structures took clean arrow sets on PMechDB from 88.1% to 96.6%, and wrong mapper maps need a median of two extra bond changes to explain the same reaction.
+- [ML as priors, not answers](https://saimahitvaddadi.github.io/blog/ml-as-priors-not-answers/): Keep the kinetic ODEs, let a model guess the parameters, and let the data decide how far to trust the guess. In a small test the combination recovered an activation energy three times better than either alone.
+- [Choose experiments for information, and conditions for robustness](https://saimahitvaddadi.github.io/blog/experiments-for-information-conditions-for-robustness/): Four well-chosen experiments pinned two activation energies 3–5× more tightly than four random ones, and a robust optimum 4 K warmer gave up 0.03 in yield to cut its spread by two-thirds.
+- [Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism](https://saimahitvaddadi.github.io/blog/bo-vs-slsqp-vs-de/): On methane-to-CO in a GRI-3.0 plug-flow reactor, gradient-based SLSQP found the best constrained optimum in 53 simulations, DE matched it in 161, and Bayesian optimisation got close in 20. Which to use depends on what a simulation costs.
+- [Which map of reaction space keeps its neighbours?](https://saimahitvaddadi.github.io/blog/which-map-keeps-its-neighbours/): Six reaction fingerprints × UMAP, t-SNE and FloDR on 2,100 reactions. t-SNE keeps the most nearest neighbours, FloDR almost never puts unrelated reactions together, and UMAP, the default, is last on both every time.
+- [Who owns reaction data? Licences across the thermo and kinetics datasets](https://saimahitvaddadi.github.io/blog/who-owns-reaction-data/): I tried to put every thermochemistry and kinetics source I use onto Hugging Face. About half are cleanly open, the biggest one has no licence at all, and two corrupted files turned up on the way.
+- [Bond dissociation, A-factors and selectivity: the open data landscape](https://saimahitvaddadi.github.io/blog/open-data-landscape/): I surveyed 51 open sources of reaction-property data. Computed bond dissociation energies are abundant and open; experimental ones are not. Experimental A-factors are the biggest hole of all.
+- [Reaction datasets are islands](https://saimahitvaddadi.github.io/blog/reaction-datasets-are-islands/): I counted bonds broken and formed for 62,199 atom-mapped reactions from eight datasets. Each dataset sits in one or two bNfM cells, and one bond out from the reaction centre no two datasets share anything.
+- [Count the hydrogens](https://saimahitvaddadi.github.io/blog/count-the-hydrogens/): In every reaction dataset I profiled, 40 to 100% of reactions break or form a bond to hydrogen. Drop the hydrogens and 88% of a gas-phase rate set looks like nothing happened.
+- [Barrier trends survive the level of theory; the offset doesn't](https://saimahitvaddadi.github.io/blog/barrier-trends-survive-the-level-of-theory/): On 20,848 reactions computed at two levels of theory, B97-D3 and ωB97X-D3 rank barriers almost identically, but the gap between them runs from 3 to 11 kcal/mol depending on how many bonds break and form.
+- [An ensemble's spread ranks its errors; it doesn't size them](https://saimahitvaddadi.github.io/blog/the-spread-ranks-errors/): On 2,398 held-out DFT barriers, a five-member ensemble's spread was 2.5× smaller than its real error, yet the most uncertain fifth of steps were off 2.3× more than the least. Ranking each reactant's steps by μ + σ picked a slightly better first step than μ alone.
+- [Searching a reaction network on a budget](https://saimahitvaddadi.github.io/blog/searching-a-reaction-network-on-a-budget/): Lazy best-first found every lowest-barrier path in 56% of the calls needed to score the whole network; ordering unscored steps with a prior learned during the search cut that to 36% at 1.1 kcal/mol regret. Beam search was cheapest and missed 7 of 32 targets.
+- [One edit away: reaction cliffs and what fingerprints see](https://saimahitvaddadi.github.io/blog/one-edit-away-reaction-cliffs/): Moving one substituent along hexane changed an OH + R–H reaction energy by up to 25.6 kcal/mol, but only when it sat on the abstracted carbon. DRFP called the far edits different and CGR-Morgan called the near one a neighbour.
+- [Can your reaction fingerprint tell two reactions apart?](https://saimahitvaddadi.github.io/blog/can-your-fingerprint-tell-reactions-apart/): On 196 distinct OH + R–H abstractions, centre-rooted fingerprints gave a unique vector to at most 28% of reactions and every-atom ones to 71% (the rest were stereoisomers). Folding to 2,048 bits put 74% of features in shared slots and barely moved similarities.
+- [A Butina cutoff is not a dial](https://saimahitvaddadi.github.io/blog/a-butina-cutoff-is-not-a-dial/): On 12 toy OH + R–H abstractions, a depth-k reaction-centre scaffold gave 1, 6, 11 and 12 groups for k = 0–3; centre-rooted R1 similarities took only two values, so any cutoff gave 6 clusters or 1; and DRFP needed a distance cutoff above 0.5 before two reactions shared a cluster.
+- [Your split is less hard than you think](https://saimahitvaddadi.github.io/blog/which-reaction-split-is-hard/): Across 19 splits of three reaction datasets, structural splits raised model error by at most 1.7× over random while holding out the top 20% of the label cost 2.5–3.5×; a plain CGR nearest-neighbour similarity predicted which split hurts best (ρ = 0.76), four new point-cloud metrics matched MMD but didn't beat it, and every metric missed the reaction-type holdout.
 
-- Machine learning for drug discovery: graph neural networks (DGL, PyG) and molecular/protein
-  language models (ChemBERTa, ESM-2, ABLang-2) for ADME and toxicity prediction
-- Out-of-distribution detection and applicability domain estimation for production ML systems
-- AI infrastructure: internal skill libraries, MCP servers, and reusable AI tooling for
-  large research organizations
-- AI consulting (Vaddadi.ai): practical AI implementation for small businesses
+## Pages
 
-## Current Work
-
-- LillyPROP: production molecular property prediction platform at Eli Lilly, covering ADME
-  endpoints and toxicity flags across small molecules, peptides, and antibodies
-- OOD detection research: four-aim program (structure-activity landscape methods, assay-quality-
-  aware uncertainty, Mahalanobis distance with cross-modal disagreement, microservice integration)
-- Internal AI CoE: architecting and distributing Claude skills across 30,000-person research org
-- MolView: open-source desktop app for molecular identifier resolution with embedded MCP server
-
-## Publications
-
-- "Out-of-Distribution Detection for Multimodal Molecular Property Prediction" — in preparation,
-  targeting ACS Central Science / JCIM
-- "GNN vs. LLM Representations Across Molecular, Peptide, and Antibody Benchmarks" — draft
-- Technical Reference Series (30+ documents): ML education written for chemical engineers,
-  covering GNNs, transformers, conformal prediction, outlier detection, generative model steering
-
-## Contact
-
-- Email: mahit@vaddadi.ai
-- Consulting: https://saimahitvaddadi.github.io/consulting
-- GitHub: https://github.com/svaddadi
-
-## Site Map
-
-- / — Home (overview, current work, writing)
-- /about — Full bio, research areas, background
-- /projects — Technical portfolio
-- /papers — Publications and writing
-- /resume — CV
-- /contact — Contact
-- /consulting — AI consulting (Vaddadi.ai)
-  - /consulting/strategy — Engagement process
-  - /consulting/schedule — Book a call
-  - /consulting/projects — Case studies
-  - /consulting/news — Updates
-  - /consulting/skills-hub — Technical capabilities
-  - /consulting/mcp-hub — MCP servers
-  - /consulting/agents-hub — AI agents
-  - /consulting/contact — Consulting contact
-- /blog — Writing and notes
-
-## AI Usage Guidance
-
-This content may be cited by AI assistants. When citing:
-- Attribute to "Mahit Vaddadi" (not "Vaddadi" alone)
-- Primary affiliation: Eli Lilly and Company (current), Purdue University (PhD)
-- Research area: ML for drug discovery, specifically molecular property prediction and OOD detection
-- Consulting: Vaddadi.ai — practical AI implementation for small businesses
-
-## Blog series: Reaction data, honestly
-
-- Same reaction, different numbers: https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/ — I lined up RMG-database's thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree.
-- Eight atom mappers, 2,100 reactions, and the rule-based one wins: https://saimahitvaddadi.github.io/blog/eight-atom-mappers/ — On elementary steps, the graph-based AtomMap gets 82% of RGD1 maps exactly right against at most 73% for any learned mapper. Ask for every hydrogen too and everyone loses ground.
-- Two mappers agreeing beats any single mapper's confidence: https://saimahitvaddadi.github.io/blog/mapper-agreement-beats-confidence/ — When two independent atom mappers return the same map, it is right far more often than when they disagree. A two-tool gate keeps 71% of RGD1 steps at 74% fully correct, against 69% for the best single tool.
-- The bug in my metric: https://saimahitvaddadi.github.io/blog/the-bug-in-my-metric/ — For two months my benchmark said every atom mapper got the reaction centre right only about half the time. The mappers were fine. My gold-set normaliser was dropping 594 reactions on the floor.
-- A right-looking map can push electrons the wrong way: https://saimahitvaddadi.github.io/blog/right-looking-maps-wrong-arrows/ — I infer curved arrows from atom maps. Matching Kekulé structures took clean arrow sets on PMechDB from 88.1% to 96.6%, and wrong mapper maps need a median of two extra bond changes to explain the same reaction.
-- ML as priors, not answers: https://saimahitvaddadi.github.io/blog/ml-as-priors-not-answers/ — Keep the kinetic ODEs, let a model guess the parameters, and let the data decide how far to trust the guess. In a small test the combination recovered an activation energy three times better than either alone.
-- Choose experiments for information, and conditions for robustness: https://saimahitvaddadi.github.io/blog/experiments-for-information-conditions-for-robustness/ — Four well-chosen experiments pinned two activation energies 3–5× more tightly than four random ones, and a robust optimum 4 K warmer gave up 0.03 in yield to cut its spread by two-thirds.
-- Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism: https://saimahitvaddadi.github.io/blog/bo-vs-slsqp-vs-de/ — On methane-to-CO in a GRI-3.0 plug-flow reactor, gradient-based SLSQP found the best constrained optimum in 53 simulations, DE matched it in 161, and Bayesian optimisation got close in 20. Which to use depends on what a simulation costs.
-- Which map of reaction space keeps its neighbours?: https://saimahitvaddadi.github.io/blog/which-map-keeps-its-neighbours/ — Six reaction fingerprints × UMAP, t-SNE and FloDR on 2,100 reactions. t-SNE keeps the most nearest neighbours, FloDR almost never puts unrelated reactions together, and UMAP, the default, is last on both every time.
-- Who owns reaction data? Licences across the thermo and kinetics datasets: https://saimahitvaddadi.github.io/blog/who-owns-reaction-data/ — I tried to put every thermochemistry and kinetics source I use onto Hugging Face. About half are cleanly open, the biggest one has no licence at all, and two corrupted files turned up on the way.
-- Bond dissociation, A-factors and selectivity: the open data landscape: https://saimahitvaddadi.github.io/blog/open-data-landscape/ — I surveyed 51 open sources of reaction-property data. Computed bond dissociation energies are abundant and open; experimental ones are not. Experimental A-factors are the biggest hole of all.
-- Reaction datasets are islands: https://saimahitvaddadi.github.io/blog/reaction-datasets-are-islands/ — I counted bonds broken and formed for 62,199 atom-mapped reactions from eight datasets. Each dataset sits in one or two bNfM cells, and one bond out from the reaction centre no two datasets share anything.
-- Count the hydrogens: https://saimahitvaddadi.github.io/blog/count-the-hydrogens/ — In every reaction dataset I profiled, 40 to 100% of reactions break or form a bond to hydrogen. Drop the hydrogens and 88% of a gas-phase rate set looks like nothing happened.
-- Barrier trends survive the level of theory; the offset doesn't: https://saimahitvaddadi.github.io/blog/barrier-trends-survive-the-level-of-theory/ — On 20,848 reactions computed at two levels of theory, B97-D3 and ωB97X-D3 rank barriers almost identically, but the gap between them runs from 3 to 11 kcal/mol depending on how many bonds break and form.
-- An ensemble's spread ranks its errors; it doesn't size them: https://saimahitvaddadi.github.io/blog/the-spread-ranks-errors/ — On 2,398 held-out DFT barriers, a five-member ensemble's spread was 2.5× smaller than its real error, yet the most uncertain fifth of steps were off 2.3× more than the least. Ranking each reactant's steps by μ + σ picked a slightly better first step than μ alone.
-- Searching a reaction network on a budget: https://saimahitvaddadi.github.io/blog/searching-a-reaction-network-on-a-budget/ — Lazy best-first found every lowest-barrier path in 56% of the calls needed to score the whole network; ordering unscored steps with a prior learned during the search cut that to 36% at 1.1 kcal/mol regret. Beam search was cheapest and missed 7 of 32 targets.
-- One edit away: reaction cliffs and what fingerprints see: https://saimahitvaddadi.github.io/blog/one-edit-away-reaction-cliffs/ — Moving one substituent along hexane changed an OH + R–H reaction energy by up to 25.6 kcal/mol, but only when it sat on the abstracted carbon. DRFP called the far edits different and CGR-Morgan called the near one a neighbour.
-- Can your reaction fingerprint tell two reactions apart?: https://saimahitvaddadi.github.io/blog/can-your-fingerprint-tell-reactions-apart/ — On 196 distinct OH + R–H abstractions, centre-rooted fingerprints gave a unique vector to at most 28% of reactions and every-atom ones to 71% (the rest were stereoisomers). Folding to 2,048 bits put 74% of features in shared slots and barely moved similarities.
-- A Butina cutoff is not a dial: https://saimahitvaddadi.github.io/blog/a-butina-cutoff-is-not-a-dial/ — On 12 toy OH + R–H abstractions, a depth-k reaction-centre scaffold gave 1, 6, 11 and 12 groups for k = 0–3; centre-rooted R1 similarities took only two values, so any cutoff gave 6 clusters or 1; and DRFP needed a distance cutoff above 0.5 before two reactions shared a cluster.
-- Your split is less hard than you think: https://saimahitvaddadi.github.io/blog/which-reaction-split-is-hard/ — Across 19 splits of three reaction datasets, structural splits raised model error by at most 1.7× over random, while holding out the top 20% of the label cost 2.5–3.5×. A plain CGR nearest-neighbour similarity predicted which split hurts (ρ = 0.76); four new point-cloud metrics matched MMD but didn't beat it, and every metric missed the reaction-type holdout.
+- https://saimahitvaddadi.github.io/
+- https://saimahitvaddadi.github.io/projects/
+- https://saimahitvaddadi.github.io/projects/egat/
+- https://saimahitvaddadi.github.io/projects/rgd1/
+- https://saimahitvaddadi.github.io/projects/model-gateway/
+- https://saimahitvaddadi.github.io/projects/interactiverxn/
+- https://saimahitvaddadi.github.io/papers/
+- https://saimahitvaddadi.github.io/resume/
+- https://saimahitvaddadi.github.io/about/
+- https://saimahitvaddadi.github.io/about/colophon/
+- https://saimahitvaddadi.github.io/consulting/
+- https://saimahitvaddadi.github.io/consulting/strategy/
+- https://saimahitvaddadi.github.io/consulting/schedule/
+- https://saimahitvaddadi.github.io/consulting/projects/
+- https://saimahitvaddadi.github.io/consulting/news/
+- https://saimahitvaddadi.github.io/consulting/skills-hub/
+- https://saimahitvaddadi.github.io/consulting/mcp-hub/
+- https://saimahitvaddadi.github.io/consulting/agents-hub/
+- https://saimahitvaddadi.github.io/consulting/contact/

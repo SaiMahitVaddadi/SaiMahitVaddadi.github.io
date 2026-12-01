@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Build saimahitvaddadi.github.io from src/.
+
+    python scripts/build.py --target prod      # -> dist/prod  (what github.io serves; see scripts/deploy_prod.py)
+    python scripts/build.py --target dev       # -> dist/dev   (the private Claude artifact; full consulting hub,
+                                               #    drafts, InteractiveRxn app under /interactiverxn/)
+
+Sources (all under src/):
+  site.json            routes, link map, threads, and the dev-only rules (one place)
+  pages/*.dc.html      pages exported from the "Site Refresh — v3 design" canvas (template language:
+                       {{ holes }}, <sc-for>, <sc-if>, onClick="{{ fn }}"; rendered in the browser by
+                       assets/dc.js and pre-rendered to static HTML by scripts/prerender.py)
+  posts/NN-slug.md     the blog series: JSON front matter between --- lines, HTML body
+  posts/figures/<slug>/fig/*.json   rxfig figure specs
+  templates/           Jinja2 templates for posts, the writing index and the page shell
+  assets/              site.css, dc.js, writing.js, fonts, blog/rxfig.*
+  icons.json           thread and post icons
+
+Conventions follow Morphogen (the generator behind the design): design tokens in one place, pages as
+data, self-hosted fonts, no third-party requests at runtime, a manifest of what was built, and a
+critic-style check (scripts/check.py) for overflow and errors at phone and desktop widths.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import posixpath
+import re
+import shutil
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+FM = re.compile(r"^---\n(.*?)\n---\n", re.S)
+
+
+# ---------------------------------------------------------------- URLs
+def rel(from_route: str, to: str, file_style: bool) -> str:
+    """Relative URL from a page (route ending in /) to an absolute site path, keeping #fragments."""
+    if not to.startswith("/") or to.startswith("//"):
+        return to
+    path, frag = (to.split("#", 1) + [""])[:2]
+    path, query = (path.split("?", 1) + [""])[:2]
+    is_dir = path.endswith("/")
+    target = path + ("index.html" if is_dir and file_style else "")
+    r = posixpath.relpath(target if target != "" else "/", from_route if from_route.endswith("/") else posixpath.dirname(from_route) + "/")
+    if is_dir and not file_style:
+        r = (r + "/") if r != "." else "./"
+    if r == ".":
+        r = "./"
+    return r + (("?" + query) if query else "") + (("#" + frag) if frag else "")
+
+
+def rewrite_internal(markup: str, route: str, file_style: bool, origin: str) -> str:
+    def fix(m):
+        attr, q, url = m.group(1), m.group(2), m.group(3)
+        u = url
+        if u.startswith(origin):
+            u = u[len(origin):] or "/"
+        if u.startswith("/") and not u.startswith("//"):
+            u = rel(route, u, file_style)
+        return f"{attr}={q}{u}{q}"
+    return re.sub(r'\b(href|src|data-rxfig)=(["\'])([^"\']*)\2', fix, markup)
+
+
+# ---------------------------------------------------------------- design-canvas pages
+def parse_dc(path: Path) -> dict:
+    s = path.read_text()
+    title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip()
+    helm = s[s.find("<helmet>") + 8: s.find("</helmet>")]
+    style = "\n".join(re.findall(r"<style>(.*?)</style>", helm, re.S))
+    markup = s[s.find("</helmet>") + 9: s.rfind("</x-dc>")].strip()
+    m = re.search(r"<script type=\"text/x-dc\" data-dc-script(?: data-props='(.*?)')?>(.*?)</script>", s, re.S)
+    props_spec = json.loads(html.unescape(m.group(1))) if m and m.group(1) else {}
+    props = {k: v.get("default") for k, v in props_spec.items() if not k.startswith("$") and isinstance(v, dict) and "default" in v}
+    code = m.group(2).strip() if m else "class Component extends DCLogic { renderVals() { return {}; } }"
+    # the canvas fixes each frame's height; on the site the page just fills the window
+    markup = re.sub(r"^(<div style=\"[^\"]*?)min-height: \d+px", r"\1min-height: 100vh", markup, count=1)
+    return {"title": title, "style": style, "markup": markup, "code": code, "props": props}
+
+
+def map_dc_links(markup: str, links: dict, target: str) -> str:
+    def fix(m):
+        name, frag = m.group(1), m.group(2) or ""
+        dest = links.get(name)
+        if isinstance(dest, dict):
+            dest = dest.get(target) or dest.get("prod")
+        if dest is None:
+            return m.group(0)
+        return f'href="{dest}{frag}"'
+    return re.sub(r'href="([A-Za-z0-9_]+)\.dc\.html(#[^"]*)?"', fix, markup)
+
+
+def fill_placeholders(markup: str, site: dict) -> str:
+    return (markup.replace("mailto:[email]", "mailto:" + site["email"]).replace("Email [email]", "Email " + site["email"])
+            .replace("https://www.linkedin.com/in/[handle]", site["linkedin"]))
+
+
+# ---------------------------------------------------------------- posts
+def load_posts(target: str, dev_only: dict) -> list[dict]:
+    posts = []
+    for p in sorted((SRC / "posts").glob("*.md")):
+        s = p.read_text()
+        m = FM.match(s)
+        meta = json.loads(m.group(1))
+        meta["body"] = s[m.end():]
+        meta["n_figs"] = len(re.findall(r'data-rxfig="', meta["body"]))
+        if meta.get("status", "published") != "published" and not (target == "dev" and dev_only.get("draft_posts")):
+            continue
+        posts.append(meta)
+    posts.sort(key=lambda x: x["order"])
+    return posts
+
+
+# ---------------------------------------------------------------- build
+def build(target: str, out: Path) -> dict:
+    cfg = json.loads((SRC / "site.json").read_text())
+    site, dev_only = cfg["site"], cfg["dev_only"] if target == "dev" else {}
+    file_style = target == "dev"
+    icons = {k: v.replace("'", '"') for k, v in json.loads((SRC / "icons.json").read_text()).items() if not k.startswith("_")}
+    threads = cfg["threads"]
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    env = Environment(loader=FileSystemLoader(str(SRC / "templates")), autoescape=select_autoescape(["html"]))
+    partials = SRC / "templates" / "partials"
+    built: list[str] = []
+
+    def write(route: str, text: str):
+        dest = out / route.lstrip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(text)
+        built.append(route)
+
+    def shell(route):
+        return {"site": site, "target": target, "route": route, "extra_css": [], "extra_head": [], "scripts": [], "tail": [],
+                "u": lambda p: rel(route, p, file_style)}
+
+    def prep(markup: str, route: str) -> str:
+        markup = map_dc_links(markup, cfg["links"], target)
+        markup = fill_placeholders(markup, site)
+        markup = re.sub(r"\b19([ -])post", lambda m: f"{n_posts}{m.group(1)}post", markup)  # the canvas was drawn at 19
+        return rewrite_internal(markup, route, file_style, site["origin"])
+
+    def dc_dest(name):
+        d = cfg["links"].get(name)
+        return d.get(target) or d.get("prod") if isinstance(d, dict) else d
+
+    app_on = target == "dev" and dev_only.get("interactiverxn_app")
+    posts = load_posts(target, dev_only)
+    n_posts = len(posts)
+
+    # -- design-canvas pages
+    (out / "assets" / "dc").mkdir(parents=True, exist_ok=True)
+    for page in cfg["pages"]:
+        if page.get("dev_only") and target != "dev":
+            continue
+        dc = page["dc"][target] if isinstance(page["dc"], dict) else page["dc"]
+        d = parse_dc(SRC / "pages" / f"{dc}.dc.html")
+        route = page["route"]
+        code = re.sub(r"(['\"])([A-Za-z0-9_]+)\.dc\.html(#[^'\"]*)?\1",
+                      lambda m: m.group(1) + rel(route, dc_dest(m.group(2)) + (m.group(3) or ""), file_style) + m.group(1) if dc_dest(m.group(2)) else m.group(0), d["code"])
+        code = code.replace(site["origin"] + "/blog/", "/blog/")
+        code = re.sub(r"(['\"])(/blog/[a-z0-9-]*/?)\1", lambda m: m.group(1) + rel(route, m.group(2), file_style) + m.group(1), code)
+        jsname = f"{dc}--{route.strip('/').replace('/', '-') or 'home'}"
+        (out / "assets" / "dc" / f"{jsname}.js").write_text(f"// {dc}: logic for the page's design-component template (see assets/dc.js)\nwindow.__DC = (function () {{\n{code}\nreturn Component;\n}})();\n")
+        ctx = shell(route)
+        first_p = re.search(r"<p[^>]*>([^<]{40,})", d["markup"])
+        ctx.update(title=page.get("title", d["title"]), description=page.get("description") or (html.unescape(first_p.group(1)).strip()[:180] if first_p else site["description"]),
+                   page_style=re.sub(r"body\{margin:0;?", "body{", d["style"]), markup=prep(d["markup"], route), prerender="",
+                   props_json=json.dumps(d["props"]).replace("'", "&#39;"),
+                   app_link=rel(route, "/interactiverxn/", file_style) if (app_on and (page.get("app_banner") or route == "/projects/")) else None,
+                   scripts=["/assets/dc.js", f"/assets/dc/{jsname}.js"])
+        if target == "dev" and route.startswith("/consulting/") and dc == "ConsultPublic":
+            ctx["dev_note"] = "this is the page visitors get on every /consulting/ route"
+        write(route, env.get_template("dc_page.html").render(**ctx))
+
+    # -- blog
+    header = (partials / "header_writing.html").read_text()
+    footer = (partials / "footer.html").read_text()
+    theme = "window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};"
+    for i, p in enumerate(posts):
+        route = f"/blog/{p['slug']}/"
+        figsrc = SRC / "posts" / "figures" / p["slug"]
+        if figsrc.exists():
+            shutil.copytree(figsrc, out / route.lstrip("/"), dirs_exist_ok=True)
+        ctx = shell(route)
+        app_base = rel(route, "/interactiverxn/", file_style).replace("index.html", "") if (target == "dev" and dev_only.get("interactiverxn_app_links")) else None
+        ctx.update(title=f"{p['title']} — Mahit Vaddadi", description=p["description"], og_type="article", post=p, total=len(posts),
+                   thread=threads[p["thread"]], icon=icons.get(p["slug"], ""), icons=icons, threads=threads, posts=posts,
+                   prev=posts[i - 1] if i else None, next=posts[i + 1] if i + 1 < len(posts) else None,
+                   body=rewrite_internal(p["body"], route, file_style, site["origin"]),
+                   header=prep(header, route), footer=prep(footer, route),
+                   app_link=None, extra_css=["/blog/assets/rxfig.css"],
+                   extra_head=[f"<script>{theme}window.RXFIG_APP={json.dumps(app_base)};</script>"],
+                   scripts=["/blog/assets/rxfig.mjs"])
+        write(route, env.get_template("post.html").render(**ctx))
+    # writing index
+    ctx = shell("/blog/")
+    ctx.update(title="Writing · Reaction data, honestly — Mahit Vaddadi",
+               description=f"A {len(posts)}-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.",
+               posts=posts, total=len(posts), threads=threads, thread_order=list(threads), icons=icons,
+               n_figures=sum(p["n_figs"] for p in posts), total_minutes=sum(p["read_minutes"] for p in posts),
+               header=prep(header, "/blog/"), footer=prep(footer, "/blog/"), extra_css=["/blog/assets/rxfig.css"],
+               extra_head=[f"<script>{theme}window.RXFIG_APP=null;</script>"], scripts=["/blog/assets/rxfig.mjs", "/assets/writing.js"])
+    write("/blog/", env.get_template("writing.html").render(**ctx))
+
+    # -- redirects (old URLs keep working)
+    for old, new in cfg["redirects"].items():
+        tgt = rel(old, new, file_style)
+        write(old, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={tgt}"><link rel="canonical" href="{site["origin"]}{new}"></head><body><p class="redirect">This page moved to <a href="{tgt}">{new}</a>.</p></body></html>')
+
+    # -- assets
+    shutil.copytree(SRC / "assets", out / "assets", dirs_exist_ok=True, ignore=shutil.ignore_patterns("blog"))
+    shutil.copytree(SRC / "assets" / "blog", out / "blog" / "assets", dirs_exist_ok=True)
+    rx = out / "blog" / "assets" / "rxfig.js"
+    rx.rename(out / "blog" / "assets" / "rxfig.mjs")  # .mjs: loaded as a module by the shell
+    for f in (SRC / "static").iterdir():
+        if f.is_file():
+            shutil.copy(f, out / f.name)
+
+    # -- sitemap, llms.txt, manifest (prod lists only public routes)
+    public = [r for r in built if target == "dev" or not any(r == o for o in cfg["redirects"])]
+    if target == "prod":
+        (out / "sitemap-0.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                           + "".join(f"<url><loc>{site['origin']}{r}</loc></url>" for r in public) + "</urlset>\n")
+        (out / "sitemap-index.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{site["origin"]}/sitemap-0.xml</loc></sitemap></sitemapindex>\n')
+        lines = [f"# {site['name']}", "", f"> {site['description']}", "", "## Writing: Reaction data, honestly", ""]
+        lines += [f"- [{p['title']}]({site['origin']}/blog/{p['slug']}/): {p['blurb']}" for p in posts]
+        lines += ["", "## Pages", ""] + [f"- {site['origin']}{r}" for r in public if not r.startswith("/blog/")]
+        (out / "llms.txt").write_text("\n".join(lines) + "\n")
+    else:
+        (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    manifest = {"target": target, "routes": sorted(built), "posts": [p["slug"] for p in posts], "external_origins": [],
+                "dev_only_rules": dev_only, "file_style_links": file_style}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    return manifest
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--target", choices=["prod", "dev"], required=True)
+    ap.add_argument("--out", type=Path, default=None)
+    a = ap.parse_args()
+    out = a.out or ROOT / "dist" / a.target
+    m = build(a.target, out)
+    print(f"{a.target}: {len(m['routes'])} pages, {len(m['posts'])} posts -> {out}")
+
+
+if __name__ == "__main__":
+    main()

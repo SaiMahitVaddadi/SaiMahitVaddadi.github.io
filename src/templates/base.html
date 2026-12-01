@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="Mahit Vaddadi">
+{% if target == 'dev' %}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ site.origin }}{{ route }}">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:url" content="{{ site.origin }}{{ route }}">
+<meta property="og:image" content="{{ site.origin }}/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="{{ u('/favicon.svg') }}">
+<link rel="stylesheet" href="{{ u('/assets/site.css') }}">
+{% for css in extra_css %}<link rel="stylesheet" href="{{ u(css) }}">
+{% endfor %}{% if page_style %}<style>{{ page_style | safe }}</style>
+{% endif %}{% for line in extra_head %}{{ line | safe }}
+{% endfor %}</head>
+<body{% if body_class %} class="{{ body_class }}"{% endif %}>
+<a class="skip" href="#main-content">Skip to content</a>
+{% if target == 'dev' %}<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site{% if dev_note %} · {{ dev_note | safe }}{% endif %}</div>
+{% endif %}{% block body %}{% endblock %}
+{% for js in scripts %}<script src="{{ u(js) }}"{% if js.endswith('.mjs') %} type="module"{% endif %}></script>
+{% endfor %}{% for line in tail %}{{ line | safe }}
+{% endfor %}</body>
+</html>
