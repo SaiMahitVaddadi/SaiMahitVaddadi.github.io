@@ -52,7 +52,7 @@ a{color:#007273}a:hover{color:#122323}
   <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px">
     <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px" data-t="Main.002"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Projects</p>
     <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 64px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 620px" data-t="Main.003">Things I’ve built and measured</h1>
-    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px" data-t="Main.004">Four projects, each with a paper or code you can check. A reaction dataset, the graph network I trained on it, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px" data-t="Main.004">Six projects, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
 
     <fieldset style="border: 0; padding: 0; margin: 44px 0 0">
       <legend style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 10px" data-t="Main.005">Show</legend>
@@ -78,9 +78,40 @@ a{color:#007273}a:hover{color:#122323}
           <text x="45" y="77" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#3568B2" font-weight="500">N</text>
         </svg>
         <div style="min-width: 0">
-          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="Egat.dc.html" style="color: #122323; text-decoration: none">EGAT</a></h2>
-          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2021–2025 · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">complete</span></p>
-          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A graph neural network that lets bond features take part in attention, for predicting reaction and molecular properties. <em>J. Phys. Chem. A</em>, 2024.</p>
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="Egat.dc.html" style="color: #122323; text-decoration: none">EGAT for reactions</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2021–2024 · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">published</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">Activation energies from reactant and product graphs. Every model hits the same 4 kcal/mol floor, set by the data, and none transfer across reaction classes. <em>J. Phys. Chem. A</em>, 2024.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showResearch }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a benzene-like ring with three property read-outs" style="flex: none">
+        <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 26 58 36v22L40 68 22 58V36z"/><path d="M58 47h20"/></g>
+        <g fill="#EEF8F8" stroke="#122323" stroke-width="1.4"><circle cx="40" cy="26" r="3.4"/><circle cx="58" cy="36" r="3.4"/><circle cx="58" cy="58" r="3.4"/><circle cx="40" cy="68" r="3.4"/><circle cx="22" cy="58" r="3.4"/><circle cx="22" cy="36" r="3.4"/></g>
+        <g class="m-pulse"><rect x="80" y="26" width="30" height="6" rx="3" fill="#F6B84D"/><rect x="80" y="44" width="22" height="6" rx="3" fill="#007273"/><rect x="80" y="62" width="14" height="6" rx="3" fill="#3568B2"/></g>
+      </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="EgatMolecules.dc.html" style="color: #122323; text-decoration: none">EGAT for molecules</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2023–2025 · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">manuscript</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">The same model on molecular properties against Chemprop, with an honest critique: residuals close the gap on small data, and error falls as a power law in local data density.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showResearch }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a bond breaking into two radical fragments, each with one unpaired electron" style="flex: none">
+        <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linecap="round"><path d="M18 50h22"/><path d="M80 50h22"/><path d="M44 50h8" stroke-dasharray="2 3"/><path d="M68 50h8" stroke-dasharray="2 3"/></g>
+        <g fill="#EEF8F8" stroke="#122323" stroke-width="1.4"><circle cx="18" cy="50" r="4"/><circle cx="40" cy="50" r="4"/><circle cx="80" cy="50" r="4"/><circle cx="102" cy="50" r="4"/></g>
+        <circle class="m-pulse" cx="40" cy="38" r="3" fill="#F6B84D" stroke="#AF7100"/><circle class="m-pulse" style="animation-delay: .8s" cx="80" cy="38" r="3" fill="#F6B84D" stroke="#AF7100"/>
+        <text x="60" y="78" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#4D5F5F">A–B → A• + •B</text>
+      </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="EgatOpenShell.dc.html" style="color: #122323; text-decoration: none">EGAT for open-shell molecules</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2023–2025 · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">thesis chapter</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">Radical thermochemistry, framed as molecules and as reactions. Bond dissociation energies work; several open-shell targets barely beat the mean.</p>
         </div>
       </article>
       </sc-if>
