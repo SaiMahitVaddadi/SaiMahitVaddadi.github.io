@@ -430,7 +430,7 @@ T.strip1d = (host, s, W, ctx) => {
 };
 
 T.band = (host, s, W, ctx) => {
-  const left = 58, right = W - 12, top = 14, ph = Math.min(300, Math.max(220, W * 0.45)), base = top + ph, H = base + 48;
+  const left = 58, right = W - 12, top = 14, ph = Math.min(300, Math.max(220, W * 0.45)), base = top + ph, legRows = s.legend === true ? s.lines.reduce((acc, l) => { const wd = 30 + l.label.length * 6.2; if (acc.x > 0 && acc.x + wd > W - 70) { acc.r++; acc.x = 0; } acc.x += wd; return acc; }, { r: 1, x: 0 }).r : 0, H = base + 48 + legRows * 15 + (legRows ? 6 : 0);
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': s.title }, host);
   const X = s.x.vals, sx = scale(X[0], X[X.length - 1], left, right), sy = scale(s.y.min, s.y.max, base, top);
   axisX(svg, sx, base, left, right, s.x.label, { top }); axisY(svg, sy, left, base, top, s.y.label, { right });
@@ -441,7 +441,11 @@ T.band = (host, s, W, ctx) => {
     const d = 'M' + X.map((x, i) => `${f1(sx(x))} ${f1(sy(b.hi[i]))}`).join('L') + 'L' + X.map((x, i) => [x, i]).reverse().map(([x, i]) => `${f1(sx(x))} ${f1(sy(b.lo[i]))}`).join('L') + 'Z';
     el('path', { d, fill: b.color, 'fill-opacity': 0.16 }, g);
   }
-  for (const l of s.lines) el('path', { d: 'M' + X.map((x, i) => `${f1(sx(x))} ${f1(sy(l.y[i]))}`).join('L'), fill: 'none', stroke: l.color, 'stroke-width': 2.2 }, g);
+  for (const l of s.lines) {
+    const pts = X.map((x, i) => [x, l.y[i]]).filter((p) => p[1] != null);
+    el('path', { d: 'M' + pts.map(([x, y]) => `${f1(sx(x))} ${f1(sy(y))}`).join('L'), fill: 'none', stroke: l.color, 'stroke-width': l.width || 2.2, 'stroke-dasharray': l.dash || null }, g);
+    if (s.markers) pts.forEach(([x, y]) => el('circle', { cx: f1(sx(x)), cy: f1(sy(y)), r: 3.6, fill: l.color, stroke: BG, 'stroke-width': 1.2 }, g));
+  }
   const vl = (s.vlines || []).map((v, k) => {
     const x = sx(v.x), ln = el('line', { x1: x, x2: x, y1: top, y2: top, stroke: v.color, 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }, svg);
     const lines = wrapText(v.label, W < 520 ? 18 : 30);
@@ -449,8 +453,9 @@ T.band = (host, s, W, ctx) => {
     lines.forEach((ln2, q) => { const ts = el('tspan', { x: x + (k ? 6 : -6), dy: q ? 13 : 0 }, t); ts.textContent = ln2; });
     return { d: 1500 + k * 400, set: (tt) => { ln.setAttribute('y2', top + (base - top) * tt); t.setAttribute('opacity', tt > 0.6 ? 1 : 0); } };
   });
-  // legend
-  let yy = H - 6; const lg = el('g', {}, svg);
+  // legend (opt-in: s.legend === true lists the lines under the plot)
+  let yy = base + 62; const lg = el('g', {}, svg);
+  if (s.legend === true) { let lx2 = left; s.lines.forEach((l) => { const wd = 30 + l.label.length * 6.2; if (lx2 > left && lx2 + wd > right) { lx2 = left; yy += 15; } el('line', { x1: lx2, x2: lx2 + 14, y1: yy - 4, y2: yy - 4, stroke: l.color, 'stroke-width': 2.4, 'stroke-dasharray': l.dash || null }, lg); txt(lg, lx2 + 18, yy, l.label, { class: 'rxf-tick' }); lx2 += wd; }); }
   // hover crosshair
   const cross = el('line', { y1: top, y2: base, stroke: MUT, 'stroke-width': 1, opacity: 0 }, svg);
   const hit = el('rect', { x: left, y: top, width: right - left, height: base - top, fill: 'transparent' }, svg);
@@ -459,7 +464,8 @@ T.band = (host, s, W, ctx) => {
     const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * (W / b.width);
     let i = 0, bd = 1e9; X.forEach((x, k) => { const dd = Math.abs(sx(x) - px); if (dd < bd) { bd = dd; i = k; } });
     cross.setAttribute('x1', sx(X[i])); cross.setAttribute('x2', sx(X[i])); cross.setAttribute('opacity', 0.6);
-    tipBox.innerHTML = `<b>${X[i]} K</b><br>` + s.lines.map((l) => `${esc(l.label)}: ${l.y[i].toFixed(3)}`).join('<br>') + s.bands.map((b2) => `<br>band: ${b2.lo[i].toFixed(3)}–${b2.hi[i].toFixed(3)}`).join('');
+    const dg = s.yDigits ?? 3, xu = s.xUnit ?? ' K', xp = s.xPrefix ?? '';
+    tipBox.innerHTML = `<b>${xp}${X[i]}${xu}</b><br>` + s.lines.filter((l) => l.y[i] != null).map((l) => `${esc(l.label)}: ${l.y[i].toFixed(dg)}`).join('<br>') + s.bands.map((b2) => `<br>band: ${b2.lo[i].toFixed(3)}–${b2.hi[i].toFixed(3)}`).join('');
     tipBox.hidden = false; tipBox.style.left = `${(sx(X[i]) / W) * b.width}px`; tipBox.style.top = `${(top / H) * b.height + 20}px`;
   });
   hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); tipBox.hidden = true; });
