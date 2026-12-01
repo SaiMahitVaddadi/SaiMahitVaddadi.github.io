@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which atom maps can you trust? — an InteractiveRxn lesson</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which atom maps can you trust? — an InteractiveRxn lesson">
+<meta property="og:description" content="A lesson with figures: how eight atom-mapping runs (seven models) did on 2,100 reactions with known maps, and why implicit hydrogens break analysis.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A lesson with figures: how eight atom-mapping runs (seven models) did on 2,100 reactions with known maps, and why implicit hydrogens break analysis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Cpath d=%27M5 9l5-3 5 3v6l-5 3-5-3z%27 fill=%27none%27 stroke=%27%231a1a1a%27 stroke-width=%271.8%27/%3E%3Cpath d=%27M16 13h7m-3-3 3 3-3 3%27 fill=%27none%27 stroke=%27%232a5db0%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="InteractiveRxn home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l5-3 5 3v6l-5 3-5-3z" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><path d="M16 13h7m-3-3 3 3-3 3" fill="none" stroke="#2a5db0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      InteractiveRxn
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="index.html#draw">Draw</a><a href="index.html#mechanism">Mechanism</a><a href="index.html#networks">Networks</a><a href="reactions.html">Reactions</a><a href="explore.html">Explore</a><a href="reactor.html">Reactor</a><a href="degradation.html">Degradation</a><a href="benchmark.html" aria-current="true">Benchmark</a><a href="data.html">Data</a><a href="index.html#run">Run it</a><a href="index.html#writing">Writing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px">
+  <p class="eyebrow">Benchmark · a lesson in four parts</p>
+  <h1 style="font-size:clamp(32px,4.4vw,50px)">Which atom maps can you trust?</h1>
+  <p class="lede" style="max-width:760px">Every reaction centre, every curved arrow and every “bonds broken / formed” label on this site starts from an atom map. This lesson covers what an atom map is, how to grade one, what we measured on 2,100 reactions with known answers, and why dropping hydrogens is a bigger problem than it looks.</p>
+
+  <div class="lesson">
+    <nav class="toc" aria-label="Lesson contents">
+      <ol>
+        <li><a href="#l0">Objectives</a></li>
+        <li><a href="#l1">What an atom map is</a></li>
+        <li><a href="#l2">How to grade a mapper</a></li>
+        <li><a href="#l3">Eight mappers, 2,100 reactions</a></li>
+        <li><a href="#l4">Where they fail</a></li>
+        <li><a href="#l5">Agreement as a filter</a></li>
+        <li><a href="#l6">The hydrogen problem</a></li>
+        <li><a href="#l7">Pass and fail, case by case</a></li>
+        <li><a href="#l8">Older toolkits</a></li>
+        <li><a href="#l9">What to test next</a></li>
+        <li><a href="#l10">Takeaways &amp; exercises</a></li>
+      </ol>
+    </nav>
+    <article>
+      <section id="l0">
+        <div class="obj"><b>Learning objectives</b>
+          <p style="margin:6px 0 0">By the end of this lesson you should be able to:</p>
+          <ol class="tight" style="margin-top:6px">
+            <li>Explain why two atom maps of the same reaction can give different chemistry.</li>
+            <li>Say what “exact map” and “reaction-centre agreement” measure, and why rates must come with counts and intervals.</li>
+            <li>Predict which reactions a learned mapper will get wrong: off-distribution, many bonds changing, pericyclic.</li>
+            <li>Use agreement between independent mappers as a filter, and know what it costs in coverage.</li>
+            <li>Explain why implicit hydrogens hide reaction steps, and estimate how often.</li>
+          </ol>
+        </div>
+        <p class="small" style="color:var(--muted);margin-top:10px">Time: about 40 minutes, or 15 if you only read the figures. Prerequisites: reaction SMILES and the idea of a bond breaking or forming.</p>
+      </section>
+
+      <section id="l1">
+        <h2>1. What an atom map is</h2>
+        <p>A reaction SMILES lists molecules before and after. An <b>atom map</b> adds a number to each atom, so you know which atom in the products came from which atom in the reactants: <code>[CH3:1][Br:2].[OH-:3]&gt;&gt;[CH3:1][OH:3].[Br-:2]</code>. The bonds that differ between the two sides make up the <b>reaction centre</b>. Change the map and you change the centre, even when the molecules stay the same.</p>
+        <div class="ask"><b>Question</b>The Diels–Alder reaction of butadiene and ethylene forms two C–C bonds and shifts a π bond. Could a map make it look like something else, even with the same reactant and product structures?</div>
+        <figure class="fig" id="f1"><div class="pair"><div><div class="cap">Hand-checked map</div><div id="f1a"></div></div><div><div class="cap" id="f1b-cap">RXNMapper’s map</div><div id="f1b"></div></div></div>
+          <figcaption><b>Figure 1.</b> The same Diels–Alder reaction under two atom maps. Arrows are inferred from each map. Green bonds form; red dashed bonds break. The hand-checked map gives the textbook ring of three arrows. The learned mapper’s map is valid SMILES and balances perfectly, yet it describes different bonds changing, so its arrows are wrong. All four learned mappers we tested got this reaction wrong.</figcaption></figure>
+        <p><b>What to notice:</b> nothing in a wrong map looks wrong. It parses and it balances. You can only catch it by comparing against a known answer, or against another mapper.</p>
+      </section>
+
+      <section id="l2">
+        <h2>2. How to grade a mapper</h2>
+        <p>Grading needs reactions whose maps are <i>known</i>. We built three gold sets: <b>RGD1</b> and <b>RDB7</b>, elementary steps whose maps come from the reaction-path calculation itself, and 500 <b>expert-mapped literature reactions</b> from Jaworski et al.’s golden set (USPTO rows excluded; part of it comes from Reaxys), which look like what learned mappers were trained on. We call this set <i>“literature”</i> below; earlier versions called it “patent”. Map numbers are arbitrary, so we never compare them directly. Instead we compare the atom-to-atom correspondence the map implies, allowing for symmetric atoms (<code>compare_gold.py</code>).</p>
+        <figure class="fig"><div id="f2"></div><figcaption><b>Figure 2.</b> What the gold sets contain, counted by how many bonds break (b) and form (f). Large changes are common everywhere: steps with five or more bond changes are 21% of RGD1 (249/1,200), 19% of RDB7 (74/400) and 33% of the literature set (115 of the 351 with a reaction centre). Of the literature set’s 500 reactions, 21 change no bond (b0f0, not drawn) and 149 still have no reaction centre after the normaliser fix, because their leaving groups and reagents are unmapped.<div class="evidence">Counts: gold strata in <code>examples/atom_mapping_gold/gold_*.jsonl</code></div></figcaption></figure>
+        <p>Two scores: <b>exact map</b> means the correspondence matches the gold one for every heavy atom. <b>Reaction-centre agreement</b> is a different measure, not a stricter one: only the bonds that change must match, so a tool can get the centre right with an imperfect map (Chytorch-RxnMap scores 46.2% exact on RGD1 but 60.8% on reaction centres, 555/1,200 against 726/1,194). Every rate carries its count k/n (hover any point); Figure 3 also draws the Wilson 95% interval. In-distribution and off-distribution numbers are never pooled, because pooling would hide the gap we are measuring.</p>
+      </section>
+
+      <section id="l3">
+        <h2>3. Eight mappers, 2,100 reactions</h2>
+        <p><b>What we did.</b> We stripped every atom map from the 2,100 gold reactions and gave each tool the same unmapped reaction SMILES. We collected the map it returned and scored it against the gold map in three ways:</p>
+        <ul class="tight">
+          <li><b>Exact map, all atoms with H:</b> the heavy-atom map is exact <i>and</i> every hydrogen starts and ends on the same atoms as in the gold map. The mappers only map heavy atoms, so the hydrogens are placed the way this app places them and the result is checked. This needs gold that labels its hydrogens (RGD1, RDB7).</li>
+          <li><b>Exact map, heavy atoms only:</b> every heavy atom ends up matched to the same partner as in the gold map. Hydrogens and symmetric atoms are allowed to swap.</li>
+          <li><b>Reaction centre:</b> the atoms whose bonds break, form or change order are exactly the gold ones. This is what decides whether a highlighted centre or a curved arrow is drawn correctly.</li>
+        </ul>
+        <p>Every one of the 2,100 reactions, with how each mapper did on it, is in the <a href="reactions.html">reaction explorer</a>: a UMAP map of reaction space, a sortable table and a CSV download.</p>
+        <p>Indigo was re-run on all 2,100 reactions with the others, and that run is what Figure 3 plots (8.3% exact on RGD1, 100/1,200). Section 8 also shows an earlier run of Indigo and RDT on a 400-step RGD1 sample and 42 curated reactions; there Indigo scored 15.5% (62/400), because that sample and its settings differ. rxnutils wraps RXNMapper 0.4.3 and agrees with it on 1,197 of 1,200 RGD1 reactions, so the eight runs are seven distinct models.</p>
+        <div class="row" style="justify-content:space-between"><p style="margin:0"><b>How to read it:</b> each dot is one tool on one dataset. The faint bar is its 95% Wilson interval: with this many reactions, the true rate very likely lies inside the bar, so overlapping bars mean “no clear difference”. Hover a dot for the exact count.</p><div class="seg" role="group" aria-label="Metric"><button type="button" data-m="allh" aria-pressed="true">Exact map (all atoms, with H)</button><button type="button" data-m="exact" aria-pressed="false">Exact map (heavy atoms)</button><button type="button" data-m="center" aria-pressed="false">Reaction centre</button></div></div>
+        <p class="small" id="f3-note" style="color:var(--muted);margin:6px 0 0"></p>
+        <figure class="fig"><div id="f3"></div><figcaption><b>Figure 3.</b> Accuracy of each mapper on each dataset, grouped by how the tool works. <i>Heavy atoms:</i> on the literature set (blue) the learned mappers reach 79–86% exact; on elementary steps (orange, purple) the best reach 73%. <i>Reaction centre:</i> for most tools close to the heavy-atom rate, because a right map almost always gives the right centre; Chytorch-RxnMap and AgaveChem are exceptions, getting more centres right than maps. <i>All atoms with H:</i> RXNMapper drops from 69% to 51% on RGD1, and LocalMapper from 72% to 59%. Even a perfect heavy-atom map can reach only 85% here, because 15% of RGD1 steps move a hydrogen in a way the H counts cannot reveal (Section 6). Indigo and RDT sit well below the learned mappers; AtomMap, also rule- and graph-based, beats them all on elementary steps. <b>Correction (Nov 2026):</b> an earlier version said every tool’s centre rate was near or below 50%. That came from a bug in our gold normaliser, which counted reactions whose gold “had no centre” as tool failures. The fix restored a centre for 445 of them (367 RGD1, 78 RDB7); 149 literature reactions still have none, because their leaving groups are unmapped, and they are left out of the centre score.</figcaption></figure>
+        <figure class="fig"><div id="f4"></div><figcaption><b>Figure 4.</b> The same exact-map rates as a slope from in-distribution to off-distribution. Every tool loses ground moving from the literature set to elementary steps: 7–20 points for most, and over 30 points for Chytorch-RxnMap. Most off-distribution failures are <i>silent</i>: the output still parses and balances. Not all: on RGD1, AgaveChem returns nothing for 138 reactions, and Chytorch returns invalid output for 39.</figcaption></figure>
+      </section>
+
+      <section id="l4">
+        <h2>4. Where they fail</h2>
+        <div class="ask"><b>Question</b>If a mapper is right 73% of the time on RGD1, is it right 73% of the time on every kind of step?</div>
+        <div class="row" style="justify-content:space-between"><p style="margin:0"><b>How to read it:</b> each line is one tool; each point pools the RGD1 steps with that many bonds broken or formed. The switch picks how “right” is judged, and it changes Figures 3, 5, 6 and 7 together. Hover a point for the exact count.</p><div class="seg" role="group" aria-label="Metric"><button type="button" data-m="allh" aria-pressed="true">Exact map (all atoms, with H)</button><button type="button" data-m="exact" aria-pressed="false">Exact map (heavy atoms)</button><button type="button" data-m="center" aria-pressed="false">Reaction centre</button></div></div>
+        <p class="small" id="f5-note" style="color:var(--muted);margin:6px 0 0"></p>
+        <figure class="fig"><div id="f5"></div><figcaption><b>Figure 5.</b> Accuracy on RGD1, split by how many bonds break or form. <i>Heavy atoms:</i> from one to four bond changes most learned tools get worse, though not monotonically (RXNMapper v2 goes 74.1 → 74.7 → 69.3 → 64.0%): the best reach 64% at four changes, and Chytorch-RxnMap falls to about 30%. Steps with five or more changes recover for most tools, so bond count alone does not predict failure. <i>All atoms with H:</i> the five-plus steps collapse instead (AtomMap 21%, against 81% on heavy atoms). Those big steps are where hydrogens move in ways the H counts cannot show.</figcaption></figure>
+      </section>
+
+      <section id="l5">
+        <h2>5. Agreement as a filter</h2>
+        <p>A tool’s own confidence score did not separate right maps from wrong ones. <b>Agreement</b> between two independent tools did.</p>
+        <div class="row" style="justify-content:space-between"><p style="margin:0"><b>How to read it:</b> left, how often each pair of tools returns the same heavy-atom map; right, how often a tool is right when its partner agrees and when it does not. The switch sets what “right” means. Hover a cell for counts.</p><div class="seg" role="group" aria-label="Metric"><button type="button" data-m="allh" aria-pressed="true">Exact map (all atoms, with H)</button><button type="button" data-m="exact" aria-pressed="false">Exact map (heavy atoms)</button><button type="button" data-m="center" aria-pressed="false">Reaction centre</button></div></div>
+        <p class="small" id="f6-note" style="color:var(--muted);margin:6px 0 0"></p>
+        <figure class="fig"><div id="f6"></div><figcaption><b>Figure 6.</b> Left: how often each pair of tools gives the same map on RGD1. rxnutils wraps RXNMapper, so it agrees with it about 99.8% of the time and is not an independent vote. Right: on heavy atoms, when two of the original six agree, either one is right 84.0% of the time; when they disagree, 38.3% (each reaction counts once per pair, so these rates are not independent draws). Switch the measure to see the same split for all eight runs, AtomMap included; there the “disagrees” bar scores the first tool of each pair.</figcaption></figure>
+        <div class="row" style="justify-content:space-between"><p style="margin:0"><b>How to read it:</b> each dot is one way of deciding when to trust a map. Further right keeps more reactions; higher means more of the kept maps are right. Hover a dot for counts.</p><div class="seg" role="group" aria-label="Metric"><button type="button" data-m="allh" aria-pressed="true">Exact map (all atoms, with H)</button><button type="button" data-m="exact" aria-pressed="false">Exact map (heavy atoms)</button><button type="button" data-m="center" aria-pressed="false">Reaction centre</button></div></div>
+        <p class="small" id="f7-note" style="color:var(--muted);margin:6px 0 0"></p>
+        <figure class="fig"><div id="f7"></div><figcaption><b>Figure 7.</b> A gate trades coverage for precision. Accepting a map only when RXNMapper v2 and LocalMapper agree keeps 71% of RGD1 steps, and 85.6% of those are exact (732 of 855). Unanimity across all six is 93.4% exact, but it covers only a third of the steps. AtomMap alone (82% exact on heavy atoms) already beats every learned mapper, and gating it with LocalMapper keeps 71% of steps at 91% exact. Below the gate the honest output is “no map”, and that is what the backend’s <code>/api/mapping/map</code> returns.</figcaption></figure>
+      </section>
+
+      <section id="l6">
+        <h2>6. The hydrogen problem</h2>
+        <p>Most reaction data leaves hydrogens out. In <code>[CH2:4]</code> the two hydrogens are a count, not atoms, so they carry no map numbers. If a hydrogen moves from one carbon to an oxygen, the counts change. But when hydrogens are swapped, or relayed through another molecule, the counts on every atom can come out the same as before. Then the step is <b>invisible</b>.</p>
+        <p>We tested this directly. Every reaction below was published with all its hydrogens written out and mapped. We analysed each one twice: once as published, and once after folding every hydrogen back into an implicit count. Each time we compared the bond changes and the inferred arrows (<code>examples/hydrogen_study</code>).</p>
+        <figure class="fig"><div id="f8"></div><figcaption><b>Figure 8.</b> Share of reactions whose analysis survives dropping explicit hydrogens. <b>Undercount</b>: some bond changes disappear, usually a hydrogen relay or exchange. <b>Wrong H</b>: the same number of changes, but a hydrogen ends up on the wrong atom. <b>Refused</b>: nothing changes in the counts at all, so no centre is found. E2/SN2 steps move at most one hydrogen and always pass. RGD1’s multi-hydrogen steps fail 15% of the time.</figcaption></figure>
+        <figure class="fig"><div class="pair"><div><div class="cap">Hydrogens explicit (as published)</div><div id="f9a"></div></div><div><div class="cap">Hydrogens implicit</div><div id="f9b"></div></div></div>
+          <figcaption id="f9cap"><b>Figure 9.</b> One RGD1 step drawn both ways.</figcaption></figure>
+        <p>The problem compounds with the mappers. Of the 2,100 gold reactions, <span id="h-pub"></span> can have a reaction centre computed as published, and <span id="h-norm"></span> still can after hydrogens are written the way most tools write them. The rest are literature reactions whose leaving groups are not mapped, plus six RGD1 rows with no heavy-atom bond change (two with no change at all; four are hydrogen exchanges or E/Z isomerisations). (An earlier version of this page said 72%. Our normaliser had kept stereo-defining hydrogens with their map numbers, which unbalanced the gold; that is fixed.) The real cost of implicit hydrogens is the one Figure 3’s <i>all atoms</i> view shows: a learned mapper reads implicit-H SMILES, so it cannot say which hydrogen moved even when its heavy-atom map is perfect.</p>
+      </section>
+
+      <section id="l7">
+        <h2>7. Pass and fail, case by case</h2>
+        <p>Seven open mappers on our 28 hand-checked reactions (AAMUtils ran on 8 of them): 14 in-distribution synthesis, metabolic and industrial steps, and 14 off-distribution pyrolysis, combustion and pericyclic ones. Click any cell to compare that tool’s arrows with the hand-checked ones.</p>
+        <figure class="fig"><div id="f10" style="overflow-x:auto"></div><div class="pair" id="f10pair" style="margin-top:12px"></div><figcaption><b>Figure 10.</b> ✓ means the tool’s map gives the same atom correspondence as the hand-checked map. Claisen, degenerate Cope and carbonyl-ene reactions defeat every tool. Diels–Alder defeats all four learned tools, while the two minimum-chemical-distance tools (SLAPMapper, SynKit) get it right. Agreement among several tools is therefore <i>not</i> proof of correctness: on Diels–Alder three tools share one wrong map and RXNMapper v2 gives another, and on Claisen every tool agrees on a wrong answer. The ✓ and ✗ rows pool 14 in-distribution and 14 off-distribution reactions, so read them reaction by reaction. The ✓ and ✗ here come from <code>compare_gold.mapping_equivalent</code> on heavy atoms. The summary stored with the raw results used a stricter check, so a few cells differ; for example, LocalMapper’s retro-Diels–Alder passes here.</figcaption></figure>
+      </section>
+
+      <section id="l8">
+        <h2>8. Older toolkits</h2>
+        <figure class="fig"><div id="f11"></div><figcaption><b>Figure 11.</b> EPAM Indigo’s <code>automap</code> and EBI’s Reaction Decoder Tool (RDT), on our 42 curated reactions and on 400 RGD1 steps. Both are rule- and graph-based. They are fast (Indigo maps ~100–500 reactions per second; RDT took 236 s for 42) but far less accurate than the learned mappers. Indigo’s failures are mostly valid but wrong maps (209 on RGD1-400), with fewer invalid ones (129).</figcaption></figure>
+      </section>
+
+      <section id="l9">
+        <h2>9. Three more mappers and databases, tried</h2>
+        <p>The survey of sources is in <code>docs/reaction-databases.md</code>. Section 9 of the earlier draft listed three things to test next. Here is what happened with each.</p>
+
+        <h3>9a. MAPPA: we ran it</h3>
+        <p>MAPPA (Zou et al., arXiv:2611.25052) does not return one map. It searches for every map that needs the fewest bond and hydrogen events, then removes maps that are the same up to molecular symmetry. So the right question to ask is not “is its map right?” but “is the right map in the set it returns?” We built MAPPA locally (its native engine and the z3 solver), gave each reaction a time limit, and asked two things of it:</p>
+        <ul class="tight">
+          <li><b>Covered</b>: MAPPA returned at least one balanced map.</li>
+          <li><b>Gold in set</b>: one of the minimum-event maps is the same as the reference map, up to symmetry. We used MAPPA’s own checker (<code>bench/decoded_reference.verify_decoded</code>).</li>
+        </ul>
+        <figure>
+          <table class="mappa">
+            <thead><tr><th>Set</th><th>n</th><th>Covered</th><th>Gold in minimum-event set</th><th>Timeouts</th></tr></thead>
+            <tbody>
+<tr><td>Curated textbook steps</td><td class="num">20</td><td><span class="bar" style="--w:100%"></span> 100.0%</td><td><span class="bar g" style="--w:90%"></span> 90.0% <small>(18/20)</small></td><td class="num">0</td></tr>
+<tr><td>Radical and pericyclic steps</td><td class="num">8</td><td><span class="bar" style="--w:88%"></span> 87.5%</td><td><span class="bar g" style="--w:62%"></span> 62.5% <small>(5/8)</small></td><td class="num">0</td></tr>
+<tr><td>RGD1 sample</td><td class="num">150</td><td><span class="bar" style="--w:99%"></span> 99.3%</td><td><span class="bar g" style="--w:91%"></span> 91.3% <small>(137/150)</small></td><td class="num">0</td></tr>
+<tr><td>RDB7 sample</td><td class="num">150</td><td><span class="bar" style="--w:95%"></span> 95.3%</td><td><span class="bar g" style="--w:86%"></span> 86.0% <small>(129/150)</small></td><td class="num">0</td></tr>
+<tr><td>Literature set sample (in-distribution)</td><td class="num">150</td><td><span class="bar" style="--w:94%"></span> 94.0%</td><td><span class="bar g" style="--w:73%"></span> 73.3% <small>(110/150)</small></td><td class="num">1</td></tr>
+            </tbody>
+          </table>
+          <figcaption><b>Figure 12.</b> MAPPA on the same reactions used in Figures 3–10. Runner: <code>examples/atom_mapping/run_mappa.py</code>; raw output: <code>results/mappa_gold.json</code>.</figcaption>
+        </figure>
+        <p><b>How to read it.</b> These numbers are not comparable with the exact-match rates in Figure 3. A learned mapper gets one guess; MAPPA gets a set, and a set that contains the answer can still contain wrong ones. What the figure does show is that on elementary steps (RGD1, RDB7, the curated set) the reference map is almost always one of the cheapest maps. So when a learned tool gets one of those steps wrong, the likely cause is that it picked the wrong one of several equally cheap answers, not that it missed the cheap one. That is the ambiguity Section 6 measured, though we have not checked it map by map. The literature set does worst here (73%). Real lab reactions often take a longer path than the minimum, so the reference is not always the cheapest map. The radical set is small (8), so its 62% is three misses, not a trend.</p>
+
+        <h3>9b. PMechDB: arrows on 1,336 polar elementary steps</h3>
+        <p>PMechDB is a curated set of polar arrow-pushing steps. Its full download needs a registered account and acceptance of a non-commercial, no-derivatives licence. Its authors, however, also publish the steps they used to train their reaction predictor in an open GitHub repository (<code>rjmille3/pmechrp_models</code>). We used the 1,337-step test split from there. That copy has reactants and products but not PMechDB’s own maps or arrows. So we cannot yet say whether our arrows are <i>the</i> arrows. We can ask a weaker question: each row is known to be a single polar step, so does our pipeline (map, then infer arrows) produce a clean single-step arrow set? “Clean” means every electron pair that moves has a partner, the bonds that change form one connected centre, and there are 1–4 arrows.</p>
+        <figure>
+          <table class="mappa">
+            <thead><tr><th>Pipeline</th><th>Clean arrow set</th></tr></thead>
+            <tbody>
+<tr><td>RXNMapper map → arrows (aromatic bonds counted as 1.5)</td><td><span class="bar" style="--w:88%"></span> 88.1% <small>(1,177/1,336)</small></td></tr>
+<tr><td>RXNMapper map → arrows (Kekulé structures matched, current code)</td><td><span class="bar g" style="--w:97%"></span> 96.6% <small>(1,290/1,336)</small></td></tr>
+<tr><td>Indigo automap → arrows</td><td><span class="bar" style="--w:7%"></span> 7.4% <small>(99/1,336)</small></td></tr>
+            </tbody>
+          </table>
+          <figcaption><b>Figure 13.</b> Arrow inference on PMechDB polar steps. Runner: <code>examples/pmechdb/run_arrows.py</code>; counts in <code>results/pmechdb_arrows.json</code>. The steps themselves are not redistributed.</figcaption>
+        </figure>
+        <p><b>What the first run found.</b> Arrow pushing needs whole bonds. Our code had counted an aromatic bond as 1.5, so whenever a ring gained or lost aromaticity in the step (an electrophile adding to pyrrole, a Wheland intermediate) half an electron pair was left over and the arrows could not close. The fix picks the Kekulé structures of the two sides that differ least. That is the drawing a chemist would choose. It raised the clean rate from 88% to 97%. Of the 46 steps still not clean, 27 need more than four arrows. Some of those are wrong maps (a ring scrambled by the mapper); others are steps drawn to land on one particular resonance form. Another 11 cannot be mapped at all, mostly hydride transfers where the mapper leaves the H unmapped. Indigo is no use as a second opinion here: it leaves most atoms of these charged intermediates unmapped, so the two tools agreed on only 15 steps. RMechDB (radical steps) is only available through the registration form, so it is not here.</p>
+
+        <h3>9c. The Grzybowski mapper: run on all 2,100</h3>
+        <p>Jaworski et al. (<i>Nat. Commun.</i> 2019) minimise the bonds cut, count bonds to H, and add chemist rules. The code is public (<code>github.com/w-jaworski/AtomMap</code>, OCaml, LGPL-3.0). We built it and ran it on every gold reaction with a 30-second limit: 2,082 mapped, 15 timed out, 3 gave no map. Its own SMILES output is not always valid, so we take only its atom correspondence and copy the map numbers onto the input molecules (<code>examples/atom_mapping/run_atommap.py</code>).</p>
+        <p>On the two elementary-step sets, whose gold comes from quantum chemistry and is independent of every mapper, it is the best tool we tested. RGD1: 82.3% exact on heavy atoms and 69.3% with every hydrogen (best learned tool 72.8% and 59.4%). RDB7: 79.3% and 74.8% (72.5% and 61.2%). The literature set (85.4%) is <i>not</i> a fair test: all 500 reactions come from the Jaworski benchmark itself. Its weak spot is a long tail of slow cases: most reactions map in well under a second, but 15 hit the 30-second limit (counted as wrong). It appears in Figures 3, 5, 6 and 7 under every measure.</p>
+      </section>
+
+      <section id="l10">
+        <h2>10. Takeaways</h2>
+        <div class="take"><ol class="tight">
+          <li>A valid, balanced atom map can still be wrong, and nothing in the map itself will tell you.</li>
+          <li>On elementary steps the rule-and-graph AtomMap (Grzybowski group) beats every learned mapper we tested: 82% exact on RGD1 against at most 73%. A few reactions take it very long.</li>
+          <li>Learned mappers are strong on literature chemistry (up to 86% exact) and weak on elementary steps (at best 73% exact on heavy atoms, and at best 59% on RGD1 when every hydrogen must be right too).</li>
+          <li>From one to four bond changes, the more bonds change, the worse they do. Bond count alone does not explain every failure.</li>
+          <li>Two independent tools agreeing is a useful gate: 84% correct when they agree, 38% when they don’t. Tools that wrap the same model are not independent.</li>
+          <li>The reference map is usually among the cheapest maps (Figure 12). So learned tools probably fail by picking the wrong cheap answer, more than by missing the cheap one.</li>
+          <li>Push arrows on Kekulé structures matched across the step, never on aromatic 1.5 bonds: that alone took clean arrows on PMechDB steps from 88% to 97%.</li>
+          <li>Implicit hydrogens hide steps. On RGD1, 15% of steps lose or misplace a bond change when hydrogens are left implicit. Keep hydrogens explicit wherever the chemistry moves them.</li>
+        </ol></div>
+        <h3 style="margin-top:22px">Exercises</h3>
+        <ol>
+          <li>In Figure 10, find a reaction that the learned tools fail and the minimum-chemical-distance tools pass. Open both maps. Which bond does the learned tool break that it shouldn’t?</li>
+          <li>Using Figure 7, what fraction of all RGD1 steps would get a correct map if you used the two-tool gate and refused everything else? Compare it with using RXNMapper v2 alone.</li>
+          <li>Open a “Wrong H” example in the Mechanism viewer on the main page and switch between the explicit- and implicit-H maps. Which hydrogen moved, and why can the counts not tell?</li>
+          <li>Figure 13 counts “clean” arrow sets, not correct ones. What would you need from the full PMechDB download to score correctness, and what would you change in <code>compare_gold.py</code>?</li>
+          <li>In Figure 12, MAPPA finds the gold map in its set for 91% of RGD1 steps, but no learned mapper gets more than 73% of elementary steps exactly right (Figure 3). What does the gap tell you about where RXNMapper’s errors come from?</li>
+        </ol>
+        <h3>References</h3>
+        <ol class="small">
+          <li>Zhao, Q. et al. Comprehensive exploration of graphically defined reaction spaces (RGD1). <i>Sci. Data</i> (2023).</li>
+          <li>Schwaller, P. et al. Extraction of organic chemistry grammar from unsupervised learning of chemical reactions (RXNMapper). <i>Sci. Adv.</i> 7, eabe4166 (2021).</li>
+          <li>Chen, S., An, S., Babazade, R., Jung, Y. Precise atom-to-atom mapping for organic reactions via human-in-the-loop machine learning (LocalMapper). <i>Nat. Commun.</i> 15, 2250 (2024).</li>
+          <li>Jaworski, W. et al. Automatic mapping of atoms across both simple and complex chemical reactions. <i>Nat. Commun.</i> 10, 1434 (2019).</li>
+          <li>Zou, Y., Nieto Faza, O., Hussain, S., Bernales, V., Aspuru-Guzik, A. MAPPA: Mapping of Atoms by Progressive Pattern Assembly with Molecular Symmetry. arXiv:2611.25052 (2026).</li>
+          <li>Heid, E. &amp; Green, W. H. Machine learning of reaction properties via learned representations of the condensed graph of reaction. <i>J. Chem. Inf. Model.</i> (2022); data: github.com/hesther/reactiondatabase.</li>
+          <li>Jochum, C., Gasteiger, J., Ugi, I. The principle of minimum chemical distance. <i>Angew. Chem. Int. Ed.</i> 19, 495 (1980).</li>
+          <li>Rahman, S. A. et al. Reaction Decoder Tool (RDT). <i>Bioinformatics</i> (2016).</li>
+          <li>Tavakoli, M. et al. PMechDB: a public database of elementary polar reaction steps. <i>J. Chem. Inf. Model.</i> 64, 1975 (2024).</li>
+          <li>Tavakoli, M. et al. RMechDB: a public database of elementary radical reaction steps. <i>J. Chem. Inf. Model.</i> 63, 1114 (2023).</li>
+        </ol>
+      </section>
+    </article>
+  </div>
+<!-- irxn:related -->
+<!-- /irxn:related -->
+</main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>InteractiveRxn · by Sai Mahit Vaddadi · structures and arrows drawn with Octet-Draw (Apache-2.0) and RDKit (BSD-3) · <a href="index.html#credits">credits and licences</a></span><span>Data: <code>results/mapping_three_ways.json</code> (eight runs), <code>results/atom_mapping_gold_benchmark.json</code> (original six-tool run), <code>results/hydrogen_study.json</code>. Gold sets: RGD1 (Zhao et al., <i>Sci Data</i> 2023, CC BY 4.0, doi:10.6084/m9.figshare.21066901) and RDB7 (Spiekermann et al., <i>Sci Data</i> 2022, CC BY 4.0, doi:10.5281/zenodo.6618262), sampled and re-mapped; the literature set is Jaworski et al.’s expert-mapped golden set as distributed in Lin et al.’s Reaction_Data_Cleaning (LGPL-2.1).</span></div></footer>
+<script type="module" src="js/lesson.js"></script>
+</body>
+</html>
