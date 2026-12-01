@@ -1,0 +1,20 @@
+site/vendor/octet.js is a build of parts of Octet-Draw (render.ts, cdxml.ts, docstyle.ts and
+their imports), https://github.com/SamChemMan/Octet-Draw
+
+Copyright 2026 Sam Ellis
+Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software distributed under the
+License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
+
+Used unmodified as a library; InteractiveRxn calls render(), arrowShapes(), sweepBend(),
+arialInk() and toCdxml() from site/js/mech-render.js and site/js/mechanism.js.
+
+---- Octet-Draw NOTICE (reproduced as Apache-2.0 section 4(d) requires) ----
+Octet Draw
+Copyright 2026 Sam Ellis
+
+This product includes software made by Sam Ellis (https://octet.software).
+
+If you use Octet Draw in work that you publish, please cite it. The citation
+is in CITATION.cff at https://github.com/SamChemMan/Octet-Draw.
