@@ -135,3 +135,22 @@ img,svg{max-width:100%}
 
 /* ---------- small pages ---------- */
 .redirect{max-width:640px;margin:80px auto;padding:0 32px;font-size:18px}
+/* writing overview (prod while the series is dev-only) */
+.w-ov{flex:999 1 560px;min-width:0}
+.w-ov-h{margin:0 0 18px;font:720 26px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.w-ov-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.w-ov-card{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;background:#fff;border:1px solid var(--rule);border-top:3px solid;border-radius:10px;padding:18px 20px}
+.w-ov-card svg{width:26px;height:26px}
+.w-ov-card h3{margin:0 0 6px;font:700 18px/1.2 'Bricolage Grotesque',sans-serif}
+.w-ov-card p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.w-ov-note{margin:26px 0 0;font-size:16px;line-height:1.55}
+.w-ov-note span{display:inline-block;width:18px;height:3px;background:#F6B84D;vertical-align:middle;margin-right:10px}
+/* phone: two-column CV rows (date | entry) stack instead of squeezing the entry */
+@media (max-width:600px){[style*="grid-template-columns: minmax(120px, 180px) minmax(0, 1fr)"]{grid-template-columns:minmax(0,1fr)!important}}
+/* writing previews: the whole first panel fits the card, marks only (labels are unreadable at this size) */
+.w-prev svg text,.w-prev .rxf-ptitle,.w-prev .rxf-title,.w-prev .rxf-annot,.w-prev .rxf-callout{display:none!important}
+.w-prev .rxf-panel~.rxf-panel{display:none!important}
+.w-prev .rxf-live{height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.w-prev .rxf-body,.w-prev .rxf-panel{width:100%;height:100%}
+.w-prev svg{display:block;width:100%!important;height:128px!important;max-height:128px}
+@media (max-width:760px){.w-prev svg{height:118px!important}}

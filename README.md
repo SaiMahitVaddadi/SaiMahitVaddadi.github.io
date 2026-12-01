@@ -10,24 +10,30 @@ The site is now built from `src/` by a small Python build (the v3 design from th
 
 | Target | Where it goes | What it contains |
 |---|---|---|
-| `prod` | the repo root (GitHub Pages serves it) | public pages; every `/consulting/*` route is the "under construction" page; only `status: published` posts; no InteractiveRxn app (the project page is the WIP card) |
-| `dev` | a private Claude artifact ("saimahitvaddadi.github.io — dev") | everything in prod plus the full consulting hub (amber "draft" bar), draft posts, and the whole InteractiveRxn app under `/interactiverxn/` with "open in InteractiveRxn" links switched on |
+| `prod` | the repo root (GitHub Pages serves it) | public pages only. Writing is an overview page (topics, no post list); no posts are built, and every old `/blog/<slug>/` URL redirects to `/blog/`. No consulting pages or nav item (old `/consulting/*` URLs redirect home), no Morphogen pages, colophon link or credit. No InteractiveRxn app (the project page is the WIP card) |
+| `dev` | a private Claude artifact ("saimahitvaddadi.github.io — dev") | everything in prod plus all 24 posts and the full Writing index, the consulting hub (amber "draft" bar), Morphogen, and the whole InteractiveRxn app under `/interactiverxn/` with "open in InteractiveRxn" links switched on |
 
-The dev-only rules live in one place: `dev_only` in `src/site.json`.
+The rules live in one place, `src/site.json`: `dev_only` lists what only dev builds, and the `prod` block says how prod hides the rest (`posts: false`, `writing: "overview"`, `hide_route_prefixes`, `hide_links_to`, `remove_text`, `redirect_hidden`). In page markup, `data-dev-only` / `data-prod-only` mark elements for one target.
 
 ```bash
 pip install -r requirements.txt && python -m playwright install chromium
 
 # prod → repo root
 python scripts/build.py --target prod
+# InteractiveRxn is public (site.json prod.interactiverxn_public): host the filtered public copy at /interactiverxn/
+scripts/sync_interactiverxn.sh ~/Documents/GitHub/InteractiveRxn/site/dist dist/prod
+python scripts/irxn_prod_filter.py dist/prod/interactiverxn --rdkit ~/Documents/GitHub/InteractiveRxn/site/dist/rdkit
+#   drops the literature (Jaworski, partly Reaxys-derived) rows, the Rad-6-RE and log-rate examples, gated Data-page
+#   rows and links to individual posts; dev keeps all of it
 python scripts/prerender.py dist/prod                       # static HTML for no-JS readers and search
 python scripts/check.py dist/prod --old-urls scripts/old-urls.txt   # errors, 4xx, overflow at 1280/390 px, links, old URLs
+python scripts/qa_layout.py dist/prod --shots shots/prod        # overlaps and cut-offs at 1440/1280/768/390 px; exits 1 on findings
 python scripts/deploy_prod.py                                # replaces the previous build at the root
 
 # dev → dist/dev (then publish dist/dev as the private artifact)
 python scripts/build.py --target dev
 scripts/sync_interactiverxn.sh ~/Documents/GitHub/InteractiveRxn/site/dist dist/dev
-python scripts/prerender.py dist/dev && python scripts/check.py dist/dev
+python scripts/prerender.py dist/dev && python scripts/check.py dist/dev && python scripts/qa_layout.py dist/dev
 ```
 
 ### Adding a post

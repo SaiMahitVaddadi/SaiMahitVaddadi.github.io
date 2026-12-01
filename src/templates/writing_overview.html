@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+{{ header | safe }}
+<main id="main-content" class="w-main w-overview">
+  <div class="w-side">
+    <p class="w-eyebrow"><span></span>Writing</p>
+    <h1 class="w-h1 m-rise">Reaction data, honestly</h1>
+    <p class="w-lede">What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what "similar reaction" means.</p>
+    <p class="w-sub">Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.</p>
+    <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads, data, atom maps, kinetics and reaction space, flowing into one series">
+      <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
+      <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
+      <g fill="none" stroke-width="2.4" stroke-linecap="round">
+        {% for t in thread_order %}<path class="m-flow" d="M160 {{ 20 + loop.index0 * 44 }} C222 {{ 20 + loop.index0 * 44 }} 235 95 300 95" stroke="{{ threads[t].colour }}" style="animation-delay:{{ loop.index0 * 0.3 }}s"/>
+        {% endfor %}
+      </g>
+      {% for t in thread_order %}<g transform="translate(14 {{ 8 + loop.index0 * 44 }})" color="{{ threads[t].colour }}"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ icons['thread-' ~ t] | safe }}</svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">{{ threads[t].label }}</text></g>
+      {% endfor %}
+      <path d="M300 95 c10-28 22-28 32 0" fill="none" stroke="#122323" stroke-width="1.6" class="m-draw" pathLength="1"/>
+      <circle class="m-pulse" cx="300" cy="95" r="7" fill="#F6B84D"/>
+      <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">soon</text>
+    </svg>
+  </div>
+  <section class="w-ov" aria-label="What I write about">
+    <h2 class="w-ov-h">What I write about</h2>
+    <ul class="w-ov-list">
+      {% for t in thread_order %}<li class="w-ov-card m-rise" style="animation-delay:{{ loop.index0 * 0.08 }}s;border-top-color:{{ threads[t].colour }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg>
+        <div><h3>{{ threads[t].label }}</h3><p>{{ threads[t].blurb }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="w-ov-note"><span></span>Posts are in progress. In the meantime, <a href="{{ u('/projects/') }}">Projects</a> and <a href="{{ u('/papers/') }}">Papers</a> cover the work they'll draw on.</p>
+  </section>
+</main>
+{{ footer | safe }}
+</div>
+{% endblock %}

@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Writing · Reaction data, honestly — Mahit Vaddadi</title>
-<meta name="description" content="A 24-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.">
+<title>Writing — Mahit Vaddadi</title>
+<meta name="description" content="Notes on reaction data, atom maps, kinetics and what &#39;similar reaction&#39; means. First posts soon.">
 <meta name="author" content="Mahit Vaddadi">
 <link rel="canonical" href="https://saimahitvaddadi.github.io/blog/">
-<meta property="og:title" content="Writing · Reaction data, honestly — Mahit Vaddadi">
-<meta property="og:description" content="A 24-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.">
+<meta property="og:title" content="Writing — Mahit Vaddadi">
+<meta property="og:description" content="Notes on reaction data, atom maps, kinetics and what &#39;similar reaction&#39; means. First posts soon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saimahitvaddadi.github.io/blog/">
 <meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/rxfig.css">
-<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP=null;</script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
@@ -32,311 +30,70 @@
         <a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
         <a href="../resume/" style="color: #122323; text-decoration: none">CV</a>
         <a href="../about/" style="color: #122323; text-decoration: none">About</a>
-        <a href="../consulting/" style="color: #122323; text-decoration: none">Consulting</a>
-        <a href="../about/colophon/" style="color: #122323; text-decoration: none">Morphogen</a>
+        
+        
       </div>
     </nav>
   </header>
 
-<main id="main-content" class="w-main">
+<main id="main-content" class="w-main w-overview">
   <div class="w-side">
-    <p class="w-eyebrow"><span></span>Writing · a series</p>
+    <p class="w-eyebrow"><span></span>Writing</p>
     <h1 class="w-h1 m-rise">Reaction data, honestly</h1>
     <p class="w-lede">What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what "similar reaction" means.</p>
-    <p class="w-sub">Each post is built around one or two results, with interactive figures drawn from the data itself.</p>
-    <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads — data, atom maps, kinetics and reaction space — flowing into one series, with a molecule and an energy barrier along the way">
+    <p class="w-sub">Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.</p>
+    <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads, data, atom maps, kinetics and reaction space, flowing into one series">
       <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
       <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
       <g fill="none" stroke-width="2.4" stroke-linecap="round">
-        <path class="m-flow" d="M14 28 C120 28 150 95 300 95" stroke="#007273" style="animation-delay:0.0s"/>
-        <path class="m-flow" d="M14 72 C120 72 150 95 300 95" stroke="#B33A1A" style="animation-delay:0.3s"/>
-        <path class="m-flow" d="M14 116 C120 116 150 95 300 95" stroke="#915B00" style="animation-delay:0.6s"/>
-        <path class="m-flow" d="M14 160 C120 160 150 95 300 95" stroke="#122323" style="animation-delay:0.8999999999999999s"/>
+        <path class="m-flow" d="M160 20 C222 20 235 95 300 95" stroke="#007273" style="animation-delay:0.0s"/>
+        <path class="m-flow" d="M160 64 C222 64 235 95 300 95" stroke="#B33A1A" style="animation-delay:0.3s"/>
+        <path class="m-flow" d="M160 108 C222 108 235 95 300 95" stroke="#915B00" style="animation-delay:0.6s"/>
+        <path class="m-flow" d="M160 152 C222 152 235 95 300 95" stroke="#122323" style="animation-delay:0.8999999999999999s"/>
         
       </g>
-      <g transform="translate(14 8)" color="#007273"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">Data</text></g>
-      <g transform="translate(14 52)" color="#B33A1A"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">Atom maps</text></g>
-      <g transform="translate(14 96)" color="#915B00"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">Kinetics &amp; search</text></g>
-      <g transform="translate(14 140)" color="#122323"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">Reaction space</text></g>
+      <g transform="translate(14 8)" color="#007273"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Data</text></g>
+      <g transform="translate(14 52)" color="#B33A1A"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Atom maps</text></g>
+      <g transform="translate(14 96)" color="#915B00"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Kinetics &amp; search</text></g>
+      <g transform="translate(14 140)" color="#122323"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Reaction space</text></g>
       
       <path d="M300 95 c10-28 22-28 32 0" fill="none" stroke="#122323" stroke-width="1.6" class="m-draw" pathLength="1"/>
       <circle class="m-pulse" cx="300" cy="95" r="7" fill="#F6B84D"/>
-      <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">24 posts</text>
+      <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">soon</text>
     </svg>
-    <div class="w-stats" aria-label="The series in numbers">
-      <div><b>24</b><span>posts</span></div>
-      <div><b>68</b><span>interactive figures</span></div>
-      <div><b>101</b><span>minutes to read all</span></div>
-    </div>
-    <div class="w-chips" role="group" aria-label="Filter posts by thread">
-      <button type="button" class="w-chip" data-thread="all" aria-pressed="true">All</button>
-      <button type="button" class="w-chip" data-thread="data" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>Data</button>
-      <button type="button" class="w-chip" data-thread="maps" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg>Atom maps</button>
-      <button type="button" class="w-chip" data-thread="kinetics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg>Kinetics &amp; search</button>
-      <button type="button" class="w-chip" data-thread="space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg>Reaction space</button>
-      
-    </div>
-    <p class="w-count" aria-live="polite">Showing all 24 posts</p>
-    <ul class="w-threads">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span><b>Data.</b> Where reaction numbers come from, and how much they disagree.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg><span><b>Atom maps.</b> Which atom becomes which, and what breaks when the map is wrong.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg><span><b>Kinetics &amp; search.</b> Rates, optimisers and searching reaction networks on a budget.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg><span><b>Reaction space.</b> Fingerprints, maps and splits: what &#39;similar reaction&#39; means.</span></li>
+  </div>
+  <section class="w-ov" aria-label="What I write about">
+    <h2 class="w-ov-h">What I write about</h2>
+    <ul class="w-ov-list">
+      <li class="w-ov-card m-rise" style="animation-delay:0.0s;border-top-color:#007273">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+        <div><h3>Data</h3><p>Where reaction numbers come from, and how much they disagree.</p></div>
+      </li>
+      <li class="w-ov-card m-rise" style="animation-delay:0.08s;border-top-color:#B33A1A">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg>
+        <div><h3>Atom maps</h3><p>Which atom becomes which, and what breaks when the map is wrong.</p></div>
+      </li>
+      <li class="w-ov-card m-rise" style="animation-delay:0.16s;border-top-color:#915B00">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg>
+        <div><h3>Kinetics &amp; search</h3><p>Rates, optimisers and searching reaction networks on a budget.</p></div>
+      </li>
+      <li class="w-ov-card m-rise" style="animation-delay:0.24s;border-top-color:#122323">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg>
+        <div><h3>Reaction space</h3><p>Fingerprints, maps and splits: what &#39;similar reaction&#39; means.</p></div>
+      </li>
       
     </ul>
-  </div>
-  <ol class="w-list">
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">01</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M4 7h16"/><path d="M4 7l-2.5 6h5z"/><path d="M20 7l-2.5 7h5z"/></svg></span>
-      <div>
-        <h2><a href="same-reaction-different-numbers/">Same reaction, different numbers</a></h2>
-        <p>I lined up RMG-database&#39;s thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>11 min read</span><span>7 figures</span></p>
-      </div>
-      <a class="w-prev" href="same-reaction-different-numbers/" aria-label="Open Same reaction, different numbers" tabindex="-1"><figure class="rxf" data-rxfig="same-reaction-different-numbers/fig/fig1_overlap.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="maps">
-      <span class="w-n"><b style="color:#B33A1A">02</b><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="3" r="1"/><circle cx="19.8" cy="7.5" r="1"/><circle cx="19.8" cy="16.5" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="4.2" cy="16.5" r="1"/><circle cx="4.2" cy="7.5" r="1"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <div>
-        <h2><a href="eight-atom-mappers/">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></h2>
-        <p>On elementary steps, the graph-based AtomMap gets 82% of RGD1 maps exactly right against at most 73% for any learned mapper. Ask for every hydrogen too and everyone loses ground.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#B33A1A"></i>Atom maps</span><span>4 min read</span><span>3 figures</span></p>
-      </div>
-      <a class="w-prev" href="eight-atom-mappers/" aria-label="Open Eight atom mappers, 2,100 reactions, and the rule-based one wins" tabindex="-1"><figure class="rxf" data-rxfig="eight-atom-mappers/fig/p2_heavy_vs_allh.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="maps">
-      <span class="w-n"><b style="color:#B33A1A">03</b><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/><path d="M10.6 12.2l1.2 1.3 2-2.4"/></svg></span>
-      <div>
-        <h2><a href="mapper-agreement-beats-confidence/">Two mappers agreeing beats any single mapper&#39;s confidence</a></h2>
-        <p>When two independent atom mappers return the same map, it is right far more often than when they disagree. A two-tool gate keeps 71% of RGD1 steps at 74% fully correct, against 69% for the best single tool.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#B33A1A"></i>Atom maps</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="mapper-agreement-beats-confidence/" aria-label="Open Two mappers agreeing beats any single mapper&#39;s confidence" tabindex="-1"><figure class="rxf" data-rxfig="mapper-agreement-beats-confidence/fig/p3_slope.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="maps">
-      <span class="w-n"><b style="color:#B33A1A">04</b><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="4.5" ry="6"/><path d="M12 7.5v12M9 6l-1.5-2.5M15 6l1.5-2.5M7.5 11H4M7.5 15.5H4.5M16.5 11H20M16.5 15.5h3"/></svg></span>
-      <div>
-        <h2><a href="the-bug-in-my-metric/">The bug in my metric</a></h2>
-        <p>For two months my benchmark said every atom mapper got the reaction centre right only about half the time. The mappers were fine. My gold-set normaliser was dropping 594 reactions on the floor.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#B33A1A"></i>Atom maps</span><span>3 min read</span><span>1 figure</span></p>
-      </div>
-      <a class="w-prev" href="the-bug-in-my-metric/" aria-label="Open The bug in my metric" tabindex="-1"><figure class="rxf" data-rxfig="the-bug-in-my-metric/fig/p4_centre_fix.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="maps">
-      <span class="w-n"><b style="color:#B33A1A">05</b><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c0-7 5-11 12-11"/><path d="M13.5 3.5 16 6l-2.5 2.5"/><path d="M14 14l6 6M20 14l-6 6"/></svg></span>
-      <div>
-        <h2><a href="right-looking-maps-wrong-arrows/">A right-looking map can push electrons the wrong way</a></h2>
-        <p>I infer curved arrows from atom maps. Matching Kekulé structures took clean arrow sets on PMechDB from 88.1% to 96.6%, and wrong mapper maps need a median of two extra bond changes to explain the same reaction.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#B33A1A"></i>Atom maps</span><span>3 min read</span><span>3 figures</span></p>
-      </div>
-      <a class="w-prev" href="right-looking-maps-wrong-arrows/" aria-label="Open A right-looking map can push electrons the wrong way" tabindex="-1"><figure class="rxf" data-rxfig="right-looking-maps-wrong-arrows/fig/p5_pmech.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="kinetics">
-      <span class="w-n"><b style="color:#915B00">06</b><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c4 0 5-11 9.5-11s5.5 11 9.5 11"/><path d="M2.5 19.5h19"/><circle cx="15.5" cy="13" r="1.6"/><path d="M15.5 4v4" stroke-dasharray="1.4 1.8"/></svg></span>
-      <div>
-        <h2><a href="ml-as-priors-not-answers/">ML as priors, not answers</a></h2>
-        <p>Keep the kinetic ODEs, let a model guess the parameters, and let the data decide how far to trust the guess. In a small test the combination recovered an activation energy three times better than either alone.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#915B00"></i>Kinetics &amp; search</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="ml-as-priors-not-answers/" aria-label="Open ML as priors, not answers" tabindex="-1"><figure class="rxf" data-rxfig="ml-as-priors-not-answers/fig/p6_err.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="kinetics">
-      <span class="w-n"><b style="color:#915B00">07</b><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6" transform="rotate(-30 12 12)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
-      <div>
-        <h2><a href="experiments-for-information-conditions-for-robustness/">Choose experiments for information, and conditions for robustness</a></h2>
-        <p>Four well-chosen experiments pinned two activation energies 3–5× more tightly than four random ones, and a robust optimum 4 K warmer gave up 0.03 in yield to cut its spread by two-thirds.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#915B00"></i>Kinetics &amp; search</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="experiments-for-information-conditions-for-robustness/" aria-label="Open Choose experiments for information, and conditions for robustness" tabindex="-1"><figure class="rxf" data-rxfig="experiments-for-information-conditions-for-robustness/fig/p7_dopt.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="kinetics">
-      <span class="w-n"><b style="color:#915B00">08</b><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M4 18c2-2 4-9 8-12"/><path d="M7 19c1.5-5 3-10 5-13" stroke-dasharray="1.6 2"/><path d="M20 18c-2-3-5-9-8-12"/><circle cx="12" cy="6" r="1.6"/></svg></span>
-      <div>
-        <h2><a href="bo-vs-slsqp-vs-de/">Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism</a></h2>
-        <p>On methane-to-CO in a GRI-3.0 plug-flow reactor, gradient-based SLSQP found the best constrained optimum in 53 simulations, DE matched it in 161, and Bayesian optimisation got close in 20. Which to use depends on what a simulation costs.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#915B00"></i>Kinetics &amp; search</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="bo-vs-slsqp-vs-de/" aria-label="Open Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism" tabindex="-1"><figure class="rxf" data-rxfig="bo-vs-slsqp-vs-de/fig/p8_budget.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">09</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.6"/><circle cx="11" cy="5.5" r="1.6"/><circle cx="9.5" cy="11.5" r="1.6"/><circle cx="17" cy="16" r="1.6"/><circle cx="14" cy="19.5" r="1.6"/><path d="M7.4 7.4l2.2-1.2M7.2 9l1.4 1.5M10.9 7.1l-.6 2.8M15.6 17.2l-.6 1"/></svg></span>
-      <div>
-        <h2><a href="which-map-keeps-its-neighbours/">Which map of reaction space keeps its neighbours?</a></h2>
-        <p>Six reaction fingerprints × UMAP, t-SNE and FloDR on 2,100 reactions. t-SNE keeps the most nearest neighbours, FloDR almost never puts unrelated reactions together, and UMAP, the default, is last on both every time.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>4 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="which-map-keeps-its-neighbours/" aria-label="Open Which map of reaction space keeps its neighbours?" tabindex="-1"><figure class="rxf" data-rxfig="which-map-keeps-its-neighbours/fig/p9_maps.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">10</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></span>
-      <div>
-        <h2><a href="who-owns-reaction-data/">Who owns reaction data? Licences across the thermo and kinetics datasets</a></h2>
-        <p>I tried to put every thermochemistry and kinetics source I use onto Hugging Face. About half are cleanly open, the biggest one has no licence at all, and two corrupted files turned up on the way.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="who-owns-reaction-data/" aria-label="Open Who owns reaction data? Licences across the thermo and kinetics datasets" tabindex="-1"><figure class="rxf" data-rxfig="who-owns-reaction-data/fig/p10_flow.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">11</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19.5l6-9 4 5 3-3.5 7 7.5z"/><circle cx="17.5" cy="6" r="2"/></svg></span>
-      <div>
-        <h2><a href="open-data-landscape/">Bond dissociation, A-factors and selectivity: the open data landscape</a></h2>
-        <p>I surveyed 51 open sources of reaction-property data. Computed bond dissociation energies are abundant and open; experimental ones are not. Experimental A-factors are the biggest hole of all.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>6 min read</span><span>4 figures</span></p>
-      </div>
-      <a class="w-prev" href="open-data-landscape/" aria-label="Open Bond dissociation, A-factors and selectivity: the open data landscape" tabindex="-1"><figure class="rxf" data-rxfig="open-data-landscape/fig/p11_landscape_fig.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">12</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14.5c0-3 2.5-5.5 5-5.5s4 2.5 4 5.5"/><path d="M13.5 14.5c0-2 1.6-3.8 3.5-3.8s3.5 1.8 3.5 3.8"/><path d="M2 18c1.5 0 1.5-1.2 3-1.2S6.5 18 8 18s1.5-1.2 3-1.2S12.5 18 14 18s1.5-1.2 3-1.2S18.5 18 20 18s1.5-1.2 2-1.2"/></svg></span>
-      <div>
-        <h2><a href="reaction-datasets-are-islands/">Reaction datasets are islands</a></h2>
-        <p>I counted bonds broken and formed for 62,199 atom-mapped reactions from eight datasets. Each dataset sits in one or two bNfM cells, and one bond out from the reaction centre no two datasets share anything.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>5 min read</span><span>3 figures</span></p>
-      </div>
-      <a class="w-prev" href="reaction-datasets-are-islands/" aria-label="Open Reaction datasets are islands" tabindex="-1"><figure class="rxf" data-rxfig="reaction-datasets-are-islands/fig/pA_bnfm.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">13</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 8v8M15 8v8M9 12h6"/></svg></span>
-      <div>
-        <h2><a href="count-the-hydrogens/">Count the hydrogens</a></h2>
-        <p>In every reaction dataset I profiled, 40 to 100% of reactions break or form a bond to hydrogen. Drop the hydrogens and 88% of a gas-phase rate set looks like nothing happened.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>2 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="count-the-hydrogens/" aria-label="Open Count the hydrogens" tabindex="-1"><figure class="rxf" data-rxfig="count-the-hydrogens/fig/pB_htransfer.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">14</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c3 0 4.5-10 9.5-10s6.5 10 9.5 10"/><path d="M2.5 15c3 0 4.5-10 9.5-10s6.5 10 9.5 10" stroke-dasharray="1.6 2"/><path d="M12 5v4"/></svg></span>
-      <div>
-        <h2><a href="barrier-trends-survive-the-level-of-theory/">Barrier trends survive the level of theory; the offset doesn&#39;t</a></h2>
-        <p>On 20,848 reactions computed at two levels of theory, B97-D3 and ωB97X-D3 rank barriers almost identically, but the gap between them runs from 3 to 11 kcal/mol depending on how many bonds break and form.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>3 min read</span><span>3 figures</span></p>
-      </div>
-      <a class="w-prev" href="barrier-trends-survive-the-level-of-theory/" aria-label="Open Barrier trends survive the level of theory; the offset doesn&#39;t" tabindex="-1"><figure class="rxf" data-rxfig="barrier-trends-survive-the-level-of-theory/fig/pC_scatter.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="kinetics">
-      <span class="w-n"><b style="color:#915B00">15</b><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M6 17v-3M5 14h2M5 17h2M11 17v-6M10 11h2M10 17h2M16 17V6.5M15 6.5h2M15 17h2"/></svg></span>
-      <div>
-        <h2><a href="the-spread-ranks-errors/">An ensemble&#39;s spread ranks its errors; it doesn&#39;t size them</a></h2>
-        <p>On 2,398 held-out DFT barriers, a five-member ensemble&#39;s spread was 2.5× smaller than its real error, yet the most uncertain fifth of steps were off 2.3× more than the least. Ranking each reactant&#39;s steps by μ + σ picked a slightly better first step than μ alone.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#915B00"></i>Kinetics &amp; search</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="the-spread-ranks-errors/" aria-label="Open An ensemble&#39;s spread ranks its errors; it doesn&#39;t size them" tabindex="-1"><figure class="rxf" data-rxfig="the-spread-ranks-errors/fig/p12_sigma_quintiles.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="kinetics">
-      <span class="w-n"><b style="color:#915B00">16</b><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="12" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="11" cy="18" r="1.8"/><circle cx="19" cy="12" r="1.8"/><path d="M6.1 10.8l3.4-3.4M12.6 7.2l4.8 3.8"/><path d="M6.1 13.2l3.4 3.4M12.6 16.8l4.8-3.8" stroke-dasharray="1.4 1.8"/></svg></span>
-      <div>
-        <h2><a href="searching-a-reaction-network-on-a-budget/">Searching a reaction network on a budget</a></h2>
-        <p>Lazy best-first found every lowest-barrier path in 56% of the calls needed to score the whole network; ordering unscored steps with a prior learned during the search cut that to 36% at 1.1 kcal/mol regret. Beam search was cheapest and missed 7 of 32 targets.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#915B00"></i>Kinetics &amp; search</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="searching-a-reaction-network-on-a-budget/" aria-label="Open Searching a reaction network on a budget" tabindex="-1"><figure class="rxf" data-rxfig="searching-a-reaction-network-on-a-budget/fig/p13_calls_vs_regret.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">17</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h7v12.5h12"/><path d="M9.5 7l3 3" /><circle cx="5.5" cy="4.5" r="1.4"/><circle cx="15.5" cy="17" r="1.4"/></svg></span>
-      <div>
-        <h2><a href="one-edit-away-reaction-cliffs/">One edit away: reaction cliffs and what fingerprints see</a></h2>
-        <p>Moving one substituent along hexane changed an OH + R–H reaction energy by up to 25.6 kcal/mol, but only when it sat on the abstracted carbon. DRFP called the far edits different and CGR-Morgan called the near one a neighbour.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>4 min read</span><span>4 figures</span></p>
-      </div>
-      <a class="w-prev" href="one-edit-away-reaction-cliffs/" aria-label="Open One edit away: reaction cliffs and what fingerprints see" tabindex="-1"><figure class="rxf" data-rxfig="one-edit-away-reaction-cliffs/fig/p17_energy_vs_d.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">18</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19.5c-1.3-2-2-4.3-2-7a7 7 0 0 1 14 0"/><path d="M9.5 20.5c-1-2-1.5-4.4-1.5-8a4 4 0 0 1 8 0c0 2.5-.3 4.5-1 6.5"/><path d="M12 12.5c0 3 .3 5.7 1 8"/><path d="M18.6 15.5c.2 1.5.2 3-.2 4.5"/></svg></span>
-      <div>
-        <h2><a href="can-your-fingerprint-tell-reactions-apart/">Can your reaction fingerprint tell two reactions apart?</a></h2>
-        <p>On 196 distinct OH + R–H abstractions, centre-rooted fingerprints gave a unique vector to at most 28% of reactions and every-atom ones to 71% (the rest were stereoisomers). Folding to 2,048 bits put 74% of features in shared slots and barely moved similarities.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>2 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="can-your-fingerprint-tell-reactions-apart/" aria-label="Open Can your reaction fingerprint tell two reactions apart?" tabindex="-1"><figure class="rxf" data-rxfig="can-your-fingerprint-tell-reactions-apart/fig/p18_uniqueness.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">19</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 12l4-3"/><path d="M12 2.5v1.5M21.5 12H20M12 21.5V20M2.5 12H4M18.7 5.3l-1 1M5.3 5.3l1 1"/></svg></span>
-      <div>
-        <h2><a href="a-butina-cutoff-is-not-a-dial/">A Butina cutoff is not a dial</a></h2>
-        <p>On 12 toy OH + R–H abstractions, a depth-k reaction-centre scaffold gave 1, 6, 11 and 12 groups for k = 0–3; centre-rooted R1 similarities took only two values, so any cutoff gave 6 clusters or 1; and DRFP needed a distance cutoff above 0.5 before two reactions shared a cluster.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>3 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="a-butina-cutoff-is-not-a-dial/" aria-label="Open A Butina cutoff is not a dial" tabindex="-1"><figure class="rxf" data-rxfig="a-butina-cutoff-is-not-a-dial/fig/p19_depth.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">20</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h7"/><path d="M10 12c3 0 4-6 8.5-6"/><path d="M10 12c3 0 4 6 8.5 6"/><path d="M16.5 4l2 2-2 2M16.5 16l2 2-2 2"/></svg></span>
-      <div>
-        <h2><a href="which-reaction-split-is-hard/">Your split is less hard than you think</a></h2>
-        <p>Across 19 splits of three reaction datasets, structural splits raised model error by at most 1.7× over random while holding out the top 20% of the label cost 2.5–3.5×; a plain CGR nearest-neighbour similarity predicted which split hurts best (ρ = 0.76), four new point-cloud metrics matched MMD but didn&#39;t beat it, and every metric missed the reaction-type holdout.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>6 min read</span><span>4 figures</span></p>
-      </div>
-      <a class="w-prev" href="which-reaction-split-is-hard/" aria-label="Open Your split is less hard than you think" tabindex="-1"><figure class="rxf" data-rxfig="which-reaction-split-is-hard/fig/p20_difficulty.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="data">
-      <span class="w-n"><b style="color:#007273">21</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="16" rx="1.5"/><rect x="9" y="2" width="12" height="16" rx="1.5"/><path d="M12 7h6M12 10.5h6M12 14h4"/></svg></span>
-      <div>
-        <h2><a href="rgd1-style-cards-for-every-dataset/">RGD1-style cards for every reaction dataset</a></h2>
-        <p>I ran RGD1&#39;s own summary figures on RDB7, E2/SN2 and Rad-6-RE: in RDB7 the barrier climbs steadily with the number of bonds broken (71 → 101 kcal/mol from b1 to b5), unlike RGD1&#39;s peak at b2, and RDB7 samples only 3.1% of the one-step chemistry its own reactants allow, over-weighting C–O and O–H changes.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#007273"></i>Data</span><span>6 min read</span><span>3 figures</span></p>
-      </div>
-      <a class="w-prev" href="rgd1-style-cards-for-every-dataset/" aria-label="Open RGD1-style cards for every reaction dataset" tabindex="-1"><figure class="rxf" data-rxfig="rgd1-style-cards-for-every-dataset/fig/p21_violin.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">22</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="1.6 2"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="1 2.6"/><path d="M12 10V2.5M13.7 13.3l6 4"/></svg></span>
-      <div>
-        <h2><a href="how-big-is-reaction-space/">How big is reaction space? RGD-1 to RGD-3</a></h2>
-        <p>Iterating RGD1&#39;s enumeration from 24 small reactants: the median reactant reaches 37 reactions at depth 1, about 1,300 at depth 2 and about 12,700 at depth 3 (×34, then ×14), depth-1 counts grow as heavy atoms cubed, and distinct bare reaction centres grow far slower than reactions.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>5 min read</span><span>2 figures</span></p>
-      </div>
-      <a class="w-prev" href="how-big-is-reaction-space/" aria-label="Open How big is reaction space? RGD-1 to RGD-3" tabindex="-1"><figure class="rxf" data-rxfig="how-big-is-reaction-space/fig/p22_sweep.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="space">
-      <span class="w-n"><b style="color:#122323">23</b><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M5 18V6M9 18v-7M13 18v-3.5M17 18v-2M20 18v-1"/></svg></span>
-      <div>
-        <h2><a href="datasets-are-a-handful-of-centres/">Most reaction datasets are a handful of reaction centres</a></h2>
-        <p>Across 19 reaction datasets, ten bare reaction centres cover 98% of AHO, 96% of SNAr and 70% of Rad-6-RE, while RDB7 and RMG keep adding a new centre almost every reaction (Heaps β ≈ 0.97); E2/SN2 averages 151 reactions per centre against RGD1&#39;s 1.35.</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#122323"></i>Reaction space</span><span>6 min read</span><span>4 figures</span></p>
-      </div>
-      <a class="w-prev" href="datasets-are-a-handful-of-centres/" aria-label="Open Most reaction datasets are a handful of reaction centres" tabindex="-1"><figure class="rxf" data-rxfig="datasets-are-a-handful-of-centres/fig/p23_coverage.json" data-rxfig-preview></figure></a>
-    </li>
-  
-    <li class="w-item" data-thread="kinetics">
-      <span class="w-n"><b style="color:#915B00">24</b><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 17c3 0 4-10 8.5-10s5.5 10 8.5 10"/><path d="M9 4h6M12 1.5v5"/></svg></span>
-      <div>
-        <h2><a href="is-a-barrier-the-sum-of-its-parts/">Is a barrier the sum of its parts?</a></h2>
-        <p>A Benson-style additive model — a term for the reaction centre plus terms for each substituent group around it — explains 85% of E2/SN2 barrier variance and 55% of RDB7&#39;s, but collapses on centres it hasn&#39;t seen (R² 0.10 and 0.24); Evans–Polanyi holds inside centre classes with DFT reaction energies (median R² 0.40) and vanishes with group-additivity ΔH (0.02).</p>
-        <p class="w-m"><span class="w-tag"><i style="background:#915B00"></i>Kinetics &amp; search</span><span>7 min read</span><span>5 figures</span></p>
-      </div>
-      <a class="w-prev" href="is-a-barrier-the-sum-of-its-parts/" aria-label="Open Is a barrier the sum of its parts?" tabindex="-1"><figure class="rxf" data-rxfig="is-a-barrier-the-sum-of-its-parts/fig/p24_r2.json" data-rxfig-preview></figure></a>
-    </li>
-  
-  </ol>
+    <p class="w-ov-note"><span></span>Posts are in progress. In the meantime, <a href="../projects/">Projects</a> and <a href="../papers/">Papers</a> cover the work they'll draw on.</p>
+  </section>
 </main>
 <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
       <div style="max-width: 360px">
         <a href="../" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
-        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../about/colophon/">Morphogen</a>.</p>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
-        <a href="../">Home</a><a href="../projects/">Projects</a><a href="../papers/">Papers and talks</a><a href="./">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../consulting/">Consulting</a><a href="../about/colophon/">Morphogen</a><a href="../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+        <a href="../">Home</a><a href="../projects/">Projects</a><a href="../papers/">Papers and talks</a><a href="./">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
       </div>
     </div>
     <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
@@ -346,7 +103,5 @@
 
 </div>
 
-<script src="assets/rxfig.mjs" type="module"></script>
-<script src="../assets/writing.js"></script>
 </body>
 </html>

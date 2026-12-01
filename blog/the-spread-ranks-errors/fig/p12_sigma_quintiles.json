@@ -1,1 +1,0 @@
-{"type":"bars","orient":"v","title":"Mean absolute error by ensemble-spread quintile (2,398 held-out steps)","cats":["lowest σ","2","3","4","highest σ"],"series":[{"label":"MAE, kcal/mol","color":"#b33a1a","vals":[7.2,8.3,10.0,11.0,16.7]}],"y":{"label":"mean |error|, kcal/mol","min":0,"max":20},"fmt":"{v}"}

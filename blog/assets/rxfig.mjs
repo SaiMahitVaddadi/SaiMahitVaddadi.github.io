@@ -66,10 +66,10 @@ const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵
 const sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
 
 function axisX(g, sc, y, x0, x1, label, opts = {}) {
-  const ax = el('g', { class: 'rxf-axis' }, g);
-  if (!opts.noGrid) for (const v of ticks(sc, opts.n || 5)) el('line', { x1: sc(v), x2: sc(v), y1: opts.top ?? 0, y2: y, class: 'rxf-grid' }, ax);
+  const ax = el('g', { class: 'rxf-axis' }, g), nT = opts.n || Math.max(2, Math.min(5, Math.floor(Math.abs(x1 - x0) / 45)));
+  if (!opts.noGrid) for (const v of ticks(sc, nT)) el('line', { x1: sc(v), x2: sc(v), y1: opts.top ?? 0, y2: y, class: 'rxf-grid' }, ax);
   el('line', { x1: x0, x2: x1, y1: y, y2: y, class: 'rxf-base' }, ax);
-  for (const v of ticks(sc, opts.n || 5)) txt(ax, sc(v), y + 15, opts.fmt ? opts.fmt(v) : tickLabel(v, sc), { class: 'rxf-tick', 'text-anchor': 'middle' });
+  for (const v of ticks(sc, nT)) txt(ax, sc(v), y + 15, opts.fmt ? opts.fmt(v) : tickLabel(v, sc), { class: 'rxf-tick', 'text-anchor': 'middle' });
   if (label) txt(ax, (x0 + x1) / 2, y + 34, label, { class: 'rxf-label', 'text-anchor': 'middle' });
 }
 function axisY(g, sc, x, y0, y1, label, opts = {}) {
@@ -157,7 +157,7 @@ T.bars = (host, s, W, ctx) => {
   const tip = ctx.tip;
   const hatch = (svg, col) => { const id = `h${Math.random().toString(36).slice(2, 8)}`; const p = el('pattern', { id, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, el('defs', {}, svg)); el('rect', { width: 6, height: 6, fill: BG }, p); el('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: col, 'stroke-width': 2.2 }, p); return `url(#${id})`; };
   if (horiz) {
-    const rowH = 34, labW = Math.min(210, W * 0.42), x0 = labW + 10, x1 = W - 70, top = 6;
+    const labW = Math.min(210, W * 0.42), x0 = labW + 10, x1 = W - 70, top = 6, maxL = Math.max(...cats.map((c) => wrapText(c, Math.max(14, Math.floor(labW / 7.2))).length)), rowH = Math.max(34, 10 + ns * 13, maxL * 13 + 8);
     H = top + cats.length * rowH + 46;
     svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': s.title }, host);
     sc = scale(s.x.min ?? 0, s.x.max, x0, x1, s.log ? 'log' : 'lin');
@@ -281,7 +281,7 @@ T.scatter = (host, s, W, ctx) => {
     };
     return { p, set, i, from: !!from };
   });
-  if (s.note) txt(svg, right, top + 10, s.note, { class: 'rxf-tick rxf-dim', 'text-anchor': 'end' });
+  if (s.note) txt(svg, right, Math.max(10, top - 4), s.note, { class: 'rxf-tick rxf-dim rxf-note', 'text-anchor': 'end' });
   if (ctx.still) marks.forEach((m) => m.set(1));
   const play = () => {
     if (small) return Promise.all(marks.map((m) => tween(380, m.set, seeded(m.i) * 900)));
@@ -652,6 +652,47 @@ function controls(s, state, redraw) {
 }
 
 // ------------------------------------------------------------------ mount
+// Layout pass after every draw: nudge SVG labels that land on each other, then grow the viewBox so
+// nothing is drawn outside it (long category labels, annotations near the edge).
+function declutter(svg) {
+  if (!svg || svg.classList.contains('rxf-rxn-svg') || !svg.isConnected || !svg.clientWidth) return;
+  const vb = svg.viewBox && svg.viewBox.baseVal;
+  const k = vb && vb.width ? vb.width / svg.getBoundingClientRect().width : 1;
+  const sr = svg.getBoundingClientRect();
+  const box = (t) => { const r = t.getBoundingClientRect(); return { l: (r.left - sr.left) * k, t: (r.top - sr.top) * k, r: (r.right - sr.left) * k, b: (r.bottom - sr.top) * k }; };
+  const hit = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0.5 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 2.5;  // line boxes include ascent/descent padding, so wrapped lines 13 units apart touch without clashing
+  const texts = [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && getComputedStyle(t).display !== 'none' && +getComputedStyle(t).opacity !== 0 && t.getBoundingClientRect().width > 0);
+  const rotated = (t) => /rotate/.test((t.getAttribute('transform') || '') + (t.parentNode.getAttribute && t.parentNode.getAttribute('transform') || ''));
+  const movable = (t) => !rotated(t) && !t.closest('.rxf-cell') && !t.classList.contains('rxf-n')
+    && (t.classList.contains('rxf-tick') || t.classList.contains('rxf-cat') || t.classList.contains('rxf-label') || t.classList.contains('rxf-annot') || t.classList.contains('rxf-callout') || t.classList.contains('rxf-val') || !t.getAttribute('class'));
+  const kept = texts.filter((t) => !movable(t) && !rotated(t)).map((t) => ({ t, b: box(t) }));
+  for (const t of texts.filter(movable)) {
+    let b = box(t);
+    const clash = () => kept.find((o) => hit(b, o.b));
+    let c = clash();
+    if (c) {
+      const tick = t.classList.contains('rxf-tick') || t.classList.contains('rxf-cat');
+      const dy = (b.b - b.t) + 1.5;
+      const tries = tick ? [dy, 2 * dy] : [(c.b.b - b.t) + 1, -(b.b - c.b.t) - 1, dy * 1.5, -dy * 1.5, dy * 2.5, -dy * 2.5];
+      const base = t.getAttribute('transform') || '';
+      for (const off of tries) {
+        t.setAttribute('transform', `translate(0 ${off.toFixed(1)}) ${base}`.trim());
+        b = box(t); c = clash();
+        if (!c) break;
+      }
+      if (c) { t.setAttribute('transform', base); b = box(t); if (tick || t.classList.contains('rxf-val')) { t.style.display = 'none'; continue; } }  // last resort: the value is still in the tooltip and the data table
+    }
+    kept.push({ t, b });
+  }
+  if (!vb || !vb.width) return;
+  let l = vb.x, tp = vb.y, r = vb.x + vb.width, bt = vb.y + vb.height;
+  for (const t of texts) { if (t.style.display === 'none') continue; const b = box(t); l = Math.min(l, vb.x + b.l - 3); tp = Math.min(tp, vb.y + b.t - 3); r = Math.max(r, vb.x + b.r + 3); bt = Math.max(bt, vb.y + b.b + 3); }
+  if (l < vb.x - 0.5 || tp < vb.y - 0.5 || r > vb.x + vb.width + 0.5 || bt > vb.y + vb.height + 0.5) {
+    svg.setAttribute('viewBox', `${l.toFixed(1)} ${tp.toFixed(1)} ${(r - l).toFixed(1)} ${(bt - tp).toFixed(1)}`);
+    const hAttr = svg.getAttribute('height'); if (hAttr && !/%/.test(hAttr)) svg.setAttribute('height', ((+hAttr) * (bt - tp) / vb.height).toFixed(1));
+  }
+}
+
 async function mount(fig) {
   const url = new URL(fig.dataset.rxfig, document.baseURI).href;
   let spec;
@@ -677,6 +718,8 @@ async function mount(fig) {
       const W = Math.max(280, Math.round(host.clientWidth || fig.clientWidth || 640));
       return T[ps.type] ? T[ps.type](host, ps, W, { still: !animate, state, tip: mkTip, tipEl }) : null;
     }).filter(Boolean);
+    const tidy = () => hosts.forEach((hh) => hh.querySelectorAll('svg').forEach(declutter));
+    if (!animate) tidy(); else setTimeout(tidy, 2600);
   };
   const ctrls = controls(spec, state, (anim) => { draw(anim); if (anim) current.forEach((c) => c.play()); });
   ctrls.forEach((c) => bar.appendChild(c));

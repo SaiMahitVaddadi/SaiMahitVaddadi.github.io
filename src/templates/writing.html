@@ -12,7 +12,7 @@
       <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
       <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
       <g fill="none" stroke-width="2.4" stroke-linecap="round">
-        {% for t in thread_order %}<path class="m-flow" d="M14 {{ 28 + loop.index0 * 44 }} C120 {{ 28 + loop.index0 * 44 }} 150 95 300 95" stroke="{{ threads[t].colour }}" style="animation-delay:{{ loop.index0 * 0.3 }}s"/>
+        {% for t in thread_order %}<path class="m-flow" d="M160 {{ 20 + loop.index0 * 44 }} C222 {{ 20 + loop.index0 * 44 }} 235 95 300 95" stroke="{{ threads[t].colour }}" style="animation-delay:{{ loop.index0 * 0.3 }}s"/>
         {% endfor %}
       </g>
       {% for t in thread_order %}<g transform="translate(14 {{ 8 + loop.index0 * 44 }})" color="{{ threads[t].colour }}"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ icons['thread-' ~ t] | safe }}</svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">{{ threads[t].label }}</text></g>

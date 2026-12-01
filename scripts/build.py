@@ -99,9 +99,49 @@ def fill_placeholders(markup: str, site: dict) -> str:
             .replace("https://www.linkedin.com/in/[handle]", site["linkedin"]))
 
 
+# ---------------------------------------------------------------- prod / dev variants
+def strip_marked(markup: str, attr: str) -> str:
+    """Remove every element whose opening tag carries `attr` (with its whole subtree)."""
+    while True:
+        m = re.search(r"<([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*\s" + re.escape(attr) + r"(?=[\s>=])[^>]*>", markup)
+        if not m:
+            return markup
+        tag, depth, i = m.group(1), 1, m.end()
+        pat = re.compile(r"<(/?)" + tag + r"\b[^>]*?(/?)>", re.I)
+        while depth and (n := pat.search(markup, i)):
+            if n.group(1):
+                depth -= 1
+            elif not n.group(2):
+                depth += 1
+            i = n.end()
+        markup = markup[:m.start()] + markup[i:]
+
+
+def variant(markup: str, cfg: dict, target: str) -> str:
+    """Apply the prod rules in site.json ("prod"); dev keeps everything except prod-only stand-ins."""
+    if target != "prod":
+        return strip_marked(markup, "data-prod-only").replace(" data-dev-only", "")
+    rules = cfg.get("prod", {})
+    markup = strip_marked(markup, "data-dev-only").replace(" data-prod-only", "")
+    for pat, repl in rules.get("remove_text", []):
+        markup = re.sub(pat, repl, markup)
+    hide = rules.get("hide_links_to", [])
+    if hide:
+        markup = re.sub(r'<a\b[^>]*href="(?:' + "|".join(map(re.escape, hide)) + r')\.dc\.html[^"]*"[^>]*>.*?</a>', "", markup, flags=re.S)
+    if not rules.get("posts", True):  # no links to individual posts while the series is dev-only
+        markup = re.sub(r'<a\b[^>]*href="(?:' + re.escape(cfg["site"]["origin"]) + r')?/blog/[a-z0-9-]+/[^"]*"[^>]*>.*?</a>', "", markup, flags=re.S)
+    return markup
+
+
+def hidden_on_prod(route: str, cfg: dict) -> bool:
+    return any(route.startswith(p) for p in cfg.get("prod", {}).get("hide_route_prefixes", []))
+
+
 # ---------------------------------------------------------------- posts
-def load_posts(target: str, dev_only: dict) -> list[dict]:
+def load_posts(target: str, dev_only: dict, cfg: dict | None = None) -> list[dict]:
     posts = []
+    if target == "prod" and cfg is not None and not cfg.get("prod", {}).get("posts", True):
+        return posts
     for p in sorted((SRC / "posts").glob("*.md")):
         s = p.read_text()
         m = FM.match(s)
@@ -140,6 +180,10 @@ def build(target: str, out: Path) -> dict:
                 "u": lambda p: rel(route, p, file_style)}
 
     def prep(markup: str, route: str) -> str:
+        # data-if-app / data-if-noapp: InteractiveRxn app links vs the "coming soon" stand-in
+        markup = strip_marked(markup, "data-if-noapp" if app_avail else "data-if-app")
+        markup = markup.replace(" data-if-app", "").replace(" data-if-noapp", "")
+        markup = variant(markup, cfg, target)
         markup = map_dc_links(markup, cfg["links"], target)
         markup = fill_placeholders(markup, site)
         markup = re.sub(r"\b19([ -])post", lambda m: f"{n_posts}{m.group(1)}post", markup)  # the canvas was drawn at 19
@@ -150,13 +194,18 @@ def build(target: str, out: Path) -> dict:
         return d.get(target) or d.get("prod") if isinstance(d, dict) else d
 
     app_on = target == "dev" and dev_only.get("interactiverxn_app")
-    posts = load_posts(target, dev_only)
-    n_posts = len(posts)
+    # prod links to a hosted copy of the app only once site.json says it is public (prod.interactiverxn_public)
+    app_avail = bool(app_on or (target == "prod" and cfg.get("prod", {}).get("interactiverxn_public")))
+    posts = load_posts(target, dev_only, cfg)
+    all_slugs = [p["slug"] for p in load_posts("dev", {"draft_posts": True})]
+    n_posts = len(posts) or len(all_slugs)
 
     # -- design-canvas pages
     (out / "assets" / "dc").mkdir(parents=True, exist_ok=True)
     for page in cfg["pages"]:
         if page.get("dev_only") and target != "dev":
+            continue
+        if target == "prod" and hidden_on_prod(page["route"], cfg):
             continue
         dc = page["dc"][target] if isinstance(page["dc"], dict) else page["dc"]
         d = parse_dc(SRC / "pages" / f"{dc}.dc.html")
@@ -172,7 +221,7 @@ def build(target: str, out: Path) -> dict:
         ctx.update(title=page.get("title", d["title"]), description=page.get("description") or (html.unescape(first_p.group(1)).strip()[:180] if first_p else site["description"]),
                    page_style=re.sub(r"body\{margin:0;?", "body{", d["style"]), markup=prep(d["markup"], route), prerender="",
                    props_json=json.dumps(d["props"]).replace("'", "&#39;"),
-                   app_link=rel(route, "/interactiverxn/", file_style) if (app_on and (page.get("app_banner") or route == "/projects/")) else None,
+                   app_link=rel(route, "/interactiverxn/", file_style) if (app_avail and (page.get("app_banner") or route == "/projects/")) else None,
                    scripts=["/assets/dc.js", f"/assets/dc/{jsname}.js"])
         if target == "dev" and route.startswith("/consulting/") and dc == "ConsultPublic":
             ctx["dev_note"] = "this is the page visitors get on every /consulting/ route"
@@ -206,10 +255,26 @@ def build(target: str, out: Path) -> dict:
                n_figures=sum(p["n_figs"] for p in posts), total_minutes=sum(p["read_minutes"] for p in posts),
                header=prep(header, "/blog/"), footer=prep(footer, "/blog/"), extra_css=["/blog/assets/rxfig.css"],
                extra_head=[f"<script>{theme}window.RXFIG_APP=null;</script>"], scripts=["/blog/assets/rxfig.mjs", "/assets/writing.js"])
-    write("/blog/", env.get_template("writing.html").render(**ctx))
+    if target == "prod" and cfg.get("prod", {}).get("writing") == "overview":
+        ctx.update(title="Writing — Mahit Vaddadi",
+                   description="Notes on reaction data, atom maps, kinetics and what 'similar reaction' means. First posts soon.",
+                   extra_css=[], extra_head=[], scripts=[])
+        write("/blog/", env.get_template("writing_overview.html").render(**ctx))
+    else:
+        write("/blog/", env.get_template("writing.html").render(**ctx))
 
     # -- redirects (old URLs keep working)
-    for old, new in cfg["redirects"].items():
+    redirects = dict(cfg["redirects"])
+    if target == "prod":
+        rh = cfg.get("prod", {}).get("redirect_hidden", {})
+        for page in cfg["pages"]:
+            r = page["route"]
+            if hidden_on_prod(r, cfg) and not page.get("dev_only"):
+                redirects[r] = next((v for k, v in rh.items() if r.startswith(k)), "/")
+        if not cfg.get("prod", {}).get("posts", True):
+            for slug in all_slugs:  # posts that were live from the old build now point at the overview
+                redirects[f"/blog/{slug}/"] = rh.get("/blog/*", "/blog/")
+    for old, new in redirects.items():
         tgt = rel(old, new, file_style)
         write(old, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={tgt}"><link rel="canonical" href="{site["origin"]}{new}"></head><body><p class="redirect">This page moved to <a href="{tgt}">{new}</a>.</p></body></html>')
 
@@ -223,13 +288,15 @@ def build(target: str, out: Path) -> dict:
             shutil.copy(f, out / f.name)
 
     # -- sitemap, llms.txt, manifest (prod lists only public routes)
-    public = [r for r in built if target == "dev" or not any(r == o for o in cfg["redirects"])]
+    public = [r for r in built if target == "dev" or r not in redirects]
     if target == "prod":
         (out / "sitemap-0.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                            + "".join(f"<url><loc>{site['origin']}{r}</loc></url>" for r in public) + "</urlset>\n")
         (out / "sitemap-index.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{site["origin"]}/sitemap-0.xml</loc></sitemap></sitemapindex>\n')
-        lines = [f"# {site['name']}", "", f"> {site['description']}", "", "## Writing: Reaction data, honestly", ""]
-        lines += [f"- [{p['title']}]({site['origin']}/blog/{p['slug']}/): {p['blurb']}" for p in posts]
+        lines = [f"# {site['name']}", "", f"> {site['description']}", ""]
+        if posts:
+            lines += ["## Writing: Reaction data, honestly", ""]
+            lines += [f"- [{p['title']}]({site['origin']}/blog/{p['slug']}/): {p['blurb']}" for p in posts]
         lines += ["", "## Pages", ""] + [f"- {site['origin']}{r}" for r in public if not r.startswith("/blog/")]
         (out / "llms.txt").write_text("\n".join(lines) + "\n")
     else:
