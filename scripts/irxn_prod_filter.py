@@ -87,10 +87,10 @@ def main():
         h = re.sub(r'<section class="wrap related-writing".*?</section>\s*', "", h, flags=re.S)
         h = re.sub(r'\s*<ol class="posts two">.*?</ol>', "", h, flags=re.S)
         h = re.sub(r'<ol class="posts[^"]*">.*?</ol>',
-                   '<p class="sub">The posts are being prepared; the <a href="/blog/">writing overview</a> says what they cover.</p>', h, flags=re.S)
+                   '<p class="sub">The posts are being prepared; the <a href="../blog/">writing overview</a> says what they cover.</p>', h, flags=re.S)
         h = re.sub(r'<a href="https://saimahitvaddadi\.github\.io/blog/[a-z0-9-]+/?">(.*?)</a>', r"\1", h, flags=re.S)
-        h = h.replace('https://saimahitvaddadi.github.io/blog/', '/blog/')
-        h = h.replace('The series lives on <a href="/blog/">saimahitvaddadi.github.io/blog</a>.', 'The series is being prepared; the <a href="/blog/">writing overview</a> says what it will cover.')
+        h = h.replace("https://saimahitvaddadi.github.io/blog/", "../blog/")
+        h = h.replace('The series lives on <a href="../blog/">saimahitvaddadi.github.io/blog</a>.', 'The series is being prepared; the <a href="../blog/">writing overview</a> says what it will cover.')
         if page.name == "reactions.html":
             h = h.replace("Benchmark data · 2,100 reactions", "Benchmark data · 1,600 reactions (public copy)")
             h = h.replace("Map of the 2,100 reactions", "Map of the 1,600 reactions")
