@@ -234,6 +234,7 @@ T.slope = (host, s, W, ctx) => {
 };
 
 T.scatter = (host, s, W, ctx) => {
+  if (s.views) { const k = s.viewAxes.map((a) => ctx.state[a.key] ?? a.opts[0][0]).join('|'); s = { ...s, ...(s.views[k] || {}) }; }
   const small = s.small, left = 58, right = W - (small ? 12 : 16), top = 14;
   const ph = small ? Math.min(300, W * 0.9) : Math.min(340, Math.max(230, W * 0.55)), base = top + ph, H = base + 48;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': s.title }, host);
@@ -610,7 +611,7 @@ function table(s) {
     case 'dumbbell': return s.facets.map((f) => `<p>${esc(f.label)}</p>` + T2(['', s.a, s.b].concat(s.ref ? [s.ref] : []), s.rows.filter((r) => r.vals[f.key]).map((r) => [r.label, r.vals[f.key].a + '%', r.vals[f.key].b + '%'].concat(s.ref ? [r.vals[f.key].ref + '%'] : [])))).join('');
     case 'bars': return T2([''].concat(s.series.map((x) => x.label)), s.cats.map((c, i) => [c + (s.catNote ? ` (${s.catNote[i]})` : '')].concat(s.series.map((x) => (x.tips ? x.tips[i] : fmtN(x.vals[i]))))));
     case 'slope': return s.groups.map((g) => `<p>${esc(g.label)} — pooled ${g.pooled.disagree}% → ${g.pooled.agree}%</p>` + T2(['pair', s.aLabel, s.bLabel, 'agree on'], g.lines.map((l) => [l.label, l.a + '%', l.b + '%', l.agree + '%']))).join('');
-    case 'scatter': return s.small ? `<p>${s.points.length.toLocaleString()} points drawn (${esc(s.note || '')}).</p>` : T2(['', s.x.label, s.y.label], s.points.map((p) => [p.label || '', p.x, p.y]));
+    case 'scatter': if (s.views) return s.viewTable ? T2(s.viewTable[0], s.viewTable.slice(1)) : ''; return s.small ? `<p>${s.points.length.toLocaleString()} points drawn (${esc(s.note || '')}).</p>` : T2(['', s.x.label, s.y.label], s.points.map((p) => [p.label || '', p.x, p.y]));
     case 'hist': return T2(['bin'].concat(s.series.map((x) => x.label)), s.series[0].counts.map((_, i) => [`${fmtN(s.edges[i])} – ${fmtN(s.edges[i + 1])}`].concat(s.series.map((x) => x.counts[i])))) + (s.callout ? `<p>${s.callout.map(esc).join(' · ')}</p>` : '');
     case 'heatmap': return T2([''].concat(s.cols), s.rows.map((r, i) => [r].concat(s.values[i].map((v) => (v == null ? '–' : s.fmt != null ? v.toFixed(s.fmt) : v)))));
     case 'strip': return T2([''].concat(s.cats.map((c) => c.label)), [['values'].concat(s.cats.map((c) => c.vals.join(', ')))].concat(s.cats.some((c) => c.mark != null) ? [[s.markLabel].concat(s.cats.map((c) => c.mark))] : []));
@@ -631,6 +632,7 @@ function controls(s, state, redraw) {
   if (s.type === 'dumbbell' && s.facets.length > 1) c.push({ key: 'facet', opts: s.facets.map((f) => [f.key, f.label]) });
   if (s.type === 'slope') c.push({ key: 'group', opts: [['all', 'both']].concat(s.groups.map((g) => [g.key, g.label])) });
   if (s.type === 'rxn' && s.cases.length > 1) c.push({ key: 'case', opts: s.cases.map((x, i) => [i, x.title]) });
+  if (s.type === 'scatter' && s.viewAxes) s.viewAxes.forEach((a) => c.push({ key: a.key, opts: a.opts }));
   return c.map((cc) => {
     const seg = h('div', { class: 'rxf-seg', role: 'group' });
     for (const [v, lab] of cc.opts) {
