@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@media print{header,footer,.no-print{display:none!important}body{background:#fff}}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="Main.dc.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="Cv.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">CV</a>
+        <a href="About.dc.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="Consulting.dc.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="MorphogenHome.dc.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+      <div>
+        <h1 class="m-rise" style="margin: 0 0 8px; font: 760 clamp(40px, 5vw, 60px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Sai Mahit Vaddadi</h1>
+        <p style="margin: 0; font: 400 15px 'IBM Plex Mono', monospace; color: #4D5F5F">AI/ML Engineer · PhD, Chemical Engineering, Purdue · Indianapolis</p>
+      </div>
+      <button type="button" class="no-print" onClick="{{ printIt }}" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 13px 20px; min-height: 44px; cursor: pointer">Print or save as PDF</button>
+    </div>
+
+    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">EXPERIENCE</h2>
+    <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
+      <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 22px 0; border-bottom: 1px solid #C5D5D5">
+        <p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F">{{ j.when }}</p>
+        <div>
+          <h3 style="margin: 0 0 2px; font: 700 20px 'Bricolage Grotesque', sans-serif">{{ j.role }}</h3>
+          <p style="margin: 0 0 10px; font-size: 16px; color: #4D5F5F">{{ j.org }}</p>
+          <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55">
+            <sc-for list="{{ j.points }}" as="pt" hint-placeholder-count="2"><li style="margin-bottom: 4px">{{ pt }}</li></sc-for>
+          </ul>
+        </div>
+      </div>
+    </sc-for>
+
+    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">EDUCATION</h2>
+    <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid #C5D5D5"><p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F">2021–2025</p><p style="margin: 0; font-size: 16.5px"><b>PhD, Chemical Engineering</b>, Purdue University. Thesis: <a href="Papers.dc.html"><i>Can Computers Be Good Chemists?</i></a></p></div>
+    <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid #C5D5D5"><p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F">[year]</p><p style="margin: 0; font-size: 16.5px"><b>B.S.</b>, University of Delaware</p></div>
+
+    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLICATIONS AND TALKS</h2>
+    <p style="margin: 0; padding: 18px 0; font-size: 16.5px; line-height: 1.55">Three papers (<i>J. Phys. Chem. A</i> 2024, first author; <i>Scientific Data</i> 2023; <i>Drug Discovery Today</i> 2026, Model Gateway), the PhD thesis, talks at APS 2025 and Pfizer Chemistry Connect 2024, and two second places at GIRS 2024. <a href="Papers.dc.html">Full list with DOIs →</a></p>
+
+    <h2 style="margin: 32px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">SKILLS</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 32px; padding: 18px 0; font-size: 16px; line-height: 1.55">
+      <p style="margin: 0"><b>Modeling:</b> graph neural networks, protein and chemical language models, multi-task learning, conformal uncertainty, temporal and leakage-aware splits</p>
+      <p style="margin: 0"><b>Chemistry:</b> RDKit, reaction datasets, transition states, atom mapping, molecular dynamics (LAMMPS, ASE)</p>
+      <p style="margin: 0"><b>Platform:</b> Python, PyTorch Lightning, Ray, Optuna, FastAPI, Docker, Kubernetes (EKS), AWS, GitHub Actions, Weights &amp; Biases</p>
+      <p style="margin: 0"><b>Agents:</b> MCP tools, LangGraph, LiteLLM gateways, LLM-as-judge evaluation</p>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const jobs = [
+      { when: 'Jul 2025 – present', role: 'AI/ML Engineer', org: 'Onebridge (a Marlabs company) · client: Eli Lilly', points: ['Build and evaluate property-prediction models across small and large molecules, with uncertainty and out-of-distribution flags on every prediction.', 'Automated the path from a local training run to a registered, served model on Model Gateway, with CI/CD for its images.', 'Lead Accelerator Hub initiatives: five accelerators, with collaborators and advisors.'] },
+      { when: 'Sep 2024 – Feb 2025', role: 'AI/ML Intern', org: 'Blueprint Medicines', points: ['Built a generative design pipeline that scores candidate molecules for similarity, toxicity, binding and synthesizability, and benchmarked reinforcement-learning and diffusion generators.'] },
+      { when: '2021 – 2025', role: 'PhD Researcher', org: 'Purdue University · Savoie group', points: ['Developed EGAT, an edge-featured graph attention network, for reaction and molecular property prediction (J. Phys. Chem. A, 2024).', 'Co-authored the RGD1 reaction dataset (Scientific Data, 2023); released trained models on Zenodo and Figshare.', 'Onboarded three new lab members.'] },
+      { when: '2023', role: 'Team lead', org: 'Molecular Stethoscope', points: ['Led an eight-person team of graduate and undergraduate students across math, science and computer science.'] },
+      { when: '2018 – 2021', role: 'Undergraduate researcher', org: 'University of Delaware', points: ['Used genetic algorithms and molecular dynamics (LAMMPS, ASE) to place vacancies in metal-catalyst nanoparticles until simulated spectra matched measured IR and EXAFS.'] }
+    ];
+    return { jobs, printIt: () => { try { window.print(); } catch (e) {} } };
+  }
+}
+</script>
+</body>
+</html>

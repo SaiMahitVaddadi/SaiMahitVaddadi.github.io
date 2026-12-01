@@ -4,6 +4,54 @@ The personal portfolio site of **Mahit Vaddadi**, an AI Scientist at Eli Lilly w
 
 🔗 **Live:** https://saimahitvaddadi.github.io/
 
+## Building prod and dev
+
+The site is now built from `src/` by a small Python build (the v3 design from the "Site Refresh — v3 design" canvas). Two targets, one flag:
+
+| Target | Where it goes | What it contains |
+|---|---|---|
+| `prod` | the repo root (GitHub Pages serves it) | public pages; every `/consulting/*` route is the "under construction" page; only `status: published` posts; no InteractiveRxn app (the project page is the WIP card) |
+| `dev` | a private Claude artifact ("saimahitvaddadi.github.io — dev") | everything in prod plus the full consulting hub (amber "draft" bar), draft posts, and the whole InteractiveRxn app under `/interactiverxn/` with "open in InteractiveRxn" links switched on |
+
+The dev-only rules live in one place: `dev_only` in `src/site.json`.
+
+```bash
+pip install -r requirements.txt && python -m playwright install chromium
+
+# prod → repo root
+python scripts/build.py --target prod
+python scripts/prerender.py dist/prod                       # static HTML for no-JS readers and search
+python scripts/check.py dist/prod --old-urls scripts/old-urls.txt   # errors, 4xx, overflow at 1280/390 px, links, old URLs
+python scripts/deploy_prod.py                                # replaces the previous build at the root
+
+# dev → dist/dev (then publish dist/dev as the private artifact)
+python scripts/build.py --target dev
+scripts/sync_interactiverxn.sh ~/Documents/GitHub/InteractiveRxn/site/dist dist/dev
+python scripts/prerender.py dist/dev && python scripts/check.py dist/dev
+```
+
+### Adding a post
+
+1. Drop `src/posts/NN-slug.md`: JSON front matter between `---` lines (`title`, `slug`, `order`, `date`, `read_minutes`, `thread` — one of `data`, `maps`, `kinetics`, `space` — `icon`, `hero` (first figure, e.g. `fig/p21_x.json`), `status` (`published` or `draft`), `series`, `description`, `dek_html`, `blurb`), then the body as HTML (Markdown-style headings are fine as HTML; figures are `<figure class="rxf" data-rxfig="fig/x.json"><figcaption>…</figcaption></figure>`).
+2. Put its figure specs in `src/posts/figures/<slug>/fig/` (rxfig JSON, plus PNG fallbacks if you have them).
+3. Add an icon for the slug to `src/icons.json` (24×24 stroke paths; optional — posts without one show no glyph).
+4. Build both targets. The series list, pager, writing index (cards, previews, counts), sitemap and `llms.txt` update themselves. A `draft` post appears only in dev.
+
+### Layout
+
+- `src/site.json` — routes, the canvas→route link map, threads, dev-only rules
+- `src/pages/*.dc.html` — pages exported from the design canvas; `src/assets/dc.js` renders their template language (`{{ holes }}`, `<sc-for>`, `<sc-if>`, `onClick="{{ fn }}"`) in the browser, and `scripts/prerender.py` bakes the first render into the HTML
+- `src/posts/` — the blog series (20 posts) and their figure JSON
+- `src/templates/` — Jinja2 templates for posts, the writing index and the page shell
+- `src/assets/` — `site.css` (v3 tokens), self-hosted fonts (OFL), `writing.js`, `blog/rxfig.js` (interactive figures)
+- `src/design-reference/` — the canvas's Writing and Post artboards the templates were built from
+
+Conventions follow Morphogen (the generator behind the design): tokens in one place, pages as data, self-hosted fonts and no third-party requests at runtime, a `manifest.json` of what was built, and a critic-style check before shipping.
+
+> The repository is public: `src/` (including the full consulting pages) is visible on GitHub even though `_config.yml` keeps it off the published site.
+
+---
+
 ---
 
 ## Who this is for

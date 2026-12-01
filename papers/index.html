@@ -1,10 +1,251 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Papers — Mahit Vaddadi | Publications &amp; Writing</title><meta name="description" content="Papers, technical references, and writing on machine learning for drug discovery, out-of-distribution detection, and AI infrastructure."><meta name="author" content="Mahit Vaddadi"><link rel="canonical" href="https://saimahitvaddadi.github.io/papers/"><!-- Open Graph --><meta property="og:title" content="Papers — Mahit Vaddadi | Publications &#38; Writing"><meta property="og:description" content="Papers, technical references, and writing on machine learning for drug discovery, out-of-distribution detection, and AI infrastructure."><meta property="og:type" content="profile"><meta property="og:url" content="https://saimahitvaddadi.github.io/papers/"><meta property="og:image" content="https://saimahitvaddadi.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Mahit Vaddadi"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Papers — Mahit Vaddadi | Publications &#38; Writing"><meta name="twitter:description" content="Papers, technical references, and writing on machine learning for drug discovery, out-of-distribution detection, and AI infrastructure."><meta name="twitter:image" content="https://saimahitvaddadi.github.io/og.png"><!-- Favicon --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- JSON-LD structured data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahit Vaddadi","url":"https://saimahitvaddadi.github.io","jobTitle":"AI Scientist","worksFor":{"@type":"Organization","name":"Eli Lilly and Company"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Purdue University"},"knowsAbout":["Machine Learning","Drug Discovery","Graph Neural Networks","Computational Chemistry","Large Language Models","AI Infrastructure"],"sameAs":["https://www.linkedin.com/in/mahitvaddadi","https://github.com/mahitvaddadi"],"email":"mahit@vaddadi.ai"}</script><link rel="stylesheet" href="/_astro/Nav.B3BPrI4G.css">
-<style>.page-hero[data-astro-cid-eiv5k3no]{padding-block:var(--space-12) var(--space-6);border-bottom:1px solid var(--rule)}.page-hero-inner[data-astro-cid-eiv5k3no]{display:flex;flex-direction:column;gap:var(--space-3)}.page-title[data-astro-cid-eiv5k3no]{font-family:var(--font-display);font-size:var(--step-5);font-weight:300;line-height:1.08;letter-spacing:-.02em;color:var(--ink);font-variation-settings:"opsz" 96,"SOFT" 0,"WONK" 0}.page-desc[data-astro-cid-eiv5k3no]{font-size:var(--step-0);max-width:60ch;line-height:1.6}.papers-list[data-astro-cid-eiv5k3no]{list-style:none;display:flex;flex-direction:column}.paper-entry[data-astro-cid-eiv5k3no]{display:grid;grid-template-columns:1fr;gap:var(--space-3);padding-block:var(--space-4);border-top:1px solid var(--rule)}.paper-entry[data-astro-cid-eiv5k3no]:last-child{border-bottom:1px solid var(--rule)}.paper-meta[data-astro-cid-eiv5k3no]{display:flex;align-items:center;gap:var(--space-2)}.paper-year[data-astro-cid-eiv5k3no]{font-size:var(--step--1);font-variant-numeric:tabular-nums lining-nums}.status-chip[data-astro-cid-eiv5k3no]{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border:1px solid;border-radius:2px}.status-prep[data-astro-cid-eiv5k3no]{color:var(--cpk-nitrogen);border-color:var(--cpk-nitrogen);background:color-mix(in srgb,var(--cpk-nitrogen) 8%,transparent)}.status-draft[data-astro-cid-eiv5k3no]{color:var(--cpk-sulfur);border-color:var(--cpk-sulfur);background:color-mix(in srgb,var(--cpk-sulfur) 8%,transparent)}.status-published[data-astro-cid-eiv5k3no]{color:#2e7d50;border-color:#2e7d50;background:color-mix(in srgb,#2e7d50 8%,transparent)}.status-internal[data-astro-cid-eiv5k3no]{color:var(--muted);border-color:var(--rule)}.paper-title[data-astro-cid-eiv5k3no]{font-family:var(--font-body);font-size:var(--step-1);line-height:1.4;color:var(--ink);margin-bottom:var(--space-1)}.paper-venue[data-astro-cid-eiv5k3no]{font-size:var(--step--1);letter-spacing:.04em;margin-bottom:var(--space-2)}.paper-expand[data-astro-cid-eiv5k3no]{font-size:var(--step--1);letter-spacing:.06em;color:var(--accent);cursor:pointer;list-style:none}.paper-expand[data-astro-cid-eiv5k3no]::-webkit-details-marker{display:none}.paper-abstract[data-astro-cid-eiv5k3no]{margin-top:var(--space-2);padding-left:var(--space-3);border-left:1px solid var(--rule);color:var(--muted);font-size:var(--step-0)}.papers-note[data-astro-cid-eiv5k3no]{margin-top:var(--space-6);font-size:var(--step-0)}.colophon-row[data-astro-cid-eiv5k3no]{display:flex;justify-content:space-between;align-items:center;padding-block:var(--space-4);font-size:var(--step--1);letter-spacing:.04em}@media(min-width:768px){.paper-entry[data-astro-cid-eiv5k3no]{grid-template-columns:10rem 1fr;gap:var(--space-6)}.paper-meta[data-astro-cid-eiv5k3no]{flex-direction:column;align-items:flex-start;gap:var(--space-1);padding-top:.4em}}
-</style></head> <body>  <nav class="site-nav" aria-label="Site navigation" data-astro-cid-dmqpwcec> <div class="content-wrap nav-inner" data-astro-cid-dmqpwcec> <a href="/" class="nav-wordmark" aria-label="Mahit Vaddadi — home" data-astro-cid-dmqpwcec>MV</a> <div class="nav-links" data-astro-cid-dmqpwcec> <a href="/" class="nav-link" data-astro-cid-dmqpwcec> Home </a><a href="/about" class="nav-link" data-astro-cid-dmqpwcec> About </a><a href="/projects" class="nav-link" data-astro-cid-dmqpwcec> Projects </a><a href="/papers" class="nav-link is-active" aria-current="page" data-astro-cid-dmqpwcec> Papers </a><a href="/resume" class="nav-link" data-astro-cid-dmqpwcec> Resume </a><a href="/consulting" class="nav-link" data-astro-cid-dmqpwcec> Consulting </a><a href="/blog" class="nav-link" data-astro-cid-dmqpwcec> Blog </a> </div> <a href="/contact" class="nav-cta" data-astro-cid-dmqpwcec>
-Contact
-</a> </div> </nav> <main id="main-content" data-astro-cid-eiv5k3no> <section class="page-hero section" data-astro-cid-eiv5k3no> <div class="content-wrap" data-astro-cid-eiv5k3no> <div class="page-hero-inner" data-astro-cid-eiv5k3no> <div class="section-label">
-§&thinsp;03&ensp;/&ensp;Papers </div> <h1 class="page-title" data-astro-cid-eiv5k3no>Papers & Writing</h1> <p class="page-desc mono text-muted" data-astro-cid-eiv5k3no>
-Research papers, technical references, and public writing on ML for drug discovery.
-</p> </div> </div> </section> <section class="section" aria-label="Publications" data-astro-cid-eiv5k3no> <div class="content-wrap" data-astro-cid-eiv5k3no> <ol class="papers-list" role="list" data-astro-cid-eiv5k3no> <li class="paper-entry" data-astro-cid-eiv5k3no> <div class="paper-meta" data-astro-cid-eiv5k3no> <span class="mono text-muted paper-year" data-astro-cid-eiv5k3no>2026</span> <span class="status-chip status-prep" data-astro-cid-eiv5k3no> in preparation </span> </div> <div class="paper-body" data-astro-cid-eiv5k3no> <h2 class="paper-title" data-astro-cid-eiv5k3no> Out-of-Distribution Detection for Multimodal Molecular Property Prediction </h2> <p class="paper-venue mono text-muted" data-astro-cid-eiv5k3no>in preparation · ACS Central Science / JCIM</p> <details class="paper-details" data-astro-cid-eiv5k3no> <summary class="paper-expand mono" data-astro-cid-eiv5k3no>Abstract</summary> <p class="paper-abstract prose" data-astro-cid-eiv5k3no>A four-aim program for reliable applicability domain estimation across small molecules, peptides, and antibodies — combining structure–activity landscape methods, assay-quality-aware uncertainty, and cross-modal disagreement signals.</p> </details> </div> </li><li class="paper-entry" data-astro-cid-eiv5k3no> <div class="paper-meta" data-astro-cid-eiv5k3no> <span class="mono text-muted paper-year" data-astro-cid-eiv5k3no>2025</span> <span class="status-chip status-draft" data-astro-cid-eiv5k3no> draft </span> </div> <div class="paper-body" data-astro-cid-eiv5k3no> <h2 class="paper-title" data-astro-cid-eiv5k3no> GNN vs. LLM Representations Across Molecular, Peptide, and Antibody Benchmarks </h2> <p class="paper-venue mono text-muted" data-astro-cid-eiv5k3no>draft</p> <details class="paper-details" data-astro-cid-eiv5k3no> <summary class="paper-expand mono" data-astro-cid-eiv5k3no>Abstract</summary> <p class="paper-abstract prose" data-astro-cid-eiv5k3no>A systematic comparison of graph neural network and language model encoders across modality-specific property prediction benchmarks, with analysis of when each representation dominates.</p> </details> </div> </li><li class="paper-entry" data-astro-cid-eiv5k3no> <div class="paper-meta" data-astro-cid-eiv5k3no> <span class="mono text-muted paper-year" data-astro-cid-eiv5k3no>2025</span> <span class="status-chip status-internal" data-astro-cid-eiv5k3no> internal </span> </div> <div class="paper-body" data-astro-cid-eiv5k3no> <h2 class="paper-title" data-astro-cid-eiv5k3no> Technical Reference No. 33: Outlier Detection in High-Dimensional ML </h2> <p class="paper-venue mono text-muted" data-astro-cid-eiv5k3no>internal</p> <details class="paper-details" data-astro-cid-eiv5k3no> <summary class="paper-expand mono" data-astro-cid-eiv5k3no>Abstract</summary> <p class="paper-abstract prose" data-astro-cid-eiv5k3no>Covers Mahalanobis distance, isolation forests, local outlier factor, and conformal prediction as applied to high-dimensional molecular embedding spaces.</p> </details> </div> </li><li class="paper-entry" data-astro-cid-eiv5k3no> <div class="paper-meta" data-astro-cid-eiv5k3no> <span class="mono text-muted paper-year" data-astro-cid-eiv5k3no>2025</span> <span class="status-chip status-internal" data-astro-cid-eiv5k3no> internal </span> </div> <div class="paper-body" data-astro-cid-eiv5k3no> <h2 class="paper-title" data-astro-cid-eiv5k3no> Technical Reference No. 32: Aptamer Generative Model Steering </h2> <p class="paper-venue mono text-muted" data-astro-cid-eiv5k3no>internal</p> <details class="paper-details" data-astro-cid-eiv5k3no> <summary class="paper-expand mono" data-astro-cid-eiv5k3no>Abstract</summary> <p class="paper-abstract prose" data-astro-cid-eiv5k3no>Methods for steering aptamer generative models toward functional binders — SELEX-informed fine-tuning, reward modeling, and inference-time guidance strategies.</p> </details> </div> </li> </ol> <!-- Placeholder note --> <div class="papers-note callout-annotation" data-astro-cid-eiv5k3no> <span class="margin-note" data-astro-cid-eiv5k3no>↑ more to be added</span>
-&nbsp; Older publications, conference posters, and talks to be catalogued.
-</div> </div> </section> </main> <footer class="section" data-astro-cid-eiv5k3no> <div class="content-wrap" data-astro-cid-eiv5k3no> <hr class="section-rule" data-astro-cid-eiv5k3no> <div class="colophon-row mono text-muted" data-astro-cid-eiv5k3no> <a href="/projects" data-astro-cid-eiv5k3no>← Projects</a> <a href="/resume" data-astro-cid-eiv5k3no>Resume →</a> </div> </div> </footer>  </body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papers and talks — Mahit Vaddadi</title>
+<meta name="description" content="Numbered like a reference list. My name is in bold; each entry has a DOI and a BibTeX record you can copy.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/papers/">
+<meta property="og:title" content="Papers and talks — Mahit Vaddadi">
+<meta property="og:description" content="Numbered like a reference list. My name is in bold; each entry has a DOI and a BibTeX record you can copy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/papers/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+body{background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<div id="main-content"></div>
+
+<div id="dc-root" data-props='{}'><!--dc:pre--><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"></path></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../projects/" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Papers</a>
+        <a href="../blog/" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../resume/" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../about/" style="color: #122323; text-decoration: none">About</a>
+        <a href="../consulting/" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../about/colophon/" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Table 1</p>
+    <h1 class="m-rise" style="margin: 10px 0 14px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Papers and talks</h1>
+    <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.55; max-width: 620px">Numbered like a reference list. My name is in bold; each entry has a DOI and a BibTeX record you can copy.</p>
+
+    <h2 style="margin: 0 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLISHED</h2>
+    <ol style="margin: 0; padding: 0; list-style: none">
+      
+        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[1]</span>
+          <div style="min-width: 0">
+            <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Graph to Activation Energy Models Easily Reach Irreducible Errors but Show Limited Transferability</h3>
+            <p style="margin: 0 0 4px; font-size: 16px"><b>S. M. Vaddadi</b>, Q. Zhao, B. M. Savoie</p>
+            <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">J. Phys. Chem. A 128 (13), 2024</p>
+            <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">Several graph attention models reach the noise floor of the RGD1 data on held-out reactions (about 4 kcal/mol), but transfer poorly to new mechanisms, molecularity or molecule sizes.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
+              <span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span>
+              <a href="https://doi.org/10.1021/acs.jpca.3c07240" style="padding: 8px 2px">doi:10.1021/acs.jpca.3c07240</a>
+              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+            </div>
+            
+          </div>
+        </li>
+      
+        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[2]</span>
+          <div style="min-width: 0">
+            <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Comprehensive Exploration of Graphically Defined Reaction Spaces</h3>
+            <p style="margin: 0 0 4px; font-size: 16px">Q. Zhao, <b>S. M. Vaddadi</b>, M. Woulfe, L. A. Ogunfowora, S. S. Garimella, O. Isayev, B. M. Savoie</p>
+            <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">Scientific Data 10, 145, 2023</p>
+            <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">RGD1: a large dataset of reactions and transition states enumerated from molecular graphs, built for training reaction models.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
+              
+              <a href="https://doi.org/10.1038/s41597-023-02043-z" style="padding: 8px 2px">doi:10.1038/s41597-023-02043-z</a>
+              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+            </div>
+            
+          </div>
+        </li>
+      
+        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[3]</span>
+          <div style="min-width: 0">
+            <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Model Gateway: Model Management Platform for Model-Driven Drug Discovery</h3>
+            <p style="margin: 0 0 4px; font-size: 16px">Y.-S. Wu, N. A. Morin, et al.</p>
+            <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">Drug Discovery Today, 2026 · preprint arXiv:2512.05462</p>
+            <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">The platform that serves machine-learning and computational models across drug discovery: versioning, access control, asynchronous execution and autoscaling, with no failures up to 10,000 simultaneous clients in load tests.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
+              
+              <a href="https://arxiv.org/abs/2512.05462" style="padding: 8px 2px">arXiv:2512.05462</a>
+              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+            </div>
+            
+          </div>
+        </li>
+      
+        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[4]</span>
+          <div style="min-width: 0">
+            <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Can Computers Be Good Chemists? Graph Attention Networks for General Chemical Property Prediction</h3>
+            <p style="margin: 0 0 4px; font-size: 16px"><b>S. M. Vaddadi</b></p>
+            <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">PhD dissertation, Davidson School of Chemical Engineering, Purdue University, 2025</p>
+            <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">The thesis behind EGAT: edge-featured graph attention for reactions, molecular properties and mass spectra, and where those models stop transferring.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
+              <span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span>
+              <a href="../projects/egat/" style="padding: 8px 2px">Read about the work →</a>
+              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+            </div>
+            
+          </div>
+        </li>
+      
+    </ol>
+
+    <h2 style="margin: 48px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">IN PREPARATION</h2>
+    <p style="margin: 0; padding: 18px 0; border-top: 1px solid #C5D5D5; font-size: 16.5px; line-height: 1.5">Two manuscripts from industry work on multi-modality property prediction and antibody benchmarks. Details once they’re public.</p>
+
+    <h2 style="margin: 40px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">TABLE 2 · TALKS AND AWARDS</h2>
+    <div style="overflow-x: auto">
+      <table style="border-collapse: collapse; width: 100%; min-width: 560px; font-size: 16px">
+        <tbody>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F; width: 64px">2025</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #007273; width: 70px">TALK</td><td style="padding: 14px 0"><b>EGAT: a graph attention network for your chemical property prediction needs.</b> APS March Meeting.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #007273">TALK</td><td style="padding: 14px 0"><b>Predicting activation energies.</b> Pfizer Chemistry Connect Symposium.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #915B00">AWARD</td><td style="padding: 14px 0"><b>Second place, Three Minute Thesis.</b> Graduate Industrial Research Symposium, Purdue.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #915B00">AWARD</td><td style="padding: 14px 0"><b>Second place, poster.</b> Graduate Industrial Research Symposium, Purdue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../about/colophon/">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../">Home</a><a href="../projects/">Projects</a><a href="./">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../consulting/">Consulting</a><a href="../about/colophon/">Morphogen</a><a href="../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div><!--/dc:pre--></div>
+<template id="dc-tpl"><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../projects/" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Papers</a>
+        <a href="../blog/" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../resume/" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../about/" style="color: #122323; text-decoration: none">About</a>
+        <a href="../consulting/" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../about/colophon/" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Table 1</p>
+    <h1 class="m-rise" style="margin: 10px 0 14px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Papers and talks</h1>
+    <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.55; max-width: 620px">Numbered like a reference list. My name is in bold; each entry has a DOI and a BibTeX record you can copy.</p>
+
+    <h2 style="margin: 0 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLISHED</h2>
+    <ol style="margin: 0; padding: 0; list-style: none">
+      <sc-for list="{{ papers }}" as="p" hint-placeholder-count="3">
+        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[{{ p.n }}]</span>
+          <div style="min-width: 0">
+            <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">{{ p.title }}</h3>
+            <p style="margin: 0 0 4px; font-size: 16px">{{ p.before }}<sc-if value="{{ p.me }}" hint-placeholder-val="{{ true }}"><b>S. M. Vaddadi</b></sc-if>{{ p.after }}</p>
+            <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">{{ p.venue }}</p>
+            <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">{{ p.summary }}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
+              <sc-if value="{{ p.first }}" hint-placeholder-val="{{ false }}"><span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span></sc-if>
+              <a href="{{ p.url }}" style="padding: 8px 2px">{{ p.doiLabel }}</a>
+              <button type="button" onClick="{{ p.toggle }}" aria-expanded="{{ p.open }}" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+            </div>
+            <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">{{ p.bib }}</pre>
+                <button type="button" onClick="{{ p.copy }}" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">{{ p.copyLabel }}</button>
+              </div>
+            </sc-if>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+
+    <h2 style="margin: 48px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">IN PREPARATION</h2>
+    <p style="margin: 0; padding: 18px 0; border-top: 1px solid #C5D5D5; font-size: 16.5px; line-height: 1.5">Two manuscripts from industry work on multi-modality property prediction and antibody benchmarks. Details once they’re public.</p>
+
+    <h2 style="margin: 40px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">TABLE 2 · TALKS AND AWARDS</h2>
+    <div style="overflow-x: auto">
+      <table style="border-collapse: collapse; width: 100%; min-width: 560px; font-size: 16px">
+        <tbody>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F; width: 64px">2025</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #007273; width: 70px">TALK</td><td style="padding: 14px 0"><b>EGAT: a graph attention network for your chemical property prediction needs.</b> APS March Meeting.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #007273">TALK</td><td style="padding: 14px 0"><b>Predicting activation energies.</b> Pfizer Chemistry Connect Symposium.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #915B00">AWARD</td><td style="padding: 14px 0"><b>Second place, Three Minute Thesis.</b> Graduate Industrial Research Symposium, Purdue.</td></tr>
+          <tr style="border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5"><td style="padding: 14px 12px 14px 0; font-family: 'IBM Plex Mono', monospace; color: #4D5F5F">2024</td><td style="padding: 14px 12px; font: 500 12px 'IBM Plex Mono', monospace; color: #915B00">AWARD</td><td style="padding: 14px 0"><b>Second place, poster.</b> Graduate Industrial Research Symposium, Purdue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../about/colophon/">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../">Home</a><a href="../projects/">Projects</a><a href="./">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../consulting/">Consulting</a><a href="../about/colophon/">Morphogen</a><a href="../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div></template>
+
+<script src="../assets/dc.js"></script>
+<script src="../assets/dc/Papers--papers.js"></script>
+</body>
+</html>

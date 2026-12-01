@@ -1,0 +1,13 @@
+# GitHub Pages (Jekyll) settings for the built site at the repo root.
+# Built HTML has no front matter, so Jekyll copies it as-is; this only keeps the
+# sources and build tooling out of the published site.
+exclude:
+  - src
+  - scripts
+  - dist
+  - README.md
+  - requirements.txt
+  - .site-generated
+include:
+  - _headers
+  - _redirects

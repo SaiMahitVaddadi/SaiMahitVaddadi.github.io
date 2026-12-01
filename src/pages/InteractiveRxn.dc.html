@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InteractiveRxn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=STIX+Two+Text:ital,wght@0,400..600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="Main.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="Cv.dc.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="About.dc.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="Consulting.dc.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="MorphogenHome.dc.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <div style="background: #FBEFD6; border-bottom: 1px solid #F6B84D">
+    <p style="max-width: 1180px; margin: 0 auto; padding: 12px 32px; font: 500 13.5px 'IBM Plex Mono', monospace; color: #6B4300">Work in progress · the viewer and benchmark are still changing, and the code isn’t public yet.</p>
+  </div>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+      <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="InteractiveRxn glyph: a five-membered ring with alkyl chains" style="flex: none">
+        <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 54 22 45l14 7"/><path d="M36 52 52 41l16 11-6 18H42z"/><path d="M68 52 84 43l12 10"/><path d="M62 70 74 82h14"/></g>
+      </svg>
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Tool 2023–present</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(44px, 6vw, 72px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">InteractiveRxn</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">A reaction viewer that draws to publication standards and lays out reaction networks, and a benchmark of how far you can trust the atom maps underneath.</p>
+        <p style="margin: 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px dashed #915B00; color: #915B00; padding: 1px 6px">WIP</span> · RDKit · atom mapping · reactions · FastAPI · React</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 72px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Part 1 · Draw</p>
+      <h2 class="m-rise" style="margin: 8px 0 14px; font: 740 clamp(30px, 3.4vw, 42px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em">Molecules and reactions, drawn to publication style</h2>
+      <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.6; max-width: 720px">Pick an example and a drawing style. On the live site, RDKit runs in your browser, so you can also type any SMILES or reaction SMILES.</p>
+      <div style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 8px; padding: 20px 24px">
+        <label for="smiles" style="display: block; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 6px">SMILES or reaction SMILES</label>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <input id="smiles" type="text" value="{{ smiles }}" onChange="{{ setSmiles }}" style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; font: 400 14px 'IBM Plex Mono', monospace; padding: 10px 12px; border: 1px solid #9BB0AF; border-radius: 6px; min-height: 44px; color: #122323; background: #F6FBFB">
+          <button type="button" onClick="{{ drawIt }}" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 0 20px; min-height: 44px; cursor: pointer">Draw</button>
+        </div>
+        <p style="margin: 14px 0 6px; font: 500 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Examples</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ exChips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
+        <p style="margin: 14px 0 6px; font: 500 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Drawing style</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ styleChips }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
+        <div style="margin-top: 18px; background: {{ drawBg }}; border-radius: 8px; padding: 12px; overflow-x: auto">
+          <svg class="m-rise" width="100%" viewBox="{{ drawBox }}" role="img" aria-label="{{ drawLabel }}" style="display: block; min-width: 560px; max-height: 300px">
+            <sc-for list="{{ dBonds }}" as="b" hint-placeholder-count="0"><line x1="{{ b.x1 }}" y1="{{ b.y1 }}" x2="{{ b.x2 }}" y2="{{ b.y2 }}" stroke="{{ b.c }}" stroke-width="{{ b.w }}" stroke-linecap="round"></line></sc-for>
+            <sc-for list="{{ dLabels }}" as="t" hint-placeholder-count="0"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="middle" dominant-baseline="central" font-family="{{ t.font }}" font-size="{{ t.size }}" font-weight="{{ t.weight }}" fill="{{ t.c }}">{{ t.s }}</text></sc-for>
+            <sc-for list="{{ dOps }}" as="o" hint-placeholder-count="0"><g><path d="{{ o.d }}" fill="none" stroke="{{ o.c }}" stroke-width="{{ o.w }}" stroke-linecap="round" stroke-linejoin="round"></path><text x="{{ o.tx }}" y="{{ o.ty }}" text-anchor="middle" font-family="{{ o.font }}" font-size="{{ o.size }}" fill="{{ o.c }}">{{ o.t }}</text></g></sc-for>
+          </svg>
+        </div>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #4D5F5F">{{ drawNote }}</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 72px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Part 2 · Explore</p>
+      <h2 style="margin: 8px 0 14px; font: 740 clamp(30px, 3.4vw, 42px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em">Reaction networks you can pull apart</h2>
+      <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.6; max-width: 720px">Pick a network, then click a numbered step to see what goes in and what comes out.</p>
+      <div style="background: #F2F4EF; border: 1px solid #C5D5D5; border-radius: 8px; padding: 18px 20px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ netChips }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
+          <div role="group" aria-label="Zoom" style="display: flex; gap: 6px; align-items: center">
+            <button type="button" aria-label="Zoom out" onClick="{{ zoomOut }}" style="font: 500 13px 'IBM Plex Mono', monospace; border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; background: #FFFFFF; color: #122323; border: 1px solid #C5D5D5; width: 40px">−</button>
+            <span style="font: 500 13px 'IBM Plex Mono', monospace; min-width: 48px; text-align: center">{{ zoomPct }}</span>
+            <button type="button" aria-label="Zoom in" onClick="{{ zoomIn }}" style="font: 500 13px 'IBM Plex Mono', monospace; border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; background: #FFFFFF; color: #122323; border: 1px solid #C5D5D5; width: 40px">+</button>
+            <button type="button" onClick="{{ zoomFit }}" style="font: 500 13px 'IBM Plex Mono', monospace; border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; background: #FFFFFF; color: #122323; border: 1px solid #C5D5D5">Fit</button>
+          </div>
+        </div>
+        <div style="margin-top: 14px; overflow: auto; background: #FBFCFA; border-radius: 6px; background-image: radial-gradient(#D5DDD5 1px, transparent 1px); background-size: 18px 18px">
+          <svg width="{{ netW }}" height="{{ netH }}" viewBox="{{ netBox }}" role="img" aria-label="{{ netLabel }}" style="display: block">
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4D5F5F"></path></marker></defs>
+            <sc-for list="{{ nEdges }}" as="e" hint-placeholder-count="0"><path class="{{ e.cls }}" d="{{ e.d }}" fill="none" stroke="{{ e.c }}" stroke-width="{{ e.w }}" marker-end="url(#arr)"></path></sc-for>
+            <sc-for list="{{ nNodes }}" as="n" hint-placeholder-count="0"><g><rect x="{{ n.x }}" y="{{ n.y }}" width="{{ n.w }}" height="40" rx="8" fill="{{ n.fill }}" stroke="{{ n.stroke }}" stroke-width="{{ n.sw }}"></rect><text x="{{ n.cx }}" y="{{ n.cy }}" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque" font-weight="600" font-size="14" fill="#122323">{{ n.name }}</text></g></sc-for>
+            <sc-for list="{{ nRxns }}" as="r" hint-placeholder-count="0"><g><path class="{{ r.cls }}" d="{{ r.d }}" fill="{{ r.fill }}" stroke="#122323" stroke-width="1" style="cursor: pointer" onClick="{{ r.pick }}"></path><text x="{{ r.x }}" y="{{ r.y }}" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12" font-weight="500" fill="#FFFFFF" style="pointer-events: none">{{ r.n }}</text></g></sc-for>
+          </svg>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; align-items: center; justify-content: space-between">
+          <p aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.5"><b>{{ stepTitle }}</b> {{ stepText }}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ stepBtns }}" as="b" hint-placeholder-count="2"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" aria-label="{{ b.aria }}" style="{{ b.style }}">{{ b.n }}</button></sc-for></div>
+        </div>
+        <p style="margin: 10px 0 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">{{ netMeta }}</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 72px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Part 3 · Benchmark</p>
+      <h2 style="margin: 8px 0 14px; font: 740 clamp(30px, 3.4vw, 42px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; max-width: 760px">Which atom maps can you trust?</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 720px">Every reaction-center highlight, template and bond-change feature depends on an atom map: which atom in the reactants becomes which atom in the products. Mapping tools rarely say when they’re wrong. I ran eight of them on 2,100 reactions with verified maps, scoring each on heavy atoms, on every hydrogen, and on the reaction centre.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px; margin-top: 36px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+        <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">8</p><p style="margin: 8px 0 0; font-size: 15.5px; color: #4D5F5F">atom-mapping tools compared</p></div>
+        <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">2,100</p><p style="margin: 8px 0 0; font-size: 15.5px; color: #4D5F5F">reactions with verified (gold) maps</p></div>
+        <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">74%</p><p style="margin: 8px 0 0; font-size: 15.5px; color: #4D5F5F">of RGD1 steps fully right, hydrogens included, when two tools agree (71% of steps kept)</p></div>
+        <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">Weak</p><p style="margin: 8px 0 0; font-size: 15.5px; color: #4D5F5F">a tool’s own confidence score as a filter for bad maps</p></div>
+      </div>
+
+      <figure style="margin: 40px 0 0">
+        <div style="background: #DFEDED; border: 2px dashed #4D5F5F; border-radius: 6px; height: 340px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center">
+          <p style="margin: 0; font: 500 14px 'IBM Plex Mono', monospace">[ Benchmark chart: exact-match rate per tool, gold set vs RGD1 ]</p>
+          <p style="margin: 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">fill from the benchmark results in the repo</p>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Exact-match rate for each tool on the verified set and on RGD1 steps, with the two-tool agreement filter alongside.</figcaption>
+      </figure>
+    </section>
+
+    <section style="margin-top: 72px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Part 4 · Trust the map</p>
+      <h2 style="margin: 8px 0 14px; font: 740 clamp(30px, 3.4vw, 42px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em">Two mappers, one esterification</h2>
+      <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.6; max-width: 720px">In a Fischer esterification the ester oxygen comes from the alcohol, and the acid’s OH leaves as water. Switch mappers to see how a plausible-looking map can put the bond change in the wrong place, and how agreement catches it.</p>
+
+      <div style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 8px; padding: 20px 24px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between">
+          <div role="group" aria-label="Mapper" style="display: flex; flex-wrap: wrap; gap: 6px">
+            <button type="button" onClick="{{ pickA }}" aria-pressed="{{ isA }}" style="{{ btnA }}">Mapper A</button>
+            <button type="button" onClick="{{ pickB }}" aria-pressed="{{ isB }}" style="{{ btnB }}">Mapper B</button>
+            <button type="button" onClick="{{ pickAgree }}" aria-pressed="{{ isAgree }}" style="{{ btnAgree }}">Agreement check</button>
+          </div>
+          <button type="button" onClick="{{ toggleMaps }}" aria-pressed="{{ showMaps }}" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 9px 14px; min-height: 40px; cursor: pointer">{{ mapsLabel }}</button>
+        </div>
+
+        <svg width="100%" viewBox="0 0 760 230" role="img" aria-label="{{ figLabel }}" style="margin-top: 12px">
+          <sc-if value="{{ hiA }}" hint-placeholder-val="{{ true }}">
+            <g class="m-pulse" stroke="#F6B84D" stroke-width="9" stroke-linecap="round" opacity=".9"><path d="M80 117 120 140"/><path d="M480 117 520 140"/></g>
+          </sc-if>
+          <sc-if value="{{ hiB }}" hint-placeholder-val="{{ false }}">
+            <g class="m-pulse" stroke="#BD4238" stroke-width="9" stroke-linecap="round" opacity=".35"><path d="M240 117 270 134"/><path d="M528 134 560 117"/></g>
+          </sc-if>
+          <g fill="none" stroke="#122323" stroke-width="2" stroke-linecap="round">
+            <path d="M40 140 80 117"/><path d="M80 117 112 135"/><path d="M76 117V80M84 117V80"/>
+            <path d="M200 140 240 117 270 134"/>
+            <path d="M330 120h80m-12-8 12 8-12 8"/>
+            <path d="M440 140 480 117 512 135"/><path d="M476 117V80M484 117V80"/><path d="M528 134 560 117 600 140"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="17" font-weight="500">
+            <text x="72" y="74" fill="#BD4238">O</text><text x="114" y="148" fill="#BD4238">OH</text>
+            <text x="272" y="148" fill="#BD4238">OH</text>
+            <text x="472" y="74" fill="#BD4238">O</text><text x="514" y="148" fill="#BD4238">O</text>
+            <text x="660" y="128" fill="#BD4238">H₂O</text>
+          </g>
+          <g font-family="Bricolage Grotesque" font-size="26" fill="#4D5F5F"><text x="155" y="130">+</text><text x="622" y="130">+</text></g>
+          <text x="370" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#4D5F5F">H⁺</text>
+
+          <sc-if value="{{ mapsA }}" hint-placeholder-val="{{ true }}">
+            <g font-family="IBM Plex Mono" font-size="12" fill="#007273">
+              <text x="30" y="160">1</text><text x="86" y="132">2</text><text x="92" y="70">3</text><text x="114" y="166">4</text>
+              <text x="194" y="160">5</text><text x="234" y="108">6</text><text x="290" y="166">7</text>
+              <text x="430" y="160">1</text><text x="486" y="132">2</text><text x="492" y="70">3</text><text x="514" y="166">7</text><text x="556" y="108">6</text><text x="604" y="160">5</text><text x="694" y="146">4</text>
+            </g>
+          </sc-if>
+          <sc-if value="{{ mapsB }}" hint-placeholder-val="{{ false }}">
+            <g font-family="IBM Plex Mono" font-size="12" fill="#BD4238">
+              <text x="30" y="160">1</text><text x="86" y="132">2</text><text x="92" y="70">3</text><text x="114" y="166">4</text>
+              <text x="194" y="160">5</text><text x="234" y="108">6</text><text x="290" y="166">7</text>
+              <text x="430" y="160">1</text><text x="486" y="132">2</text><text x="492" y="70">3</text><text x="514" y="166">4</text><text x="556" y="108">6</text><text x="604" y="160">5</text><text x="694" y="146">7</text>
+            </g>
+          </sc-if>
+        </svg>
+
+        <p style="margin: 8px 0 0; padding-top: 14px; border-top: 1px solid #C5D5D5; font-size: 16px; line-height: 1.55">{{ verdict }}</p>
+      </div>
+      <p style="margin: 12px 0 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Illustrative maps for one reaction. The live viewer runs RDKit in your browser on any reaction SMILES.</p>
+    </section>
+
+    <section style="margin-top: 72px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Part 5 · Now on the demo site</p>
+      <h2 style="margin: 8px 0 14px; font: 740 clamp(30px, 3.4vw, 42px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em">Six new pages, one shared nav</h2>
+      <p style="margin: 0 0 28px; font-size: 18px; line-height: 1.6; max-width: 720px">Draw, Mechanism, Networks, Reactions, Explore, Reactor, Degradation, Benchmark, Data and Writing now sit under one navigation, and each page links the posts that explain it.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px"><div class="m-rise" style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 18px 20px; animation-delay: 0.00s"><svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true"><circle class="m-pulse" style="animation-delay:0.48s" cx="37" cy="41" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.21s" cx="96" cy="31" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:0.03s" cx="156" cy="46" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:0.47s" cx="66" cy="45" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.67s" cx="80" cy="38" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:0.30s" cx="131" cy="34" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.05s" cx="49" cy="24" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:0.13s" cx="101" cy="16" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:0.60s" cx="178" cy="60" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:0.95s" cx="44" cy="17" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.43s" cx="112" cy="28" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.60s" cx="119" cy="66" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.76s" cx="56" cy="49" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:0.43s" cx="115" cy="32" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.25s" cx="145" cy="71" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:0.77s" cx="39" cy="60" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.17s" cx="117" cy="23" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.86s" cx="177" cy="21" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.34s" cx="64" cy="69" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.93s" cx="115" cy="25" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.43s" cx="156" cy="81" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.15s" cx="49" cy="50" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.71s" cx="106" cy="35" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.60s" cx="143" cy="59" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:0.59s" cx="53" cy="17" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:0.09s" cx="97" cy="32" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.44s" cx="136" cy="80" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.96s" cx="-0" cy="43" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:0.62s" cx="117" cy="44" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:0.06s" cx="155" cy="69" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.22s" cx="52" cy="48" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.74s" cx="86" cy="68" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.79s" cx="139" cy="66" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.04s" cx="38" cy="30" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.12s" cx="76" cy="12" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.01s" cx="130" cy="64" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:0.48s" cx="38" cy="82" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.04s" cx="98" cy="34" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:0.83s" cx="148" cy="54" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:1.23s" cx="47" cy="41" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.25s" cx="79" cy="39" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:0.71s" cx="144" cy="33" r="2.6" fill="#915B00"/><circle class="m-pulse" style="animation-delay:0.04s" cx="70" cy="53" r="2.6" fill="#007273"/><circle class="m-pulse" style="animation-delay:1.93s" cx="100" cy="50" r="2.6" fill="#B33A1A"/><circle class="m-pulse" style="animation-delay:1.19s" cx="144" cy="67" r="2.6" fill="#915B00"/></svg><p style="margin: 10px 0 6px; font: 700 19px 'Bricolage Grotesque', sans-serif">Reactions</p><p style="margin: 0; font-size: 15px; line-height: 1.5">All 2,100 benchmark reactions on 18 maps (6 fingerprints × UMAP, t-SNE, FloDR), with a viewer that draws each mapper’s map, its arrows, the k-shell and the rest as R groups.</p></div><div class="m-rise" style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 18px 20px; animation-delay: 0.08s"><svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true"><g stroke="#C5D5D5" stroke-width="1.4"><path d="M20 45 60 20M20 45 60 70M60 20 110 15M60 20 105 45M60 70 105 45M60 70 110 78M105 45 160 40"/></g><path class="m-flow" d="M20 45 60 20 105 45 160 40" fill="none" stroke="#B33A1A" stroke-width="2.4"/><g fill="#122323"><circle cx="20" cy="45" r="5"/><circle cx="60" cy="20" r="4"/><circle cx="60" cy="70" r="4"/><circle cx="110" cy="15" r="4"/><circle cx="105" cy="45" r="4"/><circle cx="110" cy="78" r="4"/></g><circle class="m-pulse" cx="160" cy="40" r="6" fill="#F6B84D"/></svg><p style="margin: 10px 0 6px; font: 700 19px 'Bricolage Grotesque', sans-serif">Explore</p><p style="margin: 0; font-size: 15px; line-height: 1.5">ML-guided network search: lazy best-first finds every lowest-barrier path in 56% of the model calls a full scan needs.</p></div><div class="m-rise" style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 18px 20px; animation-delay: 0.16s"><svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true"><rect x="10" y="8" width="15" height="14" fill="#007273" fill-opacity="0.15"/><rect x="10" y="23" width="15" height="14" fill="#007273" fill-opacity="0.16"/><rect x="10" y="38" width="15" height="14" fill="#007273" fill-opacity="0.16"/><rect x="10" y="53" width="15" height="14" fill="#007273" fill-opacity="0.16"/><rect x="10" y="68" width="15" height="14" fill="#007273" fill-opacity="0.15"/><rect x="26" y="8" width="15" height="14" fill="#007273" fill-opacity="0.16"/><rect x="26" y="23" width="15" height="14" fill="#007273" fill-opacity="0.18"/><rect x="26" y="38" width="15" height="14" fill="#007273" fill-opacity="0.19"/><rect x="26" y="53" width="15" height="14" fill="#007273" fill-opacity="0.18"/><rect x="26" y="68" width="15" height="14" fill="#007273" fill-opacity="0.16"/><rect x="42" y="8" width="15" height="14" fill="#007273" fill-opacity="0.18"/><rect x="42" y="23" width="15" height="14" fill="#007273" fill-opacity="0.23"/><rect x="42" y="38" width="15" height="14" fill="#007273" fill-opacity="0.26"/><rect x="42" y="53" width="15" height="14" fill="#007273" fill-opacity="0.23"/><rect x="42" y="68" width="15" height="14" fill="#007273" fill-opacity="0.18"/><rect x="58" y="8" width="15" height="14" fill="#007273" fill-opacity="0.22"/><rect x="58" y="23" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="58" y="38" width="15" height="14" fill="#007273" fill-opacity="0.41"/><rect x="58" y="53" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="58" y="68" width="15" height="14" fill="#007273" fill-opacity="0.22"/><rect x="74" y="8" width="15" height="14" fill="#007273" fill-opacity="0.28"/><rect x="74" y="23" width="15" height="14" fill="#007273" fill-opacity="0.50"/><rect x="74" y="38" width="15" height="14" fill="#007273" fill-opacity="0.64"/><rect x="74" y="53" width="15" height="14" fill="#007273" fill-opacity="0.50"/><rect x="74" y="68" width="15" height="14" fill="#007273" fill-opacity="0.28"/><rect x="90" y="8" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="90" y="23" width="15" height="14" fill="#007273" fill-opacity="0.66"/><rect x="90" y="38" width="15" height="14" fill="#007273" fill-opacity="0.86"/><rect x="90" y="53" width="15" height="14" fill="#007273" fill-opacity="0.66"/><rect x="90" y="68" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="106" y="8" width="15" height="14" fill="#007273" fill-opacity="0.36"/><rect x="106" y="23" width="15" height="14" fill="#007273" fill-opacity="0.72"/><rect x="106" y="38" width="15" height="14" fill="#007273" fill-opacity="0.95"/><rect x="106" y="53" width="15" height="14" fill="#007273" fill-opacity="0.72"/><rect x="106" y="68" width="15" height="14" fill="#007273" fill-opacity="0.36"/><rect x="122" y="8" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="122" y="23" width="15" height="14" fill="#007273" fill-opacity="0.66"/><rect x="122" y="38" width="15" height="14" fill="#007273" fill-opacity="0.86"/><rect x="122" y="53" width="15" height="14" fill="#007273" fill-opacity="0.66"/><rect x="122" y="68" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="138" y="8" width="15" height="14" fill="#007273" fill-opacity="0.28"/><rect x="138" y="23" width="15" height="14" fill="#007273" fill-opacity="0.50"/><rect x="138" y="38" width="15" height="14" fill="#007273" fill-opacity="0.64"/><rect x="138" y="53" width="15" height="14" fill="#007273" fill-opacity="0.50"/><rect x="138" y="68" width="15" height="14" fill="#007273" fill-opacity="0.28"/><rect x="154" y="8" width="15" height="14" fill="#007273" fill-opacity="0.22"/><rect x="154" y="23" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="154" y="38" width="15" height="14" fill="#007273" fill-opacity="0.41"/><rect x="154" y="53" width="15" height="14" fill="#007273" fill-opacity="0.34"/><rect x="154" y="68" width="15" height="14" fill="#007273" fill-opacity="0.22"/><path class="m-draw" pathLength="1" d="M20 70 50 60 80 40 100 35 106 38" fill="none" stroke="#B33A1A" stroke-width="2.2"/></svg><p style="margin: 10px 0 6px; font: 700 19px 'Bricolage Grotesque', sans-serif">Reactor</p><p style="margin: 0; font-size: 15px; line-height: 1.5">A methane-to-CO plug-flow reactor on GRI-3.0: six optimisers race on the yield landscape, plus ML-prior calibration and D-optimal experiments.</p></div><div class="m-rise" style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 18px 20px; animation-delay: 0.24s"><svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true"><g fill="none" stroke="#122323" stroke-width="1.8" stroke-linejoin="round"><path d="M30 30 45 21 60 30v18l-15 9-15-9z"/><path d="M60 30 80 22"/><path d="M95 30 110 22 125 30"/><path d="M125 30v18l15 9 15-9V30l-15-9z"/></g><path class="m-pulse" d="M86 14v24" stroke="#B33A1A" stroke-width="2" stroke-dasharray="4 3"/><text x="70" y="78" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">ΔH by 4 models</text></svg><p style="margin: 10px 0 6px; font: 700 19px 'Bricolage Grotesque', sans-serif">Degradation</p><p style="margin: 0; font-size: 15px; line-height: 1.5">BRICS, RECAP and hydrolysis rules on 30 molecules; group additivity, TCIT, RMG and ALFABET disagree on ΔH, and the page shows where.</p></div><div class="m-rise" style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 18px 20px; animation-delay: 0.32s"><svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true"><line x1="20" y1="12" x2="135" y2="12" stroke="#B33A1A" stroke-width="7" class="m-breathe" style="animation-delay:0.0s"/><line x1="20" y1="25" x2="122" y2="25" stroke="#122323" stroke-width="7" class="m-breathe" style="animation-delay:0.3s"/><line x1="20" y1="38" x2="121" y2="38" stroke="#122323" stroke-width="7" class="m-breathe" style="animation-delay:0.6s"/><line x1="20" y1="51" x2="117" y2="51" stroke="#122323" stroke-width="7" class="m-breathe" style="animation-delay:0.9s"/><line x1="20" y1="64" x2="101" y2="64" stroke="#122323" stroke-width="7" class="m-breathe" style="animation-delay:1.2s"/><line x1="20" y1="77" x2="85" y2="77" stroke="#122323" stroke-width="7" class="m-breathe" style="animation-delay:1.5s"/></svg><p style="margin: 10px 0 6px; font: 700 19px 'Bricolage Grotesque', sans-serif">Benchmark</p><p style="margin: 0; font-size: 15px; line-height: 1.5">Eight atom mappers under three measures; the rule-based AtomMap gets 82% of RGD1 steps exactly right.</p></div><div class="m-rise" style="background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 10px; padding: 18px 20px; animation-delay: 0.40s"><svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path class="m-flow" d="M10 20 C80 20 90 22 170 22" stroke="#007273" stroke-opacity=".7"/><path class="m-flow" d="M10 45 C80 45 90 48 170 48" stroke="#915B00" stroke-opacity=".7"/><path class="m-flow" d="M10 70 C80 70 90 72 170 72" stroke="#122323" stroke-opacity=".6"/></g><g font-family="IBM Plex Mono, monospace" font-size="10" fill="#122323"><text x="120" y="16">public 14</text><text x="120" y="42">gated 8</text><text x="120" y="66">private 5</text></g></svg><p style="margin: 10px 0 6px; font: 700 19px 'Bricolage Grotesque', sans-serif">Data</p><p style="margin: 0; font-size: 15px; line-height: 1.5">Open thermochemistry and kinetics sets readied for Hugging Face in three licence tiers, with free inference Spaces.</p></div></div>
+      <div style="margin-top: 28px; background: #122323; color: #E3F0F0; border-radius: 10px; padding: 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px">
+        <div style="max-width: 640px"><p style="margin: 0 0 6px; font: 500 12.5px 'IBM Plex Mono', monospace; color: #9FC7C7">Written up</p><p style="margin: 0; font-size: 17px; line-height: 1.5">The findings behind these pages are a 19-post series, <i>Reaction data, honestly</i>, with interactive figures drawn by the same renderer.</p></div>
+        <a href="Writing.dc.html" style="font: 600 15px 'Bricolage Grotesque', sans-serif; color: #122323; background: #F6B84D; border-radius: 999px; padding: 12px 20px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Read the series →</a>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>How it’s built</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.6">
+        <p style="margin: 0 0 16px">The app is three shells over one API: a FastAPI and RDKit backend that renders molecules and analyzes reactions, a React front end for the browser, and a Tauri wrapper that packages the same front end as a desktop app. Drawing styles follow publication presets; the network explorer lays out whole reaction networks you can pull apart with the mouse.</p>
+        <p style="margin: 0">Reaction centers come from atom-mapped reactions, which is why the benchmark came first: a highlight is only as good as the map behind it.</p>
+      </div>
+    </section>
+
+    <p style="margin: 64px 0 0"><a href="Main.dc.html" style="font-size: 16px">← All projects</a></p>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4650}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'A', maps: true, ex: 'aspirin', sty: 'acs', smiles: '', net: 'aspirin', step: 1, zoom: 'fit' }; }
+  renderVals() {
+    const S = this.state;
+    const r3 = Math.sqrt(3) / 2;
+    const benz = (cx, cy) => [[cx, cy - 1], [cx + r3, cy - 0.5], [cx + r3, cy + 0.5], [cx, cy + 1], [cx - r3, cy + 0.5], [cx - r3, cy - 0.5]].map(p => [p[0], p[1], '']);
+    const ringBonds = (o, dbl) => [0, 1, 2, 3, 4, 5].map(k => [o + k, o + (k + 1) % 6, dbl.indexOf(k) >= 0 ? 2 : 1]);
+    const M = {
+      salicylic: { name: 'salicylic acid', atoms: benz(0, 0).concat([[r3 * 2, -1, ''], [r3 * 2, -2, 'O'], [r3 * 3, -0.5, 'OH'], [0, -2, 'OH']]), bonds: ringBonds(0, [0, 2, 4]).concat([[1, 6, 1], [6, 7, 2], [6, 8, 1], [0, 9, 1]]) },
+      anhydride: { name: 'acetic anhydride', atoms: [[0, 0, ''], [r3, -0.5, ''], [r3, -1.5, 'O'], [2 * r3, 0, 'O'], [3 * r3, -0.5, ''], [3 * r3, -1.5, 'O'], [4 * r3, 0, '']], bonds: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [4, 5, 2], [4, 6, 1]] },
+      aspirin: { name: 'aspirin', atoms: benz(0, 0).concat([[r3 * 2, -1, ''], [r3 * 2, -2, 'O'], [r3 * 3, -0.5, 'OH'], [0, -2, 'O'], [-r3, -2.5, ''], [-r3, -3.5, 'O'], [-2 * r3, -2, '']]), bonds: ringBonds(0, [0, 2, 4]).concat([[1, 6, 1], [6, 7, 2], [6, 8, 1], [0, 9, 1], [9, 10, 1], [10, 11, 2], [10, 12, 1]]) },
+      acetic: { name: 'acetic acid', atoms: [[0, 0, ''], [r3, -0.5, ''], [r3, -1.5, 'O'], [2 * r3, 0, 'OH']], bonds: [[0, 1, 1], [1, 2, 2], [1, 3, 1]] },
+      ethanol: { name: 'ethanol', atoms: [[0, 0, ''], [r3, -0.5, ''], [2 * r3, 0, 'OH']], bonds: [[0, 1, 1], [1, 2, 1]] },
+      ester: { name: 'ethyl acetate', atoms: [[0, 0, ''], [r3, -0.5, ''], [r3, -1.5, 'O'], [2 * r3, 0, 'O'], [3 * r3, -0.5, ''], [4 * r3, 0, '']], bonds: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [4, 5, 1]] },
+      water: { name: 'water', atoms: [[0, 0, 'H₂O']], bonds: [] },
+      butadiene: { name: 'butadiene', atoms: [[0, 0, ''], [r3, -0.5, ''], [2 * r3, 0, ''], [3 * r3, -0.5, '']], bonds: [[0, 1, 2], [1, 2, 1], [2, 3, 2]] },
+      ethylene: { name: 'ethylene', atoms: [[0, 0, ''], [1, 0, '']], bonds: [[0, 1, 2]] },
+      cyclohexene: { name: 'cyclohexene', atoms: benz(0, 0), bonds: ringBonds(0, [1]) },
+      dopamine: { name: 'dopamine', atoms: benz(0, 0).concat([[r3 * 2, -1, ''], [r3 * 3, -0.5, ''], [r3 * 4, -1, 'NH₂'], [0, 2, 'OH'], [-2 * r3, 1, 'HO']]), bonds: ringBonds(0, [0, 2, 4]).concat([[1, 6, 1], [6, 7, 1], [7, 8, 1], [3, 9, 1], [4, 10, 1]]) },
+      phenol: { name: 'phenol', atoms: benz(0, 0).concat([[0, -2, 'OH']]), bonds: ringBonds(0, [0, 2, 4]).concat([[0, 6, 1]]) },
+      co2: { name: 'carbon dioxide', atoms: [[0, 0, 'O'], [1, 0, 'C'], [2, 0, 'O']], bonds: [[0, 1, 2], [1, 2, 2]] }
+    };
+    const EX = {
+      aspirin: { label: 'Aspirin synthesis', smi: 'OC(=O)c1ccccc1O.CC(=O)OC(C)=O>>CC(=O)Oc1ccccc1C(O)=O.CC(O)=O', left: ['salicylic', 'anhydride'], right: ['aspirin', 'acetic'], note: 'Salicylic acid and acetic anhydride give aspirin and acetic acid.' },
+      kolbe: { label: 'Kolbe–Schmitt', smi: 'Oc1ccccc1.O=C=O>>OC(=O)c1ccccc1O', left: ['phenol', 'co2'], right: ['salicylic'], note: 'Phenol and carbon dioxide give salicylic acid.' },
+      fischer: { label: 'Fischer esterification', smi: 'CC(O)=O.CCO>>CCOC(C)=O.O', left: ['acetic', 'ethanol'], right: ['ester', 'water'], note: 'Acetic acid and ethanol give ethyl acetate and water.' },
+      diels: { label: 'Diels–Alder', smi: 'C=CC=C.C=C>>C1=CCCCC1', left: ['butadiene', 'ethylene'], right: ['cyclohexene'], note: 'Butadiene and ethylene close a six-membered ring.' },
+      dopamine: { label: 'Dopamine', smi: 'NCCc1ccc(O)c(O)c1', left: ['dopamine'], right: [], note: 'A single molecule: dopamine.' }
+    };
+    const STY = {
+      acs: { label: 'ACS 1996', w: 1.6, len: 26, size: 13, font: 'Arial, Helvetica, sans-serif', weight: 400, ink: '#122323', O: '#BD4238', N: '#3568B2', bg: '#FFFFFF', gap: 0.18 },
+      acsbw: { label: 'ACS 1996, black and white', w: 1.6, len: 26, size: 13, font: 'Arial, Helvetica, sans-serif', weight: 400, ink: '#000000', O: '#000000', N: '#000000', bg: '#FFFFFF', gap: 0.18 },
+      chemdraw: { label: 'ChemDraw classic', w: 1.1, len: 32, size: 14, font: 'Arial, Helvetica, sans-serif', weight: 400, ink: '#000000', O: '#D11F1F', N: '#1F3FD1', bg: '#FFFFFF', gap: 0.2 },
+      wire: { label: 'Wireframe', w: 0.8, len: 28, size: 11, font: 'IBM Plex Mono, monospace', weight: 400, ink: '#4D5F5F', O: '#4D5F5F', N: '#4D5F5F', bg: '#F6FBFB', gap: 0.22 },
+      present: { label: 'Presentation', w: 3, len: 34, size: 17, font: 'Bricolage Grotesque, sans-serif', weight: 700, ink: '#E3F0F0', O: '#F9786A', N: '#70A6F5', bg: '#0F1D1D', gap: 0.2 }
+    };
+    const st = STY[S.sty] || STY.acs;
+    let exKey = S.ex, drawNote;
+    if (S.smiles !== '' && S.smiles != null) {
+      const hit = Object.keys(EX).find(k => EX[k].smi === S.smiles.trim());
+      if (hit) { exKey = hit; drawNote = EX[hit].note; }
+      else drawNote = 'This mockup draws the examples only. On the live site, RDKit (about 7 MB, loaded once) draws any valid SMILES in your browser and explains what’s wrong with an invalid one.';
+    }
+    const ex = EX[exKey] || EX.aspirin;
+    if (!drawNote) drawNote = ex.note;
+    const L = st.len, bonds = [], labels = [], ops = [];
+    let cursor = 0; const pad = 1.1;
+    const place = (key) => {
+      const m = M[key]; const xs = m.atoms.map(a => a[0]), ys = m.atoms.map(a => a[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const ox = cursor - minX + 0.4, oy = -(minY + maxY) / 2;
+      const P = m.atoms.map(a => [(a[0] + ox) * L, (a[1] + oy) * L, a[2]]);
+      const colorOf = (t) => /O/.test(t) ? st.O : /N/.test(t) ? st.N : st.ink;
+      m.bonds.forEach(([i, j, o]) => {
+        let [x1, y1] = P[i], [x2, y2] = P[j]; const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
+        const t1 = P[i][2] ? 0.36 * L : 0, t2 = P[j][2] ? 0.36 * L : 0;
+        x1 += ux * t1; y1 += uy * t1; x2 -= ux * t2; y2 -= uy * t2;
+        const c = st.ink;
+        if (o === 2) { const g = st.gap * L / 2, nx = -uy * g, ny = ux * g; bonds.push({ x1: (x1 + nx).toFixed(1), y1: (y1 + ny).toFixed(1), x2: (x2 + nx).toFixed(1), y2: (y2 + ny).toFixed(1), c, w: st.w }); bonds.push({ x1: (x1 - nx).toFixed(1), y1: (y1 - ny).toFixed(1), x2: (x2 - nx).toFixed(1), y2: (y2 - ny).toFixed(1), c, w: st.w }); }
+        else bonds.push({ x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), c, w: st.w });
+      });
+      P.forEach(p => { if (p[2]) labels.push({ x: p[0].toFixed(1), y: p[1].toFixed(1), s: p[2], c: colorOf(p[2]), font: st.font, size: st.size, weight: st.weight }); });
+      cursor += (maxX - minX) + 0.8;
+    };
+    const op = (kind) => {
+      const x = (cursor + 0.6) * L;
+      if (kind === '+') ops.push({ d: '', t: '+', tx: x.toFixed(1), ty: (st.size * 0.5).toFixed(1), c: st.ink, w: st.w, font: st.font, size: st.size * 1.6 });
+      else { const x2 = x + 1.8 * L; ops.push({ d: 'M' + x.toFixed(1) + ' 0H' + x2.toFixed(1) + 'm-' + (0.3 * L).toFixed(1) + ' -' + (0.18 * L).toFixed(1) + 'l' + (0.3 * L).toFixed(1) + ' ' + (0.18 * L).toFixed(1) + 'l-' + (0.3 * L).toFixed(1) + ' ' + (0.18 * L).toFixed(1), t: '', tx: 0, ty: 0, c: st.ink, w: st.w, font: st.font, size: st.size }); cursor += 1.4; }
+      cursor += 1.2;
+    };
+    ex.left.forEach((k, i) => { if (i) op('+'); place(k); });
+    if (ex.right.length) { op('→'); ex.right.forEach((k, i) => { if (i) op('+'); place(k); }); }
+    const totalW = (cursor + 0.2) * L, halfH = 3.6 * L;
+    const drawBox = (-0.2 * L).toFixed(0) + ' ' + (-halfH).toFixed(0) + ' ' + totalW.toFixed(0) + ' ' + (2 * halfH).toFixed(0);
+    const chip = (on) => 'font: 500 13px "IBM Plex Mono", monospace; border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; ' + (on ? 'background: #122323; color: #EEF8F8; border: 1px solid #122323' : 'background: #FFFFFF; color: #122323; border: 1px solid #C5D5D5');
+    const exChips = Object.keys(EX).map(k => ({ label: EX[k].label, on: exKey === k && !(S.smiles && !Object.keys(EX).some(q => EX[q].smi === S.smiles.trim())), style: chip(exKey === k), pick: () => this.setState({ ex: k, smiles: EX[k].smi }) }));
+    const styleChips = Object.keys(STY).map(k => ({ label: STY[k].label, on: S.sty === k, style: chip(S.sty === k), pick: () => this.setState({ sty: k }) }));
+
+    const NETS = {
+      aspirin: { label: 'Aspirin', species: ['phenol', 'CO₂', 'salicylic acid', 'acetic anhydride', 'aspirin', 'acetic acid'], rx: [[['phenol', 'CO₂'], ['salicylic acid'], 'Kolbe–Schmitt carboxylation'], [['salicylic acid', 'acetic anhydride'], ['aspirin', 'acetic acid'], 'acetylation']] },
+      aldol: { label: 'Aldol cascade', species: ['acetaldehyde', '3-hydroxybutanal', 'crotonaldehyde', 'H₂O', 'H₂', 'butanal'], rx: [[['acetaldehyde'], ['3-hydroxybutanal'], 'aldol addition (two acetaldehydes)'], [['3-hydroxybutanal'], ['crotonaldehyde', 'H₂O'], 'dehydration'], [['crotonaldehyde', 'H₂'], ['butanal'], 'hydrogenation']] },
+      nitration: { label: 'Aromatic nitration', species: ['benzene', 'nitrobenzene', 'aniline', 'acetic anhydride', 'acetanilide', 'acetic acid', 'p-nitroacetanilide'], rx: [[['benzene'], ['nitrobenzene'], 'nitration (HNO₃)'], [['nitrobenzene'], ['aniline'], 'reduction (H₂)'], [['aniline', 'acetic anhydride'], ['acetanilide', 'acetic acid'], 'acetylation'], [['acetanilide'], ['p-nitroacetanilide'], 'para nitration (HNO₃)']] },
+      wgs: { label: 'Water–gas shift', species: ['CO', 'H₂O', 'CO₂', 'H₂'], rx: [[['CO', 'H₂O'], ['CO₂', 'H₂'], 'water–gas shift']] },
+      glycolysis: { label: 'Glycolysis', species: ['glucose', 'G6P', 'F6P', 'F1,6BP', 'DHAP', 'GAP', '1,3-BPG', '3-PG', '2-PG', 'PEP', 'water', 'pyruvate'], rx: [[['glucose'], ['G6P'], 'hexokinase'], [['G6P'], ['F6P'], 'isomerase'], [['F6P'], ['F1,6BP'], 'phosphofructokinase'], [['F1,6BP'], ['DHAP', 'GAP'], 'aldolase'], [['DHAP'], ['GAP'], 'triose phosphate isomerase'], [['GAP'], ['1,3-BPG'], 'GAP dehydrogenase'], [['1,3-BPG'], ['3-PG'], 'phosphoglycerate kinase'], [['3-PG'], ['2-PG'], 'phosphoglycerate mutase'], [['2-PG'], ['PEP', 'water'], 'enolase'], [['PEP'], ['pyruvate'], 'pyruvate kinase']] }
+    };
+    const net = NETS[S.net] || NETS.aspirin, nR = net.rx.length;
+    const stepIdx = Math.min(Math.max(1, S.step || 1), nR);
+    const depth = {}; net.species.forEach(sp => depth[sp] = 0);
+    for (let pass = 0; pass < 12; pass++) net.rx.forEach(([ins, outs]) => { const d = Math.max(...ins.map(x => depth[x])) + 1; outs.forEach(o => { if (depth[o] < d) depth[o] = d; }); });
+    const cols = {}; net.species.forEach(sp => (cols[depth[sp]] = cols[depth[sp]] || []).push(sp));
+    const colW = 230, rowH = 92, pos = {};
+    const PER = 5, maxRows = Math.max(...Object.values(cols).map(a => a.length)), blockH = maxRows * rowH + 70;
+    Object.keys(cols).forEach(c => cols[c].forEach((sp, i) => { const w = Math.max(70, sp.length * 8.4 + 28), cc = +c % PER, blk = Math.floor(+c / PER); pos[sp] = { x: cc * colW + 20, y: blk * blockH + i * rowH + 20 + (cc % 2) * 30, w }; }));
+    const sel = net.rx[stepIdx - 1], inSel = new Set(sel[0].concat(sel[1]));
+    const nNodes = net.species.map(sp => { const p = pos[sp], hot = inSel.has(sp), isIn = sel[0].indexOf(sp) >= 0; return { name: sp, x: p.x, y: p.y, w: p.w, cx: (p.x + p.w / 2).toFixed(1), cy: p.y + 20, fill: hot ? (isIn ? '#DCEFF0' : '#FCEFD2') : '#FFFFFF', stroke: hot ? (isIn ? '#007273' : '#AF7100') : '#9BB0AF', sw: hot ? 2.4 : 1.2 }; });
+    const nEdges = [], nRxns = [];
+    net.rx.forEach(([ins, outs], k) => {
+      const all = ins.concat(outs).map(x => pos[x]);
+      const ix = ins.map(x => pos[x].x + pos[x].w), ox = outs.map(x => pos[x].x);
+      const rxRaw = (Math.max(...ix) + Math.min(...ox)) / 2, rx = Math.min(...ox) > Math.max(...ix) ? rxRaw : Math.max(...ix) + 40, ry = all.reduce((a, p) => a + p.y + 20, 0) / all.length;
+      const on = k === stepIdx - 1;
+      ins.forEach(x => { const p = pos[x]; nEdges.push({ d: 'M' + (p.x + p.w) + ' ' + (p.y + 20) + 'C' + (rx - 30) + ' ' + (p.y + 20) + ' ' + (rx - 40) + ' ' + ry + ' ' + (rx - 13) + ' ' + ry, c: on ? '#007273' : '#9BB0AF', w: on ? 2.4 : 1.2, cls: on ? 'm-flow' : '' }); });
+      outs.forEach(x => { const p = pos[x]; nEdges.push({ d: 'M' + (rx + 13) + ' ' + ry + 'C' + (rx + 40) + ' ' + ry + ' ' + (p.x - 30) + ' ' + (p.y + 20) + ' ' + (p.x - 4) + ' ' + (p.y + 20), c: on ? '#AF7100' : '#9BB0AF', w: on ? 2.4 : 1.2, cls: on ? 'm-flow' : '' }); });
+      nRxns.push({ n: k + 1, x: rx.toFixed(1), y: ry.toFixed(1), d: 'M' + rx + ' ' + (ry - 13) + 'L' + (rx + 13) + ' ' + ry + 'L' + rx + ' ' + (ry + 13) + 'L' + (rx - 13) + ' ' + ry + 'Z', fill: on ? '#D2492A' : '#3F5656', cls: on ? 'm-pulse' : '', pick: () => this.setState({ step: k + 1 }) });
+    });
+    const maxX = Math.max(...net.species.map(sp => pos[sp].x + pos[sp].w)) + 20, maxY = Math.max(...net.species.map(sp => pos[sp].y + 40)) + 50;
+    const z = (S.zoom === 'fit' || !S.zoom) ? Math.min(1.1, 1080 / maxX) : S.zoom;
+    const stepBtns = net.rx.map((r, k) => ({ n: k + 1, on: k === stepIdx - 1, aria: 'Step ' + (k + 1) + ': ' + r[2], style: 'font: 500 13px "IBM Plex Mono", monospace; width: 36px; height: 36px; border-radius: 6px; cursor: pointer; ' + (k === stepIdx - 1 ? 'background: #D2492A; color: #FFFFFF; border: 1px solid #D2492A' : 'background: #FFFFFF; color: #122323; border: 1px solid #C5D5D5'), pick: () => this.setState({ step: k + 1 }) }));
+    const netChips = Object.keys(NETS).map(k => ({ label: NETS[k].label, on: S.net === k, style: chip(S.net === k), pick: () => this.setState({ net: k, step: 1, zoom: 'fit' }) }));
+    const edgesCount = net.rx.reduce((a, r) => a + r[0].length + r[1].length, 0);
+    const m = this.state.mode, maps = this.state.maps;
+    const on = 'font: 500 13px "IBM Plex Mono", monospace; background: #122323; color: #EEF8F8; border: 1px solid #122323; border-radius: 999px; padding: 9px 14px; min-height: 40px; cursor: pointer';
+    const off = 'font: 500 13px "IBM Plex Mono", monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 9px 14px; min-height: 40px; cursor: pointer';
+    const verdicts = {
+      A: 'Mapper A: the acid’s C–OH bond breaks and the alcohol oxygen (7) bonds to the carbonyl carbon (2). Water carries oxygen 4. This matches the known mechanism.',
+      B: 'Mapper B: the alcohol’s C–O bond breaks instead, and the acid oxygen (4) ends up in the ester. Every atom balances, so nothing looks wrong, but the reaction center is in the wrong place.',
+      agree: 'Agreement check: A and B disagree on where oxygens 4 and 7 go, so this reaction is flagged for review rather than trusted. On RGD1 steps, keeping only reactions where two tools agree gave 85.6% exact maps.'
+    };
+    return {
+      drawBox, drawBg: st.bg, dBonds: bonds, dLabels: labels, dOps: ops, drawNote, drawLabel: 'Drawing in ' + st.label + ' style: ' + ex.note,
+      smiles: S.smiles === '' ? ex.smi : S.smiles, setSmiles: (e) => this.setState({ smiles: e.target.value }), drawIt: () => this.setState({ smiles: (this.state.smiles === '' ? ex.smi : this.state.smiles) }),
+      exChips, styleChips, netChips, nNodes, nEdges, nRxns, stepBtns,
+      netBox: '0 0 ' + maxX + ' ' + maxY, netW: Math.round(maxX * z), netH: Math.round(maxY * z), zoomPct: Math.round(z * 100) + '%',
+      zoomIn: () => this.setState({ zoom: Math.min(2, z + 0.2) }), zoomOut: () => this.setState({ zoom: Math.max(0.4, z - 0.2) }), zoomFit: () => this.setState({ zoom: 'fit' }),
+      stepTitle: 'Step ' + stepIdx + ' · ' + sel[2] + ':', stepText: sel[0].join(' + ') + ' → ' + sel[1].join(' + '),
+      netLabel: net.label + ' reaction network, ' + net.species.length + ' species and ' + nR + ' reactions. Selected step ' + stepIdx + ': ' + sel[0].join(' + ') + ' gives ' + sel[1].join(' + '),
+      netMeta: net.label + ': ' + net.species.length + ' species · ' + nR + ' reaction' + (nR > 1 ? 's' : '') + ' · ' + edgesCount + ' edges',
+      isA: m === 'A', isB: m === 'B', isAgree: m === 'agree',
+      btnA: m === 'A' ? on : off, btnB: m === 'B' ? on : off, btnAgree: m === 'agree' ? on : off,
+      hiA: m === 'A' || m === 'agree', hiB: m === 'B' || m === 'agree',
+      mapsA: maps && m !== 'B', mapsB: maps && m === 'B',
+      showMaps: maps, mapsLabel: maps ? 'Hide atom maps' : 'Show atom maps',
+      verdict: verdicts[m],
+      figLabel: 'Acetic acid plus ethanol gives ethyl acetate plus water. ' + verdicts[m],
+      pickA: () => this.setState({ mode: 'A' }),
+      pickB: () => this.setState({ mode: 'B' }),
+      pickAgree: () => this.setState({ mode: 'agree' }),
+      toggleMaps: () => this.setState({ maps: !this.state.maps })
+    };
+  }
+}
+</script>
+</body>
+</html>
