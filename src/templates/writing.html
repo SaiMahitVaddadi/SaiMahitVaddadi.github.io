@@ -5,9 +5,9 @@
 <main id="main-content" class="w-main">
   <div class="w-side">
     <p class="w-eyebrow"><span></span>Writing · a series</p>
-    <h1 class="w-h1 m-rise">Reaction data, honestly</h1>
-    <p class="w-lede">What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what "similar reaction" means.</p>
-    <p class="w-sub">Each post is built around one or two results, with interactive figures drawn from the data itself.</p>
+    <h1 class="w-h1 m-rise">{{ copy.series_title | safe }}</h1>
+    <p class="w-lede">{{ copy.lede | safe }}</p>
+    <p class="w-sub">{{ copy.index_sub | safe }}</p>
     <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads — data, atom maps, kinetics and reaction space — flowing into one series, with a molecule and an energy barrier along the way">
       <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
       <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>

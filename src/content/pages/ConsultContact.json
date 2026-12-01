@@ -1,0 +1,131 @@
+{
+ "page": "ConsultContact",
+ "route": "/consulting/contact/",
+ "blocks": [
+  {
+   "key": "ConsultContact.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultContact.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultContact.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Contact</a>"
+  },
+  {
+   "key": "ConsultContact.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>09 — CONTACT"
+  },
+  {
+   "key": "ConsultContact.005",
+   "where": "h1 · Tell me about your situation.",
+   "text": "Tell me about your situation."
+  },
+  {
+   "key": "ConsultContact.006",
+   "where": "p · Tell me about your situation.",
+   "text": "No intake forms. No sales call with an SDR. You write to me directly, I read it, and I respond. Usually within 24 hours."
+  },
+  {
+   "key": "ConsultContact.007",
+   "where": "p · Tell me about your situation.",
+   "text": "01 · DIRECT"
+  },
+  {
+   "key": "ConsultContact.008",
+   "where": "h2 · Email.",
+   "text": "Email."
+  },
+  {
+   "key": "ConsultContact.009",
+   "where": "a · Email.",
+   "text": "mahit@vaddadi.ai"
+  },
+  {
+   "key": "ConsultContact.010",
+   "where": "p · Email.",
+   "text": "Include a sentence or two about your business and what you are trying to build. That is enough for me to know whether I can help and what a first step looks like."
+  },
+  {
+   "key": "ConsultContact.011",
+   "where": "p · Email.",
+   "text": "02 · SCHEDULE"
+  },
+  {
+   "key": "ConsultContact.012",
+   "where": "h2 · Book a call.",
+   "text": "Book a call."
+  },
+  {
+   "key": "ConsultContact.013",
+   "where": "p · Book a call.",
+   "text": "If you prefer to talk first, book a 30-minute discovery call. Free, no obligation."
+  },
+  {
+   "key": "ConsultContact.014",
+   "where": "a · Book a call.",
+   "text": "Pick a time →"
+  },
+  {
+   "key": "ConsultContact.015",
+   "where": "p · Book a call.",
+   "text": "03 · WHAT TO SAY"
+  },
+  {
+   "key": "ConsultContact.016",
+   "where": "h2 · Good first messages.",
+   "text": "Good first messages."
+  },
+  {
+   "key": "ConsultContact.017",
+   "where": "blockquote · Good first messages.",
+   "text": "“We have a 5-year archive of customer emails and no way to search it. Is that an AI problem?”"
+  },
+  {
+   "key": "ConsultContact.018",
+   "where": "blockquote · Good first messages.",
+   "text": "“Our team spends 3 hours a week pulling data from PDFs into spreadsheets. Can that be automated?”"
+  },
+  {
+   "key": "ConsultContact.019",
+   "where": "blockquote · Good first messages.",
+   "text": "“We are thinking about building a chatbot for our docs. I want to understand what that actually involves.”"
+  },
+  {
+   "key": "ConsultContact.020",
+   "where": "blockquote · Good first messages.",
+   "text": "“I saw your MCP Hub. Can you build something like the SharePoint one for Notion?”"
+  },
+  {
+   "key": "ConsultContact.021",
+   "where": "p · Good first messages.",
+   "text": "You do not need a formal brief. A real problem description is better than a polished RFP."
+  },
+  {
+   "key": "ConsultContact.022",
+   "where": "p · Good first messages.",
+   "text": "NOT A FIT"
+  },
+  {
+   "key": "ConsultContact.023",
+   "where": "h2 · When to look elsewhere.",
+   "text": "When to look elsewhere."
+  },
+  {
+   "key": "ConsultContact.024",
+   "where": "p · When to look elsewhere.",
+   "text": "I am not the right person for: enterprise RFP processes, staff augmentation on existing projects, pure front-end development, or projects where the real need is a full-time hire. I will tell you this upfront if it applies."
+  },
+  {
+   "key": "ConsultContact.025",
+   "where": "div · When to look elsewhere.",
+   "text": "\n      <a href=\"ConsultHub.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Overview</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

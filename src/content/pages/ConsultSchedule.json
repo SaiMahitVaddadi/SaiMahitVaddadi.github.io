@@ -1,0 +1,126 @@
+{
+ "page": "ConsultSchedule",
+ "route": "/consulting/schedule/",
+ "blocks": [
+  {
+   "key": "ConsultSchedule.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultSchedule.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultSchedule.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultSchedule.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>03 — SCHEDULE"
+  },
+  {
+   "key": "ConsultSchedule.005",
+   "where": "h1 · Book a call.",
+   "text": "Book a call."
+  },
+  {
+   "key": "ConsultSchedule.006",
+   "where": "p · Book a call.",
+   "text": "A 30-minute discovery call to understand your situation and whether I can help. No sales pitch. We talk through where you are, what you want to build, and what the realistic path looks like."
+  },
+  {
+   "key": "ConsultSchedule.007",
+   "where": "p · Book a call.",
+   "text": "01 · PICK A TIME"
+  },
+  {
+   "key": "ConsultSchedule.008",
+   "where": "h2 · Discovery Call — 30 min",
+   "text": "Discovery Call — 30 min"
+  },
+  {
+   "key": "ConsultSchedule.009",
+   "where": "p · Discovery Call — 30 min",
+   "text": "Calls are via Google Meet. After booking you&#x27;ll receive a confirmation with the link. All times are Eastern."
+  },
+  {
+   "key": "ConsultSchedule.010",
+   "where": "p · Discovery Call — 30 min",
+   "text": "Prefer email? <a href=\"ConsultContact.dc.html\">Contact me directly →</a>"
+  },
+  {
+   "key": "ConsultSchedule.011",
+   "where": "p · Discovery Call — 30 min",
+   "text": "Cal.com booking embed"
+  },
+  {
+   "key": "ConsultSchedule.012",
+   "where": "p · Discovery Call — 30 min",
+   "text": "cal.com/mahit/discovery · live availability loads here<br>(overridable with PUBLIC_CAL_URL at build time)"
+  },
+  {
+   "key": "ConsultSchedule.013",
+   "where": "p · Discovery Call — 30 min",
+   "text": "02 · WHAT TO EXPECT"
+  },
+  {
+   "key": "ConsultSchedule.014",
+   "where": "h2 · How the call goes.",
+   "text": "How the call goes."
+  },
+  {
+   "key": "ConsultSchedule.015",
+   "where": "span · How the call goes.",
+   "text": "01"
+  },
+  {
+   "key": "ConsultSchedule.016",
+   "where": "p · How the call goes.",
+   "text": "Your situation"
+  },
+  {
+   "key": "ConsultSchedule.017",
+   "where": "p · How the call goes.",
+   "text": "Tell me about your business, your workflows, and where the friction is. No preparation needed."
+  },
+  {
+   "key": "ConsultSchedule.018",
+   "where": "span · How the call goes.",
+   "text": "02"
+  },
+  {
+   "key": "ConsultSchedule.019",
+   "where": "p · How the call goes.",
+   "text": "The gap"
+  },
+  {
+   "key": "ConsultSchedule.020",
+   "where": "p · How the call goes.",
+   "text": "I listen for where AI creates real leverage vs. where it would add complexity without value."
+  },
+  {
+   "key": "ConsultSchedule.021",
+   "where": "span · How the call goes.",
+   "text": "03"
+  },
+  {
+   "key": "ConsultSchedule.022",
+   "where": "p · How the call goes.",
+   "text": "Next steps"
+  },
+  {
+   "key": "ConsultSchedule.023",
+   "where": "p · How the call goes.",
+   "text": "If there&#x27;s a fit, I&#x27;ll sketch the shape of what an engagement might look like. You decide if you want to proceed."
+  },
+  {
+   "key": "ConsultSchedule.024",
+   "where": "div · How the call goes.",
+   "text": "\n      <a href=\"ConsultStrategy.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Strategy</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "_about": "Site-wide text, editable in the CMS. The build lays these over src/site.json (which keeps routes and rules).",
+ "site": {
+  "name": "Mahit Vaddadi",
+  "description": "AI/ML engineer and computational chemist: reaction data, molecular ML, and the tooling around them.",
+  "email": "mahit@vaddadi.ai",
+  "linkedin": "https://www.linkedin.com/in/mahitvaddadi",
+  "github": "https://github.com/SaiMahitVaddadi"
+ },
+ "threads": [
+  {
+   "id": "data",
+   "label": "Data",
+   "blurb": "Where reaction numbers come from, and how much they disagree."
+  },
+  {
+   "id": "maps",
+   "label": "Atom maps",
+   "blurb": "Which atom becomes which, and what breaks when the map is wrong."
+  },
+  {
+   "id": "kinetics",
+   "label": "Kinetics & search",
+   "blurb": "Rates, optimisers and searching reaction networks on a budget."
+  },
+  {
+   "id": "space",
+   "label": "Reaction space",
+   "blurb": "Fingerprints, maps and splits: what 'similar reaction' means."
+  }
+ ]
+}

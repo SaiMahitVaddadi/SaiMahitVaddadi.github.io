@@ -1,0 +1,141 @@
+{
+ "page": "ConsultNews",
+ "route": "/consulting/news/",
+ "blocks": [
+  {
+   "key": "ConsultNews.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultNews.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultNews.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultNews.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>05 — NEWS"
+  },
+  {
+   "key": "ConsultNews.005",
+   "where": "h1 · Updates.",
+   "text": "Updates."
+  },
+  {
+   "key": "ConsultNews.006",
+   "where": "p · Updates.",
+   "text": "Recent talks, papers, launches, and notes. Roughly in reverse chronological order."
+  },
+  {
+   "key": "ConsultNews.007",
+   "where": "span · Updates.",
+   "text": "2026-05"
+  },
+  {
+   "key": "ConsultNews.008",
+   "where": "span · Updates.",
+   "text": "Talk"
+  },
+  {
+   "key": "ConsultNews.009",
+   "where": "h2 · OOD Detection for Molecular Property Prediction at Scale",
+   "text": "OOD Detection for Molecular Property Prediction at Scale"
+  },
+  {
+   "key": "ConsultNews.010",
+   "where": "p · OOD Detection for Molecular Property Prediction at Scale",
+   "text": "Internal Eli Lilly AI Summit"
+  },
+  {
+   "key": "ConsultNews.011",
+   "where": "p · OOD Detection for Molecular Property Prediction at Scale",
+   "text": "Presented the four-aim applicability domain program to the Lilly AI research community."
+  },
+  {
+   "key": "ConsultNews.012",
+   "where": "span · OOD Detection for Molecular Property Prediction at Scale",
+   "text": "2026-03"
+  },
+  {
+   "key": "ConsultNews.013",
+   "where": "span · OOD Detection for Molecular Property Prediction at Scale",
+   "text": "Paper"
+  },
+  {
+   "key": "ConsultNews.014",
+   "where": "h2 · GNN vs. LLM Representations Across Molecular Benchmarks",
+   "text": "GNN vs. LLM Representations Across Molecular Benchmarks"
+  },
+  {
+   "key": "ConsultNews.015",
+   "where": "p · GNN vs. LLM Representations Across Molecular Benchmarks",
+   "text": "Draft — in preparation"
+  },
+  {
+   "key": "ConsultNews.016",
+   "where": "p · GNN vs. LLM Representations Across Molecular Benchmarks",
+   "text": "Systematic comparison of graph neural network and language model encoders across modality-specific property prediction benchmarks."
+  },
+  {
+   "key": "ConsultNews.017",
+   "where": "span · GNN vs. LLM Representations Across Molecular Benchmarks",
+   "text": "2025-12"
+  },
+  {
+   "key": "ConsultNews.018",
+   "where": "span · GNN vs. LLM Representations Across Molecular Benchmarks",
+   "text": "Launch"
+  },
+  {
+   "key": "ConsultNews.019",
+   "where": "h2 · MolView v1.0 — Desktop Molecular Identifier App",
+   "text": "MolView v1.0 — Desktop Molecular Identifier App"
+  },
+  {
+   "key": "ConsultNews.020",
+   "where": "p · MolView v1.0 — Desktop Molecular Identifier App",
+   "text": "Open source release"
+  },
+  {
+   "key": "ConsultNews.021",
+   "where": "p · MolView v1.0 — Desktop Molecular Identifier App",
+   "text": "Tauri desktop application for molecular identifier resolution with embedded MCP server."
+  },
+  {
+   "key": "ConsultNews.022",
+   "where": "span · MolView v1.0 — Desktop Molecular Identifier App",
+   "text": "2025-09"
+  },
+  {
+   "key": "ConsultNews.023",
+   "where": "span · MolView v1.0 — Desktop Molecular Identifier App",
+   "text": "Reference"
+  },
+  {
+   "key": "ConsultNews.024",
+   "where": "h2 · Technical Reference No. 33: Outlier Detection in High-Dimens",
+   "text": "Technical Reference No. 33: Outlier Detection in High-Dimensional ML"
+  },
+  {
+   "key": "ConsultNews.025",
+   "where": "p · Technical Reference No. 33: Outlier Detection in High-Dimens",
+   "text": "Internal — Eli Lilly AI CoE"
+  },
+  {
+   "key": "ConsultNews.026",
+   "where": "p · Technical Reference No. 33: Outlier Detection in High-Dimens",
+   "text": "30th+ document in the Feynman-style ML reference series written for computational scientists."
+  },
+  {
+   "key": "ConsultNews.027",
+   "where": "div · Technical Reference No. 33: Outlier Detection in High-Dimens",
+   "text": "\n      <a href=\"ConsultHub.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Overview</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

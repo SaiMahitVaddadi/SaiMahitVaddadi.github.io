@@ -1,0 +1,36 @@
+{
+ "page": "ConsultPublic",
+ "route": "/consulting/",
+ "blocks": [
+  {
+   "key": "ConsultPublic.001",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultPublic.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Under construction"
+  },
+  {
+   "key": "ConsultPublic.003",
+   "where": "h1 · Consulting is still in the flask",
+   "text": "Consulting is still in the flask"
+  },
+  {
+   "key": "ConsultPublic.004",
+   "where": "p · Consulting is still in the flask",
+   "text": "I’m setting up a consulting practice for practical AI work. These pages will open once it’s ready."
+  },
+  {
+   "key": "ConsultPublic.005",
+   "where": "p · Consulting is still in the flask",
+   "text": "Until then, research collaborations and questions about anything on this site are welcome."
+  },
+  {
+   "key": "ConsultPublic.006",
+   "where": "div · Consulting is still in the flask",
+   "text": "\n        <a href=\"About.dc.html#contact\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 13px 20px\">Get in touch</a>\n        <a href=\"Main.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #E3F0F0; color: #E3F0F0; text-decoration: none; border-radius: 999px; padding: 12px 19px\">See projects</a>\n      "
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "page": "Home",
+ "route": "/",
+ "blocks": [
+  {
+   "key": "Home.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: none\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "Home.002",
+   "where": "p",
+   "text": "Mahit Vaddadi · AI/ML Engineer · PhD, Purdue"
+  },
+  {
+   "key": "Home.003",
+   "where": "h1 · Can computers be good chemists?",
+   "text": "Can computers be <span style=\"background: linear-gradient(transparent 58%, #F6B84D 58%, #F6B84D 92%, transparent 92%)\">good chemists?</span>"
+  },
+  {
+   "key": "Home.004",
+   "where": "p · Can computers be good chemists?",
+   "text": "That was the question of my PhD, and it’s still the job. I build graph neural networks and language models that predict how molecules and reactions behave, and the checks that say when a prediction shouldn’t be trusted."
+  },
+  {
+   "key": "Home.005",
+   "where": "div · Can computers be good chemists?",
+   "text": "\n          <a href=\"Main.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 13px 20px\">See the work →</a>\n          <a href=\"InteractiveRxn.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 12px 19px\">Try InteractiveRxn</a>\n          <a href=\"Papers.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 12px 19px\">Papers</a>\n        "
+  },
+  {
+   "key": "Home.006",
+   "where": "figcaption · Can computers be good chemists?",
+   "text": "<b style=\"font: 500 12.5px 'IBM Plex Mono', monospace\">Fig. 1</b> · The Müller–Brown surface, contoured live, with the minimum-energy path from reactant R through two transition states to product P."
+  },
+  {
+   "key": "Home.007",
+   "where": "h2 · What I’m working on",
+   "text": "What I’m working on"
+  },
+  {
+   "key": "Home.008",
+   "where": "p · What I’m working on",
+   "text": "AT WORK"
+  },
+  {
+   "key": "Home.009",
+   "where": "p · What I’m working on",
+   "text": "WRITING"
+  },
+  {
+   "key": "Home.010",
+   "where": "span · What I’m working on",
+   "text": "<a href=\"Writing.dc.html\">Reaction data, honestly</a>: a 19-post series on datasets that disagree, atom maps that fail silently, and kinetics with ML priors."
+  },
+  {
+   "key": "Home.011",
+   "where": "span · What I’m working on",
+   "text": "<a href=\"Writing.dc.html\">Notes on reaction data</a>: datasets that disagree, atom maps that fail silently, and kinetics with ML priors. First posts soon."
+  },
+  {
+   "key": "Home.012",
+   "where": "p · What I’m working on",
+   "text": "BUILDING"
+  },
+  {
+   "key": "Home.013",
+   "where": "a · What I’m working on",
+   "text": "InteractiveRxn"
+  },
+  {
+   "key": "Home.014",
+   "where": "a · What I’m working on",
+   "text": "Morphogen"
+  },
+  {
+   "key": "Home.015",
+   "where": "p · What I’m working on",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>New series · 19 posts"
+  },
+  {
+   "key": "Home.016",
+   "where": "h2 · Reaction data, honestly",
+   "text": "Reaction data, honestly"
+  },
+  {
+   "key": "Home.017",
+   "where": "p · Reaction data, honestly",
+   "text": "Datasets that disagree, atom maps that fail silently, a metric with a bug, and kinetics where ML supplies priors, not answers. One or two results per post, every figure interactive."
+  },
+  {
+   "key": "Home.018",
+   "where": "a · Reaction data, honestly",
+   "text": "Read the series →"
+  },
+  {
+   "key": "Home.019",
+   "where": "p · Reaction data, honestly",
+   "text": "02"
+  },
+  {
+   "key": "Home.020",
+   "where": "b · Reaction data, honestly",
+   "text": "Eight atom mappers, 2,100 reactions, and the rule-based one wins"
+  },
+  {
+   "key": "Home.021",
+   "where": "span · Reaction data, honestly",
+   "text": "On elementary steps, the graph-based AtomMap gets 82% of RGD1 maps exactly right against at most 73% for any learned mapper."
+  },
+  {
+   "key": "Home.022",
+   "where": "p · Reaction data, honestly",
+   "text": "05"
+  },
+  {
+   "key": "Home.023",
+   "where": "b · Reaction data, honestly",
+   "text": "A right-looking map can push electrons the wrong way"
+  },
+  {
+   "key": "Home.024",
+   "where": "span · Reaction data, honestly",
+   "text": "I infer curved arrows from atom maps."
+  },
+  {
+   "key": "Home.025",
+   "where": "p · Reaction data, honestly",
+   "text": "12"
+  },
+  {
+   "key": "Home.026",
+   "where": "b · Reaction data, honestly",
+   "text": "Reaction datasets are islands"
+  },
+  {
+   "key": "Home.027",
+   "where": "span · Reaction data, honestly",
+   "text": "I counted bonds broken and formed for 62,199 atom-mapped reactions from eight datasets."
+  },
+  {
+   "key": "Home.028",
+   "where": "h2 · Projects",
+   "text": "Projects"
+  },
+  {
+   "key": "Home.029",
+   "where": "div · Projects",
+   "text": "\n        <a href=\"Egat.dc.html\" style=\"display: block; padding: 16px 0; border-top: 1px solid #C5D5D5; color: #122323; text-decoration: none\"><b style=\"font: 700 19px 'Bricolage Grotesque', sans-serif\">EGAT</b><span style=\"display: block; font-size: 15px; color: #4D5F5F\">Graph attention with bond features · J. Phys. Chem. A</span></a>\n        <a href=\"Rgd1.dc.html\" style=\"display: block; padding: 16px 0; border-top: 1px solid #C5D5D5; color: #122323; text-decoration: none\"><b style=\"font: 700 19px 'Bricolage Grotesque', sans-serif\">RGD1 reaction dataset</b><span style=\"display: block; font-size: 15px; color: #4D5F5F\">Computed reactions and transition states · Sci. Data</span></a>\n        <a href=\"ModelGateway.dc.html\" style=\"display: block; padding: 16px 0; border-top: 1px solid #C5D5D5; color: #122323; text-decoration: none\"><b style=\"font: 700 19px 'Bricolage Grotesque', sans-serif\">Model Gateway</b><span style=\"display: block; font-size: 15px; color: #4D5F5F\">Serving models to scientists and agents</span></a>\n        <a href=\"InteractiveRxn.dc.html\" style=\"display: block; padding: 16px 0; border-top: 1px solid #C5D5D5; color: #122323; text-decoration: none\"><b style=\"font: 700 19px 'Bricolage Grotesque', sans-serif\">InteractiveRxn <span style=\"font: 500 12px 'IBM Plex Mono', monospace; color: #915B00; border: 1px dashed #915B00; padding: 1px 5px\">WIP</span></b><span style=\"display: block; font-size: 15px; color: #4D5F5F\">Reaction viewer and atom-mapping benchmark</span></a>\n      "
+  },
+  {
+   "key": "Home.030",
+   "where": "h2 · Working on something where the model has to be right?",
+   "text": "Working on something where the model has to be right?"
+  },
+  {
+   "key": "Home.031",
+   "where": "p · Working on something where the model has to be right?",
+   "text": "Research collaborations, talks and questions about anything on this site are all welcome."
+  },
+  {
+   "key": "Home.032",
+   "where": "a · Working on something where the model has to be right?",
+   "text": "Get in touch"
+  },
+  {
+   "key": "Home.033",
+   "where": "a · Working on something where the model has to be right?",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "Home.034",
+   "where": "p · Working on something where the model has to be right?",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "Home.035",
+   "where": "div · Working on something where the model has to be right?",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "Home.036",
+   "where": "div · Working on something where the model has to be right?",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

@@ -1,1 +1,4 @@
 dist/
+canvas_sync.md
+canvas_export/
+__pycache__/

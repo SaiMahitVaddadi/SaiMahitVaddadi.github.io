@@ -1,0 +1,251 @@
+{
+ "page": "Colophon",
+ "route": "/about/colophon/",
+ "blocks": [
+  {
+   "key": "Colophon.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: none\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "Colophon.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>About · Colophon"
+  },
+  {
+   "key": "Colophon.003",
+   "where": "h1 · How this site is built, and why it looks like no one else’s",
+   "text": "How this site is built, and why it looks like no one else’s"
+  },
+  {
+   "key": "Colophon.004",
+   "where": "p · How this site is built, and why it looks like no one else’s",
+   "text": "This site is the first project built with Morphogen, a site generator I’m developing. Nothing here came from a template: the colors, type, figures and glyphs are computed, and the build refuses to ship if a page fails a check."
+  },
+  {
+   "key": "Colophon.005",
+   "where": "p · How this site is built, and why it looks like no one else’s",
+   "text": "01 · COLOR"
+  },
+  {
+   "key": "Colophon.006",
+   "where": "h2 · Solved, not picked",
+   "text": "Solved, not picked"
+  },
+  {
+   "key": "Colophon.007",
+   "where": "p · Solved, not picked",
+   "text": "One design genome stores color as OKLCH hue and chroma. A solver adjusts lightness until every text color reaches 4.5:1 on both background and surface, in both themes, and graphics reach 3:1."
+  },
+  {
+   "key": "Colophon.008",
+   "where": "p · Solved, not picked",
+   "text": "02 · FIGURES"
+  },
+  {
+   "key": "Colophon.009",
+   "where": "h2 · Computed at build time",
+   "text": "Computed at build time"
+  },
+  {
+   "key": "Colophon.010",
+   "where": "p · Computed at build time",
+   "text": "Fig. 1 on the home page is the Müller–Brown surface, contoured with marching squares, with its minimum-energy path found by Newton’s method and steepest descent. Project glyphs are skeletal formulas seeded from each project’s name."
+  },
+  {
+   "key": "Colophon.011",
+   "where": "p · Computed at build time",
+   "text": "03 · TYPE"
+  },
+  {
+   "key": "Colophon.012",
+   "where": "h2 · Made for scientific reading",
+   "text": "Made for scientific reading"
+  },
+  {
+   "key": "Colophon.013",
+   "where": "p · Made for scientific reading",
+   "text": "Bricolage Grotesque for headings, STIX Two Text for reading (designed for scientific publishing) and IBM Plex Mono for labels. Self-hosted, Latin subsets only, 127 KB in total."
+  },
+  {
+   "key": "Colophon.014",
+   "where": "p · Made for scientific reading",
+   "text": "04 · GATES"
+  },
+  {
+   "key": "Colophon.015",
+   "where": "h2 · Nothing ships until it passes",
+   "text": "Nothing ships until it passes"
+  },
+  {
+   "key": "Colophon.016",
+   "where": "p · Nothing ships until it passes",
+   "text": "Every page is rendered at 360, 768, 1280 and 1920 px and checked with Lighthouse and axe. Any overflow, contrast failure or serious accessibility issue fails the build."
+  },
+  {
+   "key": "Colophon.017",
+   "where": "p · Nothing ships until it passes",
+   "text": "05 · CLAIMS"
+  },
+  {
+   "key": "Colophon.018",
+   "where": "h2 · Every fact has a source",
+   "text": "Every fact has a source"
+  },
+  {
+   "key": "Colophon.019",
+   "where": "p · Every fact has a source",
+   "text": "Titles, dates, papers and links come from the same data files as the CV, so pages can’t disagree. The build also fails if a page links to the wrong GitHub account or carries a placeholder."
+  },
+  {
+   "key": "Colophon.020",
+   "where": "p · Every fact has a source",
+   "text": "06 · PRIVACY"
+  },
+  {
+   "key": "Colophon.021",
+   "where": "h2 · No third parties",
+   "text": "No third parties"
+  },
+  {
+   "key": "Colophon.022",
+   "where": "p · No third parties",
+   "text": "No cookies, no analytics, no third-party scripts. Each page carries a hashed Content Security Policy, and the molecule drawing runs in a sandboxed worker."
+  },
+  {
+   "key": "Colophon.023",
+   "where": "h2 · Before and after",
+   "text": "Before and after"
+  },
+  {
+   "key": "Colophon.024",
+   "where": "th · Before and after",
+   "text": "CHECK"
+  },
+  {
+   "key": "Colophon.025",
+   "where": "th · Before and after",
+   "text": "OLD SITE"
+  },
+  {
+   "key": "Colophon.026",
+   "where": "th · Before and after",
+   "text": "THIS SITE"
+  },
+  {
+   "key": "Colophon.027",
+   "where": "td · Before and after",
+   "text": "Lighthouse, home (perf / a11y / BP / SEO)"
+  },
+  {
+   "key": "Colophon.028",
+   "where": "td · Before and after",
+   "text": "85 / 98 / 100 / 100"
+  },
+  {
+   "key": "Colophon.029",
+   "where": "td · Before and after",
+   "text": "99 / 100 / 100 / 100"
+  },
+  {
+   "key": "Colophon.030",
+   "where": "td · Before and after",
+   "text": "Serious accessibility issues"
+  },
+  {
+   "key": "Colophon.031",
+   "where": "td · Before and after",
+   "text": "18"
+  },
+  {
+   "key": "Colophon.032",
+   "where": "td · Before and after",
+   "text": "0"
+  },
+  {
+   "key": "Colophon.033",
+   "where": "td · Before and after",
+   "text": "Pages that overflow on a phone or tablet"
+  },
+  {
+   "key": "Colophon.034",
+   "where": "td · Before and after",
+   "text": "7"
+  },
+  {
+   "key": "Colophon.035",
+   "where": "td · Before and after",
+   "text": "0"
+  },
+  {
+   "key": "Colophon.036",
+   "where": "td · Before and after",
+   "text": "Third-party scripts"
+  },
+  {
+   "key": "Colophon.037",
+   "where": "td · Before and after",
+   "text": "2, about 3 MB"
+  },
+  {
+   "key": "Colophon.038",
+   "where": "td · Before and after",
+   "text": "None"
+  },
+  {
+   "key": "Colophon.039",
+   "where": "td · Before and after",
+   "text": "Content Security Policy"
+  },
+  {
+   "key": "Colophon.040",
+   "where": "td · Before and after",
+   "text": "None"
+  },
+  {
+   "key": "Colophon.041",
+   "where": "td · Before and after",
+   "text": "Hashed, per page"
+  },
+  {
+   "key": "Colophon.042",
+   "where": "p · Before and after",
+   "text": "Lighthouse mobile profile; accessibility from axe at four widths."
+  },
+  {
+   "key": "Colophon.043",
+   "where": "h2 · Read the full case study on Morphogen",
+   "text": "Read the full case study on Morphogen"
+  },
+  {
+   "key": "Colophon.044",
+   "where": "p · Read the full case study on Morphogen",
+   "text": "What the automated checks caught, what only my own records could catch, and what changed in Morphogen because of it."
+  },
+  {
+   "key": "Colophon.045",
+   "where": "a · Read the full case study on Morphogen",
+   "text": "Morphogen case study →"
+  },
+  {
+   "key": "Colophon.046",
+   "where": "a · Read the full case study on Morphogen",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "Colophon.047",
+   "where": "p · Read the full case study on Morphogen",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "Colophon.048",
+   "where": "div · Read the full case study on Morphogen",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "Colophon.049",
+   "where": "div · Read the full case study on Morphogen",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

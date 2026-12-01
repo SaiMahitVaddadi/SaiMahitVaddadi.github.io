@@ -1,0 +1,146 @@
+{
+ "page": "ConsultMcp",
+ "route": "/consulting/mcp-hub/",
+ "blocks": [
+  {
+   "key": "ConsultMcp.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultMcp.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultMcp.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultMcp.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>07 — MCP HUB"
+  },
+  {
+   "key": "ConsultMcp.005",
+   "where": "h1 · MCP servers.",
+   "text": "MCP servers."
+  },
+  {
+   "key": "ConsultMcp.006",
+   "where": "p · MCP servers.",
+   "text": "Model Context Protocol servers I have built or maintain. MCP is the standard that lets AI agents interact with external tools, databases, and APIs through a clean, composable interface."
+  },
+  {
+   "key": "ConsultMcp.007",
+   "where": "div · MCP servers.",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #5FD8CC; border: 1px solid #5FD8CC; border-radius: 999px; padding: 3px 10px\">Chemistry</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #F6B84D; border: 1px solid #F6B84D; border-radius: 999px; padding: 3px 10px\">open source</span>"
+  },
+  {
+   "key": "ConsultMcp.008",
+   "where": "h2 · MolView MCP",
+   "text": "MolView MCP"
+  },
+  {
+   "key": "ConsultMcp.009",
+   "where": "p · MolView MCP",
+   "text": "Molecular identifier resolution — converts between SMILES, InChI, IUPAC name, CAS number, and structure search. Bundled with the MolView desktop app."
+  },
+  {
+   "key": "ConsultMcp.010",
+   "where": "div · MolView MCP",
+   "text": "<span style=\"color: #A9BDBD\">Tools</span><br><span style=\"color: #5FD8CC\">resolve_molecule()</span><br><span style=\"color: #5FD8CC\">smiles_to_inchi()</span><br><span style=\"color: #5FD8CC\">name_to_smiles()</span><br><span style=\"color: #5FD8CC\">structure_search()</span>"
+  },
+  {
+   "key": "ConsultMcp.011",
+   "where": "a · MolView MCP",
+   "text": "View project →"
+  },
+  {
+   "key": "ConsultMcp.012",
+   "where": "div · MolView MCP",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #5FD8CC; border: 1px solid #5FD8CC; border-radius: 999px; padding: 3px 10px\">Productivity</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">internal</span>"
+  },
+  {
+   "key": "ConsultMcp.013",
+   "where": "h2 · SharePoint MCP",
+   "text": "SharePoint MCP"
+  },
+  {
+   "key": "ConsultMcp.014",
+   "where": "p · SharePoint MCP",
+   "text": "Read, search, and summarize SharePoint content from within Claude. Deployed internally at Eli Lilly for the AI Center of Excellence skill library."
+  },
+  {
+   "key": "ConsultMcp.015",
+   "where": "div · SharePoint MCP",
+   "text": "<span style=\"color: #A9BDBD\">Tools</span><br><span style=\"color: #5FD8CC\">list_sites()</span><br><span style=\"color: #5FD8CC\">search_content()</span><br><span style=\"color: #5FD8CC\">read_document()</span><br><span style=\"color: #5FD8CC\">summarize_page()</span>"
+  },
+  {
+   "key": "ConsultMcp.016",
+   "where": "div · SharePoint MCP",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #5FD8CC; border: 1px solid #5FD8CC; border-radius: 999px; padding: 3px 10px\">Drug Discovery</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">internal</span>"
+  },
+  {
+   "key": "ConsultMcp.017",
+   "where": "h2 · Clinical Pathology DB MCP",
+   "text": "Clinical Pathology DB MCP"
+  },
+  {
+   "key": "ConsultMcp.018",
+   "where": "p · Clinical Pathology DB MCP",
+   "text": "Structured query interface over clinical pathology databases. Lets AI agents retrieve assay results, flag out-of-range values, and cross-reference against species norms."
+  },
+  {
+   "key": "ConsultMcp.019",
+   "where": "div · Clinical Pathology DB MCP",
+   "text": "<span style=\"color: #A9BDBD\">Tools</span><br><span style=\"color: #5FD8CC\">query_results()</span><br><span style=\"color: #5FD8CC\">get_reference_ranges()</span><br><span style=\"color: #5FD8CC\">flag_outliers()</span><br><span style=\"color: #5FD8CC\">compare_cohorts()</span>"
+  },
+  {
+   "key": "ConsultMcp.020",
+   "where": "div · Clinical Pathology DB MCP",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #F6B84D; border: 1px solid #F6B84D; border-radius: 999px; padding: 3px 10px\">Consulting</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #F6B84D; border: 1px solid #F6B84D; border-radius: 999px; padding: 3px 10px\">build it</span>"
+  },
+  {
+   "key": "ConsultMcp.021",
+   "where": "h2 · Custom MCP — Built for you",
+   "text": "Custom MCP — Built for you"
+  },
+  {
+   "key": "ConsultMcp.022",
+   "where": "p · Custom MCP — Built for you",
+   "text": "Need an MCP server for your internal data, APIs, or workflows? I design and build custom MCP servers that give AI agents clean, reliable access to your systems."
+  },
+  {
+   "key": "ConsultMcp.023",
+   "where": "a · Custom MCP — Built for you",
+   "text": "Get in touch →"
+  },
+  {
+   "key": "ConsultMcp.024",
+   "where": "p · Custom MCP — Built for you",
+   "text": "WHY MCP"
+  },
+  {
+   "key": "ConsultMcp.025",
+   "where": "h2 · Tools AI agents can actually use.",
+   "text": "Tools AI agents can actually use."
+  },
+  {
+   "key": "ConsultMcp.026",
+   "where": "p · Tools AI agents can actually use.",
+   "text": "MCP turns your internal systems into first-class tools for AI agents. Instead of one-off integrations that break every model update, you get a stable protocol that any Claude-powered system can call. The investment compounds across every AI workflow you build on top of it."
+  },
+  {
+   "key": "ConsultMcp.027",
+   "where": "p · Tools AI agents can actually use.",
+   "text": "<a href=\"ConsultContact.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; text-decoration: none\">Discuss a custom server →</a>"
+  },
+  {
+   "key": "ConsultMcp.028",
+   "where": "div · Tools AI agents can actually use.",
+   "text": "\n      <a href=\"ConsultSkills.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Skills Hub</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

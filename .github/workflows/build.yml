@@ -1,0 +1,85 @@
+# Rebuild the site when its source changes (e.g. a Pages CMS save on main).
+#   prod → built at the repo root on main (what GitHub Pages serves)
+#   dev  → the `dev` branch (built output only; drafts, consulting, Morphogen, full Writing index)
+# InteractiveRxn is built on the owner's machine (its repo is private), so CI never rebuilds it:
+# prod keeps the committed /interactiverxn/ and dev keeps the one already on the dev branch.
+# Loop guard: deploy commits only touch built files (not src/**) and carry [skip ci].
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "scripts/build.py", "scripts/content.py", "scripts/prerender.py", "scripts/deploy_prod.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Content keys in sync
+        run: python scripts/content.py check
+
+      - name: Build prod
+        run: |
+          python scripts/build.py --target prod
+          if [ -d interactiverxn ]; then cp -r interactiverxn dist/prod/interactiverxn; fi
+          python scripts/prerender.py dist/prod
+          python scripts/check.py dist/prod --old-urls scripts/old-urls.txt
+          rm -f dist/prod/findings.json dist/prod/qa.json
+
+      - name: Build dev
+        run: |
+          python scripts/build.py --target dev
+          git fetch --depth=1 origin dev:refs/remotes/origin/dev
+          git worktree add /tmp/devbranch origin/dev --detach
+          if [ -d /tmp/devbranch/interactiverxn ]; then cp -r /tmp/devbranch/interactiverxn dist/dev/interactiverxn; fi
+          python scripts/prerender.py dist/dev
+          python scripts/check.py dist/dev
+          rm -f dist/dev/findings.json dist/dev/qa.json
+
+      - name: Deploy prod to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/deploy_prod.py
+          git add -A -- . ':!dist'
+          if git diff --cached --quiet; then echo "prod unchanged"; else
+            git commit -m "build: prod from ${GITHUB_SHA::7} [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Deploy dev to the dev branch
+        run: |
+          cd /tmp/devbranch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md -exec rm -rf {} +
+          cp -r "$GITHUB_WORKSPACE/dist/dev/." .
+          git add -A
+          if git diff --cached --quiet; then echo "dev unchanged"; else
+            git commit -m "build: dev from ${GITHUB_SHA::7} [skip ci]"
+            git push origin HEAD:dev
+          fi

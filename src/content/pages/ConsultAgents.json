@@ -1,0 +1,76 @@
+{
+ "page": "ConsultAgents",
+ "route": "/consulting/agents-hub/",
+ "blocks": [
+  {
+   "key": "ConsultAgents.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultAgents.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultAgents.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultAgents.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>08 — AGENTS HUB"
+  },
+  {
+   "key": "ConsultAgents.005",
+   "where": "h1 · AI agents.",
+   "text": "AI agents."
+  },
+  {
+   "key": "ConsultAgents.006",
+   "where": "p · AI agents.",
+   "text": "Agents I have built, deployed, or can build for you — multi-step AI systems that take actions, call tools, and produce structured outputs from natural language."
+  },
+  {
+   "key": "ConsultAgents.007",
+   "where": "button · AI agents.",
+   "text": "All"
+  },
+  {
+   "key": "ConsultAgents.008",
+   "where": "button · AI agents.",
+   "text": "● Deployed"
+  },
+  {
+   "key": "ConsultAgents.009",
+   "where": "button · AI agents.",
+   "text": "◌ Available"
+  },
+  {
+   "key": "ConsultAgents.010",
+   "where": "p · AI agents.",
+   "text": "APPROACH"
+  },
+  {
+   "key": "ConsultAgents.011",
+   "where": "h2 · Agents that know their limits.",
+   "text": "Agents that know their limits."
+  },
+  {
+   "key": "ConsultAgents.012",
+   "where": "p · Agents that know their limits.",
+   "text": "The most dangerous AI agent is one that confidently does the wrong thing. Every agent I build has explicit scope boundaries, human escalation paths, and audit trails — not as afterthoughts, but as first-class design constraints."
+  },
+  {
+   "key": "ConsultAgents.013",
+   "where": "p · Agents that know their limits.",
+   "text": "That is the OOD detection mentality applied to agentic systems: know when you are outside the distribution, and hand off accordingly."
+  },
+  {
+   "key": "ConsultAgents.014",
+   "where": "div · Agents that know their limits.",
+   "text": "\n      <a href=\"ConsultMcp.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← MCP Hub</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

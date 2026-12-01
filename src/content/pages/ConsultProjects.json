@@ -1,0 +1,156 @@
+{
+ "page": "ConsultProjects",
+ "route": "/consulting/projects/",
+ "blocks": [
+  {
+   "key": "ConsultProjects.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultProjects.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultProjects.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultProjects.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>04 — PROJECTS"
+  },
+  {
+   "key": "ConsultProjects.005",
+   "where": "h1 · Selected work.",
+   "text": "Selected work."
+  },
+  {
+   "key": "ConsultProjects.006",
+   "where": "p · Selected work.",
+   "text": "A sample of recent engagements. All client details are confidential by default. Outcomes are verified — I do not publish case studies without client sign-off on the numbers."
+  },
+  {
+   "key": "ConsultProjects.007",
+   "where": "p · Selected work.",
+   "text": "01"
+  },
+  {
+   "key": "ConsultProjects.008",
+   "where": "h2 · Document Processing Pipeline",
+   "text": "Document Processing Pipeline"
+  },
+  {
+   "key": "ConsultProjects.009",
+   "where": "p · Document Processing Pipeline",
+   "text": "Regional law firm — confidential"
+  },
+  {
+   "key": "ConsultProjects.010",
+   "where": "p · Document Processing Pipeline",
+   "text": "Automated extraction of key clauses, parties, dates, and obligations from incoming contracts. Integrated into existing document management workflow with human-in-the-loop review for edge cases."
+  },
+  {
+   "key": "ConsultProjects.011",
+   "where": "p · Document Processing Pipeline",
+   "text": "OUTCOME"
+  },
+  {
+   "key": "ConsultProjects.012",
+   "where": "p · Document Processing Pipeline",
+   "text": "80% reduction in manual review time for contract intake"
+  },
+  {
+   "key": "ConsultProjects.013",
+   "where": "div · Document Processing Pipeline",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Claude API</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Python</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">FastAPI</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">PostgreSQL</span>"
+  },
+  {
+   "key": "ConsultProjects.014",
+   "where": "p · Document Processing Pipeline",
+   "text": "02"
+  },
+  {
+   "key": "ConsultProjects.015",
+   "where": "h2 · Internal Knowledge Assistant",
+   "text": "Internal Knowledge Assistant"
+  },
+  {
+   "key": "ConsultProjects.016",
+   "where": "p · Internal Knowledge Assistant",
+   "text": "Professional services firm — confidential"
+  },
+  {
+   "key": "ConsultProjects.017",
+   "where": "p · Internal Knowledge Assistant",
+   "text": "Built a retrieval-augmented assistant over the firm&#x27;s internal documentation, past proposals, and methodology guides. Replaced hours of search and context-switching with a single interface."
+  },
+  {
+   "key": "ConsultProjects.018",
+   "where": "p · Internal Knowledge Assistant",
+   "text": "OUTCOME"
+  },
+  {
+   "key": "ConsultProjects.019",
+   "where": "p · Internal Knowledge Assistant",
+   "text": "Team of 12 now queries 5 years of internal docs in seconds"
+  },
+  {
+   "key": "ConsultProjects.020",
+   "where": "div · Internal Knowledge Assistant",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Claude API</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Vector DB</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">FastAPI</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">React</span>"
+  },
+  {
+   "key": "ConsultProjects.021",
+   "where": "p · Internal Knowledge Assistant",
+   "text": "03"
+  },
+  {
+   "key": "ConsultProjects.022",
+   "where": "h2 · Customer-Facing FAQ Assistant",
+   "text": "Customer-Facing FAQ Assistant"
+  },
+  {
+   "key": "ConsultProjects.023",
+   "where": "p · Customer-Facing FAQ Assistant",
+   "text": "E-commerce operator — confidential"
+  },
+  {
+   "key": "ConsultProjects.024",
+   "where": "p · Customer-Facing FAQ Assistant",
+   "text": "Product-aware assistant trained on support history, product catalog, and policy docs. Handles returns, shipping questions, and product queries with escalation path to human agents."
+  },
+  {
+   "key": "ConsultProjects.025",
+   "where": "p · Customer-Facing FAQ Assistant",
+   "text": "OUTCOME"
+  },
+  {
+   "key": "ConsultProjects.026",
+   "where": "p · Customer-Facing FAQ Assistant",
+   "text": "60% deflection of tier-1 support tickets in first month"
+  },
+  {
+   "key": "ConsultProjects.027",
+   "where": "div · Customer-Facing FAQ Assistant",
+   "text": "<span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Claude API</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Shopify</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Node.js</span><span style=\"display: inline-block; font: 500 12px 'IBM Plex Mono', monospace; color: #A9BDBD; border: 1px solid #A9BDBD; border-radius: 999px; padding: 3px 10px\">Vercel</span>"
+  },
+  {
+   "key": "ConsultProjects.028",
+   "where": "p · Customer-Facing FAQ Assistant",
+   "text": "Working on something that needs this kind of approach?"
+  },
+  {
+   "key": "ConsultProjects.029",
+   "where": "div · Customer-Facing FAQ Assistant",
+   "text": "\n        <a href=\"ConsultSchedule.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 14px 22px\">Schedule a call →</a>\n        <a href=\"mailto:mahit@vaddadi.ai\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #E3F0F0; color: #E3F0F0; text-decoration: none; border-radius: 999px; padding: 13px 21px\">Email</a>\n      "
+  },
+  {
+   "key": "ConsultProjects.030",
+   "where": "div · Customer-Facing FAQ Assistant",
+   "text": "\n      <a href=\"ConsultStrategy.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Strategy</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "page": "ConsultStrategy",
+ "route": "/consulting/strategy/",
+ "blocks": [
+  {
+   "key": "ConsultStrategy.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultStrategy.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultStrategy.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultStrategy.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>02 — STRATEGY"
+  },
+  {
+   "key": "ConsultStrategy.005",
+   "where": "h1 · How I engage.",
+   "text": "How I engage."
+  },
+  {
+   "key": "ConsultStrategy.006",
+   "where": "p · How I engage.",
+   "text": "Not every business needs AI. Some need process clarity first. When AI does apply, the right scope matters more than the right algorithm. Here is how I figure out which is which."
+  },
+  {
+   "key": "ConsultStrategy.007",
+   "where": "div · How I engage.",
+   "text": "<span>Audit</span><span>Build</span><span>Equip</span>"
+  },
+  {
+   "key": "ConsultStrategy.008",
+   "where": "p · How I engage.",
+   "text": "AUDIT"
+  },
+  {
+   "key": "ConsultStrategy.009",
+   "where": "h2 · Map the territory.",
+   "text": "Map the territory."
+  },
+  {
+   "key": "ConsultStrategy.010",
+   "where": "p · Map the territory.",
+   "text": "The first step is always the same: understand your workflows, your data, and where the real friction is. This is a working session — I am looking for the gap between what you have and what AI could do, not selling you on a predetermined solution."
+  },
+  {
+   "key": "ConsultStrategy.011",
+   "where": "p · Map the territory.",
+   "text": "Output: a prioritized list of AI opportunities, ranked by impact and feasibility, with a clear implementation roadmap. You leave with something actionable whether or not we work together further."
+  },
+  {
+   "key": "ConsultStrategy.012",
+   "where": "dt · Map the territory.",
+   "text": "Duration"
+  },
+  {
+   "key": "ConsultStrategy.013",
+   "where": "dd · Map the territory.",
+   "text": "1–2 days"
+  },
+  {
+   "key": "ConsultStrategy.014",
+   "where": "dt · Map the territory.",
+   "text": "Format"
+  },
+  {
+   "key": "ConsultStrategy.015",
+   "where": "dd · Map the territory.",
+   "text": "Working sessions + written report"
+  },
+  {
+   "key": "ConsultStrategy.016",
+   "where": "dt · Map the territory.",
+   "text": "Output"
+  },
+  {
+   "key": "ConsultStrategy.017",
+   "where": "dd · Map the territory.",
+   "text": "Prioritized roadmap + feasibility assessment"
+  },
+  {
+   "key": "ConsultStrategy.018",
+   "where": "p · Map the territory.",
+   "text": "BUILD"
+  },
+  {
+   "key": "ConsultStrategy.019",
+   "where": "h2 · Build it.",
+   "text": "Build it."
+  },
+  {
+   "key": "ConsultStrategy.020",
+   "where": "p · Build it.",
+   "text": "Design and implementation of the two or three AI integrations that move the needle most. This is hands-on work: I write the code, configure the infrastructure, and deploy it in your environment."
+  },
+  {
+   "key": "ConsultStrategy.021",
+   "where": "p · Build it.",
+   "text": "Typical builds: document processing pipelines, customer-facing assistants, internal knowledge tools, automation workflows, and data extraction from unstructured sources."
+  },
+  {
+   "key": "ConsultStrategy.022",
+   "where": "dt · Build it.",
+   "text": "Duration"
+  },
+  {
+   "key": "ConsultStrategy.023",
+   "where": "dd · Build it.",
+   "text": "2–8 weeks depending on scope"
+  },
+  {
+   "key": "ConsultStrategy.024",
+   "where": "dt · Build it.",
+   "text": "Format"
+  },
+  {
+   "key": "ConsultStrategy.025",
+   "where": "dd · Build it.",
+   "text": "Iterative with weekly check-ins"
+  },
+  {
+   "key": "ConsultStrategy.026",
+   "where": "dt · Build it.",
+   "text": "Output"
+  },
+  {
+   "key": "ConsultStrategy.027",
+   "where": "dd · Build it.",
+   "text": "Deployed, working system with documentation"
+  },
+  {
+   "key": "ConsultStrategy.028",
+   "where": "p · Build it.",
+   "text": "EQUIP"
+  },
+  {
+   "key": "ConsultStrategy.029",
+   "where": "h2 · Equip your team.",
+   "text": "Equip your team."
+  },
+  {
+   "key": "ConsultStrategy.030",
+   "where": "p · Equip your team.",
+   "text": "A system that only works when I am there is not a system. The equip phase transfers knowledge: your team learns to maintain, extend, and iterate on what we built together."
+  },
+  {
+   "key": "ConsultStrategy.031",
+   "where": "p · Equip your team.",
+   "text": "This includes documentation, training sessions, and a 30-day async support window after handoff. The goal is zero ongoing dependency on me."
+  },
+  {
+   "key": "ConsultStrategy.032",
+   "where": "dt · Equip your team.",
+   "text": "Duration"
+  },
+  {
+   "key": "ConsultStrategy.033",
+   "where": "dd · Equip your team.",
+   "text": "1 week + 30-day async support"
+  },
+  {
+   "key": "ConsultStrategy.034",
+   "where": "dt · Equip your team.",
+   "text": "Format"
+  },
+  {
+   "key": "ConsultStrategy.035",
+   "where": "dd · Equip your team.",
+   "text": "Training sessions + documentation"
+  },
+  {
+   "key": "ConsultStrategy.036",
+   "where": "dt · Equip your team.",
+   "text": "Output"
+  },
+  {
+   "key": "ConsultStrategy.037",
+   "where": "dd · Equip your team.",
+   "text": "Self-sufficient team, documented system"
+  },
+  {
+   "key": "ConsultStrategy.038",
+   "where": "p · Equip your team.",
+   "text": "READY TO START"
+  },
+  {
+   "key": "ConsultStrategy.039",
+   "where": "h2 · Start with the audit.",
+   "text": "Start with the audit."
+  },
+  {
+   "key": "ConsultStrategy.040",
+   "where": "p · Start with the audit.",
+   "text": "The audit is low-commitment and high-value — you walk away with a clear picture regardless of what comes next."
+  },
+  {
+   "key": "ConsultStrategy.041",
+   "where": "div · Start with the audit.",
+   "text": "\n        <a href=\"ConsultSchedule.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 14px 22px\">Schedule a call →</a>\n        <a href=\"mailto:mahit@vaddadi.ai\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #E3F0F0; color: #E3F0F0; text-decoration: none; border-radius: 999px; padding: 13px 21px\">Email me</a>\n      "
+  },
+  {
+   "key": "ConsultStrategy.042",
+   "where": "div · Start with the audit.",
+   "text": "\n      <a href=\"ConsultHub.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Overview</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

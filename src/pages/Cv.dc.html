@@ -38,7 +38,7 @@ a{color:#007273}a:hover{color:#122323}
     <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
       <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
-      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center" data-t="Cv.001">
         <a href="Main.dc.html" style="color: #122323; text-decoration: none">Projects</a>
         <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
         <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
@@ -53,13 +53,13 @@ a{color:#007273}a:hover{color:#122323}
   <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
     <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
       <div>
-        <h1 class="m-rise" style="margin: 0 0 8px; font: 760 clamp(40px, 5vw, 60px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Sai Mahit Vaddadi</h1>
-        <p style="margin: 0; font: 400 15px 'IBM Plex Mono', monospace; color: #4D5F5F">AI/ML Engineer · PhD, Chemical Engineering, Purdue · Indianapolis</p>
+        <h1 class="m-rise" style="margin: 0 0 8px; font: 760 clamp(40px, 5vw, 60px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em" data-t="Cv.002">Sai Mahit Vaddadi</h1>
+        <p style="margin: 0; font: 400 15px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="Cv.003">AI/ML Engineer · PhD, Chemical Engineering, Purdue · Indianapolis</p>
       </div>
-      <button type="button" class="no-print" onClick="{{ printIt }}" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 13px 20px; min-height: 44px; cursor: pointer">Print or save as PDF</button>
+      <button type="button" class="no-print" onClick="{{ printIt }}" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 13px 20px; min-height: 44px; cursor: pointer" data-t="Cv.004">Print or save as PDF</button>
     </div>
 
-    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">EXPERIENCE</h2>
+    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273" data-t="Cv.005">EXPERIENCE</h2>
     <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
       <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 22px 0; border-bottom: 1px solid #C5D5D5">
         <p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F">{{ j.when }}</p>
@@ -73,33 +73,33 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </sc-for>
 
-    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">EDUCATION</h2>
-    <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid #C5D5D5"><p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F">2021–2025</p><p style="margin: 0; font-size: 16.5px"><b>PhD, Chemical Engineering</b>, Purdue University. Thesis: <a href="Papers.dc.html"><i>Can Computers Be Good Chemists?</i></a></p></div>
-    <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid #C5D5D5"><p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F">[year]</p><p style="margin: 0; font-size: 16.5px"><b>B.S.</b>, University of Delaware</p></div>
+    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273" data-t="Cv.006">EDUCATION</h2>
+    <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid #C5D5D5"><p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="Cv.007">2021–2025</p><p style="margin: 0; font-size: 16.5px" data-t="Cv.008"><b>PhD, Chemical Engineering</b>, Purdue University. Thesis: <a href="Papers.dc.html"><i>Can Computers Be Good Chemists?</i></a></p></div>
+    <div style="display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid #C5D5D5"><p style="margin: 0; font: 400 14px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="Cv.009">[year]</p><p style="margin: 0; font-size: 16.5px" data-t="Cv.010"><b>B.S.</b>, University of Delaware</p></div>
 
-    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLICATIONS AND TALKS</h2>
-    <p style="margin: 0; padding: 18px 0; font-size: 16.5px; line-height: 1.55">Three papers (<i>J. Phys. Chem. A</i> 2024, first author; <i>Scientific Data</i> 2023; <i>Drug Discovery Today</i> 2026, Model Gateway), the PhD thesis, talks at APS 2025 and Pfizer Chemistry Connect 2024, and two second places at GIRS 2024. <a href="Papers.dc.html">Full list with DOIs →</a></p>
+    <h2 style="margin: 48px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273" data-t="Cv.011">PUBLICATIONS AND TALKS</h2>
+    <p style="margin: 0; padding: 18px 0; font-size: 16.5px; line-height: 1.55" data-t="Cv.012">Three papers (<i>J. Phys. Chem. A</i> 2024, first author; <i>Scientific Data</i> 2023; <i>Drug Discovery Today</i> 2026, Model Gateway), the PhD thesis, talks at APS 2025 and Pfizer Chemistry Connect 2024, and two second places at GIRS 2024. <a href="Papers.dc.html">Full list with DOIs →</a></p>
 
-    <h2 style="margin: 32px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">SKILLS</h2>
+    <h2 style="margin: 32px 0 0; padding-bottom: 8px; border-bottom: 2px solid #122323; font: 700 15px 'IBM Plex Mono', monospace; color: #007273" data-t="Cv.013">SKILLS</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 32px; padding: 18px 0; font-size: 16px; line-height: 1.55">
-      <p style="margin: 0"><b>Modeling:</b> graph neural networks, protein and chemical language models, multi-task learning, conformal uncertainty, temporal and leakage-aware splits</p>
-      <p style="margin: 0"><b>Chemistry:</b> RDKit, reaction datasets, transition states, atom mapping, molecular dynamics (LAMMPS, ASE)</p>
-      <p style="margin: 0"><b>Platform:</b> Python, PyTorch Lightning, Ray, Optuna, FastAPI, Docker, Kubernetes (EKS), AWS, GitHub Actions, Weights &amp; Biases</p>
-      <p style="margin: 0"><b>Agents:</b> MCP tools, LangGraph, LiteLLM gateways, LLM-as-judge evaluation</p>
+      <p style="margin: 0" data-t="Cv.014"><b>Modeling:</b> graph neural networks, protein and chemical language models, multi-task learning, conformal uncertainty, temporal and leakage-aware splits</p>
+      <p style="margin: 0" data-t="Cv.015"><b>Chemistry:</b> RDKit, reaction datasets, transition states, atom mapping, molecular dynamics (LAMMPS, ASE)</p>
+      <p style="margin: 0" data-t="Cv.016"><b>Platform:</b> Python, PyTorch Lightning, Ray, Optuna, FastAPI, Docker, Kubernetes (EKS), AWS, GitHub Actions, Weights &amp; Biases</p>
+      <p style="margin: 0" data-t="Cv.017"><b>Agents:</b> MCP tools, LangGraph, LiteLLM gateways, LLM-as-judge evaluation</p>
     </div>
   </main>
 
   <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
       <div style="max-width: 360px">
-        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
-        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none" data-t="Cv.018">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F" data-t="Cv.019">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start" data-t="Cv.020">
         <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
       </div>
     </div>
-    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="Cv.021">
       <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
     </div>
   </footer>

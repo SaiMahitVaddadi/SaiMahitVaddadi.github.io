@@ -28,9 +28,13 @@ import json
 import posixpath
 import re
 import shutil
+import sys
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content as page_content  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -68,7 +72,8 @@ def rewrite_internal(markup: str, route: str, file_style: bool, origin: str) -> 
 
 # ---------------------------------------------------------------- design-canvas pages
 def parse_dc(path: Path) -> dict:
-    s = path.read_text()
+    # page copy lives in src/content/pages/<Page>.json (editable in the CMS); see scripts/content.py
+    s = page_content.apply(path.read_text(), page_content.load(path.name.removesuffix(".dc.html")))
     title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip()
     helm = s[s.find("<helmet>") + 8: s.find("</helmet>")]
     style = "\n".join(re.findall(r"<style>(.*?)</style>", helm, re.S))
@@ -158,6 +163,13 @@ def load_posts(target: str, dev_only: dict, cfg: dict | None = None) -> list[dic
 # ---------------------------------------------------------------- build
 def build(target: str, out: Path) -> dict:
     cfg = json.loads((SRC / "site.json").read_text())
+    text = SRC / "content" / "site.json"  # site-wide copy edited in the CMS (labels only; rules stay in site.json)
+    if text.exists():
+        t = json.loads(text.read_text())
+        cfg["site"].update({k: v for k, v in t.get("site", {}).items() if v})
+        for th in t.get("threads", []):
+            if th.get("id") in cfg["threads"]:
+                cfg["threads"][th["id"]].update({k: th[k] for k in ("label", "blurb") if th.get(k)})
     site, dev_only = cfg["site"], cfg["dev_only"] if target == "dev" else {}
     file_style = target == "dev"
     icons = {k: v.replace("'", '"') for k, v in json.loads((SRC / "icons.json").read_text()).items() if not k.startswith("_")}
@@ -247,8 +259,9 @@ def build(target: str, out: Path) -> dict:
                    extra_head=[f"<script>{theme}window.RXFIG_APP={json.dumps(app_base)};</script>"],
                    scripts=["/blog/assets/rxfig.mjs"])
         write(route, env.get_template("post.html").render(**ctx))
-    # writing index
+    # writing index (its copy is in src/content/writing.json, editable in the CMS)
     ctx = shell("/blog/")
+    ctx["copy"] = json.loads((SRC / "content" / "writing.json").read_text())
     ctx.update(title="Writing · Reaction data, honestly — Mahit Vaddadi",
                description=f"A {len(posts)}-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.",
                posts=posts, total=len(posts), threads=threads, thread_order=list(threads), icons=icons,
