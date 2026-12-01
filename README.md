@@ -30,7 +30,8 @@ python scripts/check.py dist/prod --old-urls scripts/old-urls.txt   # errors, 4x
 python scripts/qa_layout.py dist/prod --shots shots/prod        # overlaps and cut-offs at 1440/1280/768/390 px; exits 1 on findings
 python scripts/deploy_prod.py                                # replaces the previous build at the root
 
-# dev → dist/dev (then publish dist/dev as the private artifact)
+# dev → dist/dev, then publish it to the `dev` branch with scripts/deploy_dev.sh <InteractiveRxn site/dist>
+# (and, if you want, as the private artifact)
 python scripts/build.py --target dev
 scripts/sync_interactiverxn.sh ~/Documents/GitHub/InteractiveRxn/site/dist dist/dev
 python scripts/prerender.py dist/dev && python scripts/check.py dist/dev && python scripts/qa_layout.py dist/dev
