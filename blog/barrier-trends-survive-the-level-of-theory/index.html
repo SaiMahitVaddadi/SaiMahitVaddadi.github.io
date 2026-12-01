@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrier trends survive the level of theory; the offset doesn&#39;t — Mahit Vaddadi</title>
+<meta name="description" content="On 20,848 reactions computed at two levels of theory, B97-D3 and ωB97X-D3 rank barriers almost identically, but the gap between them runs from 3 to 11 kcal/mol depending on how many bonds break and form.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Barrier trends survive the level of theory; the offset doesn&#39;t — Mahit Vaddadi">
+<meta property="og:description" content="On 20,848 reactions computed at two levels of theory, B97-D3 and ωB97X-D3 rank barriers almost identically, but the gap between them runs from 3 to 11 kcal/mol depending on how many bonds break and form.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/barrier-trends-survive-the-level-of-theory/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c3 0 4.5-10 9.5-10s6.5 10 9.5 10"/><path d="M2.5 15c3 0 4.5-10 9.5-10s6.5 10 9.5 10" stroke-dasharray="1.6 2"/><path d="M12 5v4"/></svg><a href="../index.html">Reaction data, honestly</a> · 14 of 24 · Data · 2026-12-01 · 3 min read</p>
+    <h1 class="v3-h1 m-rise">Barrier trends survive the level of theory; the offset doesn&#39;t</h1>
+    <p class="v3-dek">On 20,848 reactions computed at two levels of theory, B97-D3 and ωB97X-D3 rank barriers almost identically, but the gap between them runs from 3 to 11 kcal/mol depending on how many bonds break and form.</p>
+    <div class="v3-body">
+<p>Grambow, Pattanaik and Green computed the same gas-phase reactions twice: once cheaply with B97-D3/def2-mSVP and once with ωB97X-D3/def2-TZVP. Heid's reaction database keeps both as a pretraining set and a training set, and 20,848 atom-mapped reactions appear in both. That's an unusually clean experiment: same reactions, same transition-state search, two functionals. Two results:</p>
+<ol>
+<li><strong>The ranking survives; the offset doesn't.</strong> Barriers at the two levels have a Spearman correlation of 0.975, and the bNfM classes come out in nearly the same order (0.976). But ωB97X-D3 sits a median 3.2 kcal/mol above B97-D3 for <code>b1f2</code> and 10.9 kcal/mol above it for <code>b3f3</code>.</li>
+<li><strong>What predicts the barrier is the direction, not the size.</strong> The number of bonds formed minus broken correlates with the barrier at −0.43; the total number of bonds changed at 0.15.</li>
+</ol>
+<h2>Same reactions, two functionals</h2>
+<figure class="rxf" data-rxfig="fig/pC_scatter.json"><noscript><img loading="lazy" alt="B97-D3 against ωB97X-D3 barriers" src="fig/pC_scatter.png" /></noscript><figcaption>Figure 1. Activation energy at B97-D3 against ωB97X-D3 for the same reactions (1,500 of 20,848 drawn), coloured by bNfM class (hover a point for its class). Dashed: parity.</figcaption></figure>
+
+<p>ωB97X-D3 is higher for 90.6% of the reactions, by 8.2 kcal/mol on average (mean absolute difference 8.5, standard deviation 6.7). A constant shift would take out most of that. It's the obvious first Δ-learning baseline, and it's what you'd do if you only had the two numbers.</p>
+<h2>The offset depends on the class</h2>
+<figure class="rxf" data-rxfig="fig/pC_offset.json"><noscript><img loading="lazy" alt="ωB97X-D3 minus B97-D3 by bNfM class" src="fig/pC_offset.png" /></noscript><figcaption>Figure 2. Median ωB97X-D3 minus B97-D3 barrier per bNfM class (classes with at least 100 reactions). Hover for the interquartile range and count.</figcaption></figure>
+
+<p>Split by bNfM and the "8 kcal/mol" turns into a ladder: <code>b1f2</code> 3.2, <code>b1f1</code> 3.3, <code>b2f3</code> 3.6, <code>b4f4</code> 5.3, <code>b2f1</code> 6.0, <code>b2f2</code> 7.7, <code>b3f2</code> 9.2, <code>b3f3</code> 10.9. The cheap functional underestimates barriers most where the most bonds rearrange at once. The interquartile ranges are wide (for <code>b2f2</code>, 3.8 to 12.9), so class isn't the whole story, but a 7.7 kcal/mol difference between the median offsets of two classes is larger than the few-kcal/mol errors ML models typically report on this data.</p>
+<p>The practical upshot: if you transfer a model from B97-D3 pretraining to ωB97X-D3, or correct one level with the other, give the correction the reaction class (or something that knows how many bonds rearrange). A single shift will be too big for additions and too small for b3f3 rearrangements.</p>
+<h2>Direction beats size</h2>
+<figure class="rxf" data-rxfig="fig/pC_direction.json"><noscript><img loading="lazy" alt="Median barrier by bonds formed minus bonds broken" src="fig/pC_direction.png" /></noscript><figcaption>Figure 3. Median barrier by bonds formed minus bonds broken, at both levels.</figcaption></figure>
+
+<p>Reactions that form one more bond than they break have a median ωB97X-D3 barrier of 21.5 kcal/mol; balanced ones 68.6; ones that break one more than they form 78.1. Same ordering at B97-D3 (16.9, 59.8, 71.2). The total number of bonds changed barely matters by comparison.</p>
+<p>This is Bell–Evans–Polanyi in disguise. RDB7 contains every reaction in both directions, so f − b = +1 is mostly the exothermic direction of an addition and −1 its endothermic reverse. The E2/SN2 set shows the same kind of thing within one mechanism family: E2 (a <code>b2f1</code> by the topology count) has a median barrier of 12.0 kcal/mol against 24.3 for SN2 (<code>b1f1</code>).</p>
+<p>I tried to test BEP directly by pairing each barrier with a reaction enthalpy from TCIT's heats of formation. Only 3.2% of the reactions (756) have every species in TCIT's table, and the pooled slope on those is 0.50 (r = 0.56). That's too few to say anything per class. RDB7's own enthalpies are on Zenodo, which my build environment can't reach; with them this becomes a proper per-class BEP plot.</p>
+<h3>Reproduce it</h3>
+<p><code>examples/bnfm_across_datasets/</code> in the InteractiveRxn repo; the two levels are Heid's <code>wb97xd3</code> training and pretraining splits in <code>hf_datasets/heid-reactiondatabase/</code>. <code>figdata.py</code> prints every number above.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../count-the-hydrogens/index.html"><small>← 13</small><b>Count the hydrogens</b></a>
+      <a class="next" href="../the-spread-ranks-errors/index.html"><small>15 →</small><b>An ensemble&#39;s spread ranks its errors; it doesn&#39;t size them</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 24 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M4 7h16"/><path d="M4 7l-2.5 6h5z"/><path d="M20 7l-2.5 7h5z"/></svg><a href="../same-reaction-different-numbers/index.html">Same reaction, different numbers</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="3" r="1"/><circle cx="19.8" cy="7.5" r="1"/><circle cx="19.8" cy="16.5" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="4.2" cy="16.5" r="1"/><circle cx="4.2" cy="7.5" r="1"/><path d="M9 12l2 2 4-4"/></svg><a href="../eight-atom-mappers/index.html">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/><path d="M10.6 12.2l1.2 1.3 2-2.4"/></svg><a href="../mapper-agreement-beats-confidence/index.html">Two mappers agreeing beats any single mapper&#39;s confidence</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="4.5" ry="6"/><path d="M12 7.5v12M9 6l-1.5-2.5M15 6l1.5-2.5M7.5 11H4M7.5 15.5H4.5M16.5 11H20M16.5 15.5h3"/></svg><a href="../the-bug-in-my-metric/index.html">The bug in my metric</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c0-7 5-11 12-11"/><path d="M13.5 3.5 16 6l-2.5 2.5"/><path d="M14 14l6 6M20 14l-6 6"/></svg><a href="../right-looking-maps-wrong-arrows/index.html">A right-looking map can push electrons the wrong way</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c4 0 5-11 9.5-11s5.5 11 9.5 11"/><path d="M2.5 19.5h19"/><circle cx="15.5" cy="13" r="1.6"/><path d="M15.5 4v4" stroke-dasharray="1.4 1.8"/></svg><a href="../ml-as-priors-not-answers/index.html">ML as priors, not answers</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6" transform="rotate(-30 12 12)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><a href="../experiments-for-information-conditions-for-robustness/index.html">Choose experiments for information, and conditions for robustness</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M4 18c2-2 4-9 8-12"/><path d="M7 19c1.5-5 3-10 5-13" stroke-dasharray="1.6 2"/><path d="M20 18c-2-3-5-9-8-12"/><circle cx="12" cy="6" r="1.6"/></svg><a href="../bo-vs-slsqp-vs-de/index.html">Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism</a></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.6"/><circle cx="11" cy="5.5" r="1.6"/><circle cx="9.5" cy="11.5" r="1.6"/><circle cx="17" cy="16" r="1.6"/><circle cx="14" cy="19.5" r="1.6"/><path d="M7.4 7.4l2.2-1.2M7.2 9l1.4 1.5M10.9 7.1l-.6 2.8M15.6 17.2l-.6 1"/></svg><a href="../which-map-keeps-its-neighbours/index.html">Which map of reaction space keeps its neighbours?</a></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg><a href="../who-owns-reaction-data/index.html">Who owns reaction data? Licences across the thermo and kinetics datasets</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19.5l6-9 4 5 3-3.5 7 7.5z"/><circle cx="17.5" cy="6" r="2"/></svg><a href="../open-data-landscape/index.html">Bond dissociation, A-factors and selectivity: the open data landscape</a></li>
+    <li><span class="n">12</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14.5c0-3 2.5-5.5 5-5.5s4 2.5 4 5.5"/><path d="M13.5 14.5c0-2 1.6-3.8 3.5-3.8s3.5 1.8 3.5 3.8"/><path d="M2 18c1.5 0 1.5-1.2 3-1.2S6.5 18 8 18s1.5-1.2 3-1.2S12.5 18 14 18s1.5-1.2 3-1.2S18.5 18 20 18s1.5-1.2 2-1.2"/></svg><a href="../reaction-datasets-are-islands/index.html">Reaction datasets are islands</a></li>
+    <li><span class="n">13</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 8v8M15 8v8M9 12h6"/></svg><a href="../count-the-hydrogens/index.html">Count the hydrogens</a></li>
+    <li class="cur"><span class="n">14</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c3 0 4.5-10 9.5-10s6.5 10 9.5 10"/><path d="M2.5 15c3 0 4.5-10 9.5-10s6.5 10 9.5 10" stroke-dasharray="1.6 2"/><path d="M12 5v4"/></svg><b>Barrier trends survive the level of theory; the offset doesn&#39;t</b></li>
+    <li><span class="n">15</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M6 17v-3M5 14h2M5 17h2M11 17v-6M10 11h2M10 17h2M16 17V6.5M15 6.5h2M15 17h2"/></svg><a href="../the-spread-ranks-errors/index.html">An ensemble&#39;s spread ranks its errors; it doesn&#39;t size them</a></li>
+    <li><span class="n">16</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="12" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="11" cy="18" r="1.8"/><circle cx="19" cy="12" r="1.8"/><path d="M6.1 10.8l3.4-3.4M12.6 7.2l4.8 3.8"/><path d="M6.1 13.2l3.4 3.4M12.6 16.8l4.8-3.8" stroke-dasharray="1.4 1.8"/></svg><a href="../searching-a-reaction-network-on-a-budget/index.html">Searching a reaction network on a budget</a></li>
+    <li><span class="n">17</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h7v12.5h12"/><path d="M9.5 7l3 3" /><circle cx="5.5" cy="4.5" r="1.4"/><circle cx="15.5" cy="17" r="1.4"/></svg><a href="../one-edit-away-reaction-cliffs/index.html">One edit away: reaction cliffs and what fingerprints see</a></li>
+    <li><span class="n">18</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19.5c-1.3-2-2-4.3-2-7a7 7 0 0 1 14 0"/><path d="M9.5 20.5c-1-2-1.5-4.4-1.5-8a4 4 0 0 1 8 0c0 2.5-.3 4.5-1 6.5"/><path d="M12 12.5c0 3 .3 5.7 1 8"/><path d="M18.6 15.5c.2 1.5.2 3-.2 4.5"/></svg><a href="../can-your-fingerprint-tell-reactions-apart/index.html">Can your reaction fingerprint tell two reactions apart?</a></li>
+    <li><span class="n">19</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 12l4-3"/><path d="M12 2.5v1.5M21.5 12H20M12 21.5V20M2.5 12H4M18.7 5.3l-1 1M5.3 5.3l1 1"/></svg><a href="../a-butina-cutoff-is-not-a-dial/index.html">A Butina cutoff is not a dial</a></li>
+    <li><span class="n">20</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h7"/><path d="M10 12c3 0 4-6 8.5-6"/><path d="M10 12c3 0 4 6 8.5 6"/><path d="M16.5 4l2 2-2 2M16.5 16l2 2-2 2"/></svg><a href="../which-reaction-split-is-hard/index.html">Your split is less hard than you think</a></li>
+    <li><span class="n">21</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="16" rx="1.5"/><rect x="9" y="2" width="12" height="16" rx="1.5"/><path d="M12 7h6M12 10.5h6M12 14h4"/></svg><a href="../rgd1-style-cards-for-every-dataset/index.html">RGD1-style cards for every reaction dataset</a></li>
+    <li><span class="n">22</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="1.6 2"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="1 2.6"/><path d="M12 10V2.5M13.7 13.3l6 4"/></svg><a href="../how-big-is-reaction-space/index.html">How big is reaction space? RGD-1 to RGD-3</a></li>
+    <li><span class="n">23</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M5 18V6M9 18v-7M13 18v-3.5M17 18v-2M20 18v-1"/></svg><a href="../datasets-are-a-handful-of-centres/index.html">Most reaction datasets are a handful of reaction centres</a></li>
+    <li><span class="n">24</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 17c3 0 4-10 8.5-10s5.5 10 8.5 10"/><path d="M9 4h6M12 1.5v5"/></svg><a href="../is-a-barrier-the-sum-of-its-parts/index.html">Is a barrier the sum of its parts?</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

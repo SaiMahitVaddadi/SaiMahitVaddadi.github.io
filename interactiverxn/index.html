@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InteractiveRxn — draw reactions, push the electrons, read whole networks</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InteractiveRxn — draw reactions, push the electrons, read whole networks">
+<meta property="og:description" content="Draw reactions in publication styles, infer curved arrows from atom maps, read whole networks, and see how far atom maps can be trusted.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Draw reactions in publication styles, infer curved arrows from atom maps, read whole networks, and see how far atom maps can be trusted.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Cpath d=%27M5 9l5-3 5 3v6l-5 3-5-3z%27 fill=%27none%27 stroke=%27%231a1a1a%27 stroke-width=%271.8%27/%3E%3Cpath d=%27M16 13h7m-3-3 3 3-3 3%27 fill=%27none%27 stroke=%27%232a5db0%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+  .page-card{display:block;border:1px solid var(--border);border-radius:12px;background:#fff;padding:16px;text-decoration:none;color:var(--text)}
+  .page-card:hover{border-color:var(--accent)}
+  .page-card b{display:block;margin-bottom:4px}
+  .page-card span{font-size:14px;color:#444}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="InteractiveRxn, top of page">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l5-3 5 3v6l-5 3-5-3z" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><path d="M16 13h7m-3-3 3 3-3 3" fill="none" stroke="#2a5db0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      InteractiveRxn
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="#draw">Draw</a><a href="#mechanism">Mechanism</a><a href="#networks">Networks</a><a href="reactions.html">Reactions</a><a href="explore.html">Explore</a><a href="reactor.html">Reactor</a><a href="degradation.html">Degradation</a><a href="benchmark.html">Benchmark</a><a href="data.html">Data</a><a href="#run">Run it</a><a href="#writing">Writing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Reaction viewer · work in progress</p>
+        <h1>Draw reactions the way journals do. Then see what actually happened.</h1>
+        <p class="lede">InteractiveRxn draws molecules and reactions in publication styles. It infers the curved arrows from an atom map and shows whole reaction networks six ways, from a paper figure to a 553-reaction mechanism you can scrub through in time. It also measures how far the atom maps behind all this can be trusted.</p>
+        <div class="btns">
+          <a class="btn primary" href="#mechanism">Push some electrons</a>
+          <a class="btn" href="#networks">Explore a network</a>
+          <a class="btn" href="benchmark.html">The benchmark lesson</a>
+        </div>
+      </div>
+      <figure class="hero-card" style="margin:0">
+        <div id="hero" class="hero-draw" aria-hidden="true"></div>
+        <figcaption class="cap">Aspirin synthesis, drawn by the app’s RDKit renderer in its ACS-like style (RDKit’s ACS 1996 preset; not ACS-compliant).</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="block" id="why">
+    <div class="wrap">
+      <p class="eyebrow">Why this exists</p>
+      <h2>Plenty of tools draw molecules. Almost none tell you what a reaction did.</h2>
+      <p class="sub">We swept 215 candidate tools (depiction engines, sketchers, kinetics packages, network viewers and atom mappers), inventoried about 65 and used about 20 hands-on. The full write-up is in <code>docs/prior-art-landscape.md</code>. Here is the short version, including what others already do better.</p>
+      <div class="why">
+        <div class="panel"><h3>Others draw one structure well</h3><p>RDKit, CDK Depict, OpenChemLib, SmilesDrawer and Ketcher all draw molecules. ChemDraw is still the publishing standard. Most of them draw one structure or one reaction per request. Among the tools we examined, none take a whole network and lay it out with structures, arrows and barriers in one file. AiZynthFinder and RMG do draw structures at nodes.</p></div>
+        <div class="panel"><h3>Others view networks without chemistry</h3><p>Cantera’s ReactionPathDiagram, RMG flux diagrams, rNets, AUTOGRAPH and SCINE Heron all handle large networks. Most draw nodes as labels or 3D points. RMG is the exception: its flux diagrams and movies put species images at the nodes and are time-resolved, but as raster images. AUTOGRAPH, as published, draws no structures. Here the structures are vector drawings made live.</p></div>
+        <div class="panel"><h3>Reaction centres are prior art</h3><p>CGRtools (LGPL) already finds reaction centres and k-hop shells and draws broken and formed bonds in colour. Its maintained fork, chython, has since dropped that code. PMechDB and RMechDB publish curated arrow-pushing steps. We build on this work and don’t claim to have invented it.</p></div>
+        <div class="panel"><h3>What is new here</h3><ul class="tight"><li>A complete, structure-drawn network in one offline HTML file.</li><li>Curved arrows inferred from an atom map and drawn with <a href="https://github.com/SamChemMan/Octet-Draw">Octet-Draw</a>.</li><li>Six network views over one data model, including a time slider driven by Cantera.</li><li>A measurement of how far atom maps can be trusted, and of what dropping hydrogens costs.</li></ul></div>
+      </div>
+      <p class="note" style="margin-top:16px"><b>Why it matters:</b> a reaction centre, a curved arrow and a “bonds broken / formed” label are only as good as the atom map behind them. Wrong maps look just as plausible as right ones. So every map on this site shows where it came from and whether it was checked.</p>
+    </div>
+  </section>
+
+  <section class="block" id="draw">
+    <div class="wrap">
+      <p class="eyebrow">Part 1 · Draw</p>
+      <h2>Molecules and reactions, in five drawing styles</h2>
+      <p class="sub">Every example is the backend’s own output, drawn by the app’s Python RDKit renderer in each of its five templates. Served from the repo, the page also draws any SMILES you type, using RDKit.js in your browser. Each reaction is atom-mapped too. The examples show what every mapper we tested made of them. With the backend running, a reaction you type is mapped automatically and only kept when the mappers agree.</p>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between">
+          <div class="seg" role="group" aria-label="What to draw">
+            <button type="button" id="mode-rxn" aria-pressed="true">Reaction</button>
+            <button type="button" id="mode-mol" aria-pressed="false">Molecule</button>
+          </div>
+          <span id="engine" class="status" style="margin:0">Showing the backend’s rendering</span>
+        </div>
+        <div class="row" style="justify-content:space-between;align-items:flex-end">
+          <label class="lbl" for="smiles" id="smiles-label">Reaction SMILES</label>
+          <div class="row" style="gap:8px"><label class="small" for="fmt">Format</label><select id="fmt" aria-label="Input format"></select><label class="chip" style="display:inline-flex;align-items:center">Open a file…<input type="file" id="draw-file" accept=".mol,.sdf,.sd,.xyz,.pdb,.ent,.mol2,.rxn,.smi,.smiles,.inchi,.txt" hidden></label></div>
+        </div>
+        <div class="row">
+          <textarea id="smiles" rows="1" spellcheck="false" autocomplete="off" aria-describedby="draw-status fmt-help" placeholder="SMILES, SELFIES, SMARTS, SMIRKS, InChI, or paste a whole molfile / XYZ / PDB"></textarea>
+          <button type="button" class="btn primary" id="draw-btn">Draw</button>
+        </div>
+        <p class="small" id="fmt-help" style="color:var(--muted);margin:6px 0 0">You can paste or open SMILES, SELFIES, SMARTS, reaction SMILES, SMIRKS, molfile or SDF, XYZ, InChI, PDB, Mol2 or RXN. The format is detected automatically. 3D inputs (XYZ, or molfiles with z coordinates) also get a 3D view you can turn.</p>
+        <div id="draw3d" hidden></div>
+        <span class="lbl" id="ex-label">Examples</span>
+        <div class="row" id="examples" role="group" aria-labelledby="ex-label"></div>
+        <span class="lbl" id="tpl-label">Drawing style</span>
+        <div class="row" id="templates" role="group" aria-labelledby="tpl-label"></div>
+        <div class="canvas" id="canvas" role="img" aria-label="Drawing"></div>
+        <p class="status" id="draw-status" aria-live="polite"></p>
+        <div class="info" id="info" hidden></div>
+        <div class="tools">
+                    <button type="button" class="chip" id="copy">Copy SVG</button>
+        </div>
+        <div id="dmap" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mechanism">
+    <div class="wrap">
+      <p class="eyebrow">Part 2 · Mechanism</p>
+      <h2>What changed, and where the electrons went</h2>
+      <p class="sub">Pick a reaction. Its atom map tells us which bonds broke and which formed, so we can infer curved arrows from it: electron pairs for polar steps, fishhooks for radical ones. Turn on lone pairs to see the electrons, watch the bonds change, or switch to a mapper’s map and see how a wrong map pushes electrons the wrong way.</p>
+      <div class="mx">
+        <aside class="mx-side">
+          <div class="row" id="mx-sets" role="group" aria-label="Reaction sets"></div>
+          <label class="lbl" for="mx-q">Search</label>
+          <input type="text" id="mx-q" placeholder="SN2, Diels, radical, b2f2…" autocomplete="off">
+          <div class="mx-list" id="mx-list" role="group" aria-label="Reactions"></div>
+        </aside>
+        <div class="mx-main panel">
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <div style="min-width:0"><h3 id="mx-title" style="margin:0"></h3><p class="small" id="mx-sub" style="margin:2px 0 0;color:var(--muted)"></p></div>
+            <div class="seg" id="mx-view" role="group" aria-label="View">
+              <button type="button" data-view="arrows" aria-pressed="true">Arrows</button>
+              <button type="button" data-view="changes" aria-pressed="false">What changed</button>
+              <button type="button" data-view="animate" aria-pressed="false">Animate</button>
+            </div>
+          </div>
+          <div class="row" id="mx-srcrow" style="margin-top:10px"><span class="lbl" style="margin:0">Atom map from</span><div class="row" id="mx-src" role="group" aria-label="Atom map source"></div></div>
+          <div class="canvas mx-canvas" id="mx-canvas" aria-live="polite"></div>
+          <div class="row" id="mx-animctl" hidden style="margin-top:10px">
+            <button type="button" class="chip" id="mx-play" aria-pressed="false">Play</button>
+            <input type="range" id="mx-t" min="0" max="100" value="0" aria-label="Reaction progress" style="flex:1">
+            <span class="small" id="mx-tlabel" style="min-width:170px">reactants</span>
+          </div>
+          <div class="row" style="justify-content:space-between;margin-top:10px">
+            <span class="row" style="gap:16px"><label class="check"><input type="checkbox" id="mx-maps" checked> Show atom-map numbers</label><label class="check"><input type="checkbox" id="mx-elec"> Show every lone pair</label></span>
+          </div>
+          <div class="row" style="justify-content:space-between;margin-top:8px">
+            <span class="row"><span class="small">Drawing style</span><span class="seg" id="mx-style" role="group" aria-label="Drawing style for the scheme and the k-shell panel"><button type="button" data-t="acs1996" aria-pressed="true">ACS-like</button><button type="button" data-t="acs1996_bw" aria-pressed="false">ACS-like (B&amp;W)</button><button type="button" data-t="chemdraw_classic" aria-pressed="false">ChemDraw Classic</button><button type="button" data-t="wireframe" aria-pressed="false">Wireframe</button><button type="button" data-t="presentation" aria-pressed="false">Presentation</button></span></span>
+            <div class="row"><button type="button" class="chip" id="mx-copy">Copy SVG</button><button type="button" class="chip" id="mx-cdxml" hidden>Copy CDXML</button></div>
+          </div>
+          <p class="mono small" id="mx-smiles" style="word-break:break-all;color:var(--muted)"></p>
+          <p class="status" id="mx-status" aria-live="polite"></p>
+          <div class="cols" style="margin-top:6px">
+            <div><h4>Changes</h4><ul class="mx-changes" id="mx-changes"></ul></div>
+            <div><h4>Read this with</h4><ul class="tight small" id="mx-notes"></ul></div>
+          </div>
+          <div id="mx-panel" class="mx-panel"></div>
+          <div id="mx-formats" class="mx-panel"></div>
+          <p class="small" id="mx-engine" style="color:var(--muted)"></p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Your own reaction</h3>
+        <p class="small" style="margin-top:0">Paste a reaction SMILES. If it has atom maps they are used as given. If not, the backend maps it first, and only uses the result when its mappers agree. Then it infers the arrows.</p>
+        <div class="row"><input type="text" id="mx-smi" spellcheck="false" autocomplete="off" placeholder="[CH3:1][Br:2].[OH-:3]>>[CH3:1][OH:3].[Br-:2]  or  CBr.[OH-]>>CO.[Br-]"><button type="button" class="btn primary" id="mx-go">Infer arrows</button></div>
+        <p class="status" id="mx-cstatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="networks">
+    <div class="wrap">
+      <p class="eyebrow">Part 3 · Networks</p>
+      <h2>One network, six ways to read it</h2>
+      <p class="sub">The networks range from small to large: the bundled examples, two Cantera mechanisms with an ignition you can scrub through, retrosynthesis search graphs, and your own CSV. Paper mode draws a figure in the style of reaction-network papers. Flow, Matrix and Neighbourhood are for networks too big to draw whole. The reasoning behind each mode is in <code>docs/network-view-modes.md</code>.</p>
+      <div class="nets nets-sm" id="nx-sources" role="group" aria-label="Networks"></div>
+      <details class="panel csv" style="margin-top:12px">
+        <summary><b>Add your own reactions (CSV)</b> <span class="small" style="color:var(--muted)">Columns: label, reaction_smiles, notes. Optional: barrier, dG.</span></summary>
+        <div class="csv-grid">
+          <div class="drop" id="nx-drop"><p>Drop a .csv here, or</p><label class="btn"><input type="file" id="nx-file" accept=".csv,.tsv,text/csv" hidden>Choose a file</label><button type="button" class="chip" id="nx-sample" style="margin-top:8px">Load the sample CSV</button></div>
+          <div><textarea id="nx-paste" rows="6" spellcheck="false" placeholder="label,reaction_smiles,notes,barrier&#10;1. Kolbe–Schmitt,Oc1ccccc1.O=C=O>>OC(=O)c1ccccc1O,,"></textarea><button type="button" class="chip" id="nx-pastego">Use pasted text</button></div>
+        </div>
+        <p class="status" id="nx-csvstatus" aria-live="polite"></p>
+        <p class="small" style="color:var(--muted)">Your file stays in your browser and is never uploaded. Reactions can use <code>&gt;&gt;</code>, <code>&lt;=&gt;</code> or <code>A&gt;agents&gt;B</code>. Rows that can’t be read are listed, not silently dropped. Atom-mapped rows can be opened in the Mechanism view.</p>
+      </details>
+      <div class="panel nx-panel">
+        <div class="row" style="justify-content:space-between">
+          <div class="seg" id="nx-modes" role="group" aria-label="View mode"></div>
+          <div class="row"><input type="text" id="nx-find" list="nx-find-list" placeholder="Find a species…" style="flex:0 1 200px;min-height:38px"><datalist id="nx-find-list"></datalist><button type="button" class="chip" id="nx-fit">Fit</button><button type="button" class="chip" id="nx-reset" title="Undo moved species and zoom">Reset layout</button><button type="button" class="chip" id="nx-copy">Copy SVG</button></div>
+        </div>
+        <p class="small" id="nx-modehelp" style="color:var(--muted);margin:8px 0 0"></p>
+        <p class="small" style="color:var(--muted);margin:2px 0 0">Drag the background to pan, scroll to zoom, drag a species to move it. Click a species or a reaction arrow for its structure, its enzyme where there is one, and its curved arrows.</p>
+        <div class="row nx-opts">
+          <span class="row"><span class="small">Structure style</span><span class="seg" id="nx-styles" role="group" aria-label="Structure drawing style"><button type="button" data-style="acs" aria-pressed="true">ACS-like</button><button type="button" data-style="classic" aria-pressed="false">ChemDraw classic</button><button type="button" data-style="present" aria-pressed="false">Presentation</button><button type="button" data-style="wire" aria-pressed="false">Wireframe</button></span></span>
+          <span id="nx-paperopts" class="row"><label class="small">Depth <input type="range" id="nx-depth" min="1" max="8" value="4" aria-label="Steps from the source"> <span id="nx-depthv">4</span></label><label class="check"><input type="checkbox" id="nx-side" checked> Hide side products</label><label class="check"><input type="checkbox" id="nx-mono"> Monochrome (print)</label></span>
+          <span id="nx-thrrow" class="row" hidden><label class="small" for="nx-el">Edges show</label><select id="nx-el"><option value="C">carbon flux (Cantera)</option><option value="H">hydrogen flux (Cantera)</option><option value="O">oxygen flux (Cantera)</option><option value="N">nitrogen flux (Cantera)</option><option value="rates">reaction rates</option></select><label class="small">Hide weak links <input type="range" id="nx-thr" min="0" max="90" value="25" aria-label="Flux threshold"></label></span>
+        </div>
+        <div class="row nx-time" id="nx-timerow" hidden><button type="button" class="chip" id="nx-play">Play</button><input type="range" id="nx-time" min="0" max="63" value="0" aria-label="Time in the ignition run" style="flex:1"><span class="small mono" id="nx-tlabel"></span></div>
+        <div class="nx-body">
+          <div class="canvas nx-canvas" id="nx-canvas"></div>
+          <aside class="nx-detail" id="nx-detail" aria-live="polite"></aside>
+        </div>
+        <div class="nx-foot small" id="nx-foot"></div>
+        <p class="status" id="nx-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pages">
+    <div class="wrap">
+      <p class="eyebrow">More pages</p>
+      <h2>Beyond the demo</h2>
+      <p class="sub">Each page is a self-contained study built on the same code and data.</p>
+      <div class="page-cards"><a class="page-card" href="reactions.html"><b>Reactions →</b><span>All 2,100 benchmark reactions on a map of reaction space (6 fingerprints × UMAP, t-SNE, FloDR), with arrows, what changed, the reaction centre and every mapper's own map.</span></a><a class="page-card" href="explore.html"><b>Explore →</b><span>Grow a reaction network from one molecule, score each step with a barrier model that reports its own spread, and compare search strategies against the exact answer.</span></a><a class="page-card" href="reactor.html"><b>Reactor →</b><span>Ideal reactors on GRI-Mech 3.0, six optimisers racing for CO yield, rate sensitivities, calibration with ML priors, experiment design and robust conditions.</span></a><a class="page-card" href="degradation.html"><b>Degradation →</b><span>BRICS, RECAP, degradation rules and retrosynthesis steps on 30 molecules, scored by four thermochemistry models to show where they agree and where they cannot answer.</span></a><a class="page-card" href="data.html"><b>Data →</b><span>The datasets behind all of this, prepared for Hugging Face: licences, three tiers, what is built and what is a script, and the inference Spaces.</span></a></div>
+    </div>
+  </section>
+
+  <section class="block" id="benchmark">
+    <div class="wrap">
+      <p class="eyebrow">Part 4 · Benchmark</p>
+      <h2>Which atom maps can you trust?</h2>
+      <p class="sub">Everything on this page depends on atom maps. We checked how often they are right. The study has its own page, laid out as a lesson with figures: what an atom map is, how to grade one, how eight mappers did on 2,100 reactions with known answers, why dropping hydrogens hurts, and which databases to test next.</p>
+      <div class="stats" id="stats"></div>
+      <a class="btn primary" href="benchmark.html">Open the benchmark lesson →</a>
+    </div>
+  </section>
+
+<!-- irxn:writing -->
+  <section class="block" id="writing">
+    <div class="wrap">
+      <p class="eyebrow">Writing · Reaction data, honestly</p>
+      <h2>The blog series behind this site</h2>
+      <p class="sub">Each post takes one or two results from these pages, with the numbers, the figures and what went wrong. The series lives on <a href="https://saimahitvaddadi.github.io/blog/">saimahitvaddadi.github.io/blog</a>.</p>
+      <ol class="posts two"><li><span class="pn">1</span><a href="https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/">Same reaction, different numbers</a></li><li><span class="pn">2</span><a href="https://saimahitvaddadi.github.io/blog/eight-atom-mappers/">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></li><li><span class="pn">3</span><a href="https://saimahitvaddadi.github.io/blog/mapper-agreement-beats-confidence/">Two mappers agreeing beats any single mapper&#x27;s confidence</a></li><li><span class="pn">4</span><a href="https://saimahitvaddadi.github.io/blog/the-bug-in-my-metric/">The bug in my metric</a></li><li><span class="pn">5</span><a href="https://saimahitvaddadi.github.io/blog/right-looking-maps-wrong-arrows/">A right-looking map can push electrons the wrong way</a></li><li><span class="pn">6</span><a href="https://saimahitvaddadi.github.io/blog/ml-as-priors-not-answers/">ML as priors, not answers</a></li><li><span class="pn">7</span><a href="https://saimahitvaddadi.github.io/blog/experiments-for-information-conditions-for-robustness/">Choose experiments for information, and conditions for robustness</a></li><li><span class="pn">8</span><a href="https://saimahitvaddadi.github.io/blog/bo-vs-slsqp-vs-de/">Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism</a></li><li><span class="pn">9</span><a href="https://saimahitvaddadi.github.io/blog/which-map-keeps-its-neighbours/">Which map of reaction space keeps its neighbours?</a></li><li><span class="pn">10</span><a href="https://saimahitvaddadi.github.io/blog/who-owns-reaction-data/">Who owns reaction data? Licences across the thermo and kinetics datasets</a></li><li><span class="pn">11</span><a href="https://saimahitvaddadi.github.io/blog/open-data-landscape/">Bond dissociation, A-factors and selectivity: the open data landscape</a></li><li><span class="pn">12</span><a href="https://saimahitvaddadi.github.io/blog/reaction-datasets-are-islands/">Reaction datasets are islands</a></li><li><span class="pn">13</span><a href="https://saimahitvaddadi.github.io/blog/count-the-hydrogens/">Count the hydrogens</a></li><li><span class="pn">14</span><a href="https://saimahitvaddadi.github.io/blog/barrier-trends-survive-the-level-of-theory/">Barrier trends survive the level of theory; the offset doesn&#x27;t</a></li><li><span class="pn">15</span><a href="https://saimahitvaddadi.github.io/blog/the-spread-ranks-errors/">An ensemble&#x27;s spread ranks its errors; it doesn&#x27;t size them</a></li><li><span class="pn">16</span><a href="https://saimahitvaddadi.github.io/blog/searching-a-reaction-network-on-a-budget/">Searching a reaction network on a budget</a></li><li><span class="pn">17</span><a href="https://saimahitvaddadi.github.io/blog/one-edit-away-reaction-cliffs/">One edit away: reaction cliffs and what fingerprints see</a></li><li><span class="pn">18</span><a href="https://saimahitvaddadi.github.io/blog/can-your-fingerprint-tell-reactions-apart/">Can your reaction fingerprint tell two reactions apart?</a></li><li><span class="pn">19</span><a href="https://saimahitvaddadi.github.io/blog/a-butina-cutoff-is-not-a-dial/">A Butina cutoff is not a dial</a></li><li><span class="pn">20</span><a href="https://saimahitvaddadi.github.io/blog/which-reaction-split-is-hard/">Your split is less hard than you think</a></li><li><span class="pn">21</span><a href="https://saimahitvaddadi.github.io/blog/rgd1-style-cards-for-every-dataset/">RGD1-style cards for every reaction dataset</a></li><li><span class="pn">22</span><a href="https://saimahitvaddadi.github.io/blog/how-big-is-reaction-space/">How big is reaction space? RGD-1 to RGD-3</a></li><li><span class="pn">23</span><a href="https://saimahitvaddadi.github.io/blog/datasets-are-a-handful-of-centres/">Most reaction datasets are a handful of reaction centres</a></li><li><span class="pn">24</span><a href="https://saimahitvaddadi.github.io/blog/is-a-barrier-the-sum-of-its-parts/">Is a barrier the sum of its parts?</a></li></ol>
+    </div>
+  </section>
+<!-- /irxn:writing -->
+  <section class="block" id="run">
+    <div class="wrap">
+      <p class="eyebrow">Part 5 · Run it yourself</p>
+      <h2>The full app: three shells over one API</h2>
+      <p class="sub">This page runs entirely in your browser. The full app adds a FastAPI and RDKit backend that maps your reactions with every installed mapper and infers their arrows. It also adds saved networks and mechanism files, and ships as a web app, a desktop app and an API. Open this page with <code>?api=http://localhost:8000</code> to connect it to your backend.</p>
+      <div class="cols">
+        <div><h3>Backend</h3><pre tabindex="0" aria-label="Commands">cd backend
+uv sync
+uv run uvicorn interactiverxn.api.main:app --reload --port 8000
+# API docs: http://localhost:8000/docs</pre></div>
+        <div><h3>Web app</h3><pre tabindex="0" aria-label="Commands">cd frontend
+npm install
+npm run dev
+# http://localhost:5173 (proxies /api to :8000)</pre></div>
+        <div><h3>Desktop or Docker</h3><pre tabindex="0" aria-label="Commands">cd src-tauri &amp;&amp; cargo tauri dev
+# or
+docker compose up --build
+# Web UI :8080 · API :8000</pre></div>
+      </div>
+      <pre tabindex="0" aria-label="Commands" style="margin-top:20px"># Build this demo site from the repo
+cd backend &amp;&amp; uv run python ../site/build_site.py
+# add RDKit.js for live drawing
+npm pack @rdkit/rdkit &amp;&amp; tar xzf rdkit-rdkit-*.tgz
+mkdir -p ../site/dist/rdkit &amp;&amp; cp package/dist/RDKit_minimal.* ../site/dist/rdkit/
+# mechanisms, kinetics, retrosynthesis graphs, structures (needs cantera, scipy)
+PYTHONPATH=src python ../site/build_mechanisms.py
+# Octet-Draw renderer for the Mechanism section (Apache-2.0)
+../site/vendor/build_octet.sh &amp;&amp; uv run python ../site/build_site.py
+# serve it, talking to the backend on :8000
+python -m http.server -d ../site/dist 8080   # then open http://localhost:8080/?api=http://localhost:8000</pre>
+      <p class="note" style="margin-top:12px">Licensed under the GNU Affero GPL v3 or later. RDKit (BSD-3-Clause) draws the structures. Curved arrows and lone pairs are drawn with <a href="https://github.com/SamChemMan/Octet-Draw">Octet-Draw</a> (Apache-2.0, © 2026 Sam Ellis; doi:10.5281/zenodo.24166447) when its bundle is present. Kinetics come from Cantera (BSD-3-Clause), and retrosynthesis graphs from ASKCOS and AiZynthFinder runs. The examples and benchmark numbers are built from the repository by <code>site/build_site.py</code> and <code>site/build_mechanisms.py</code>.</p>
+    </div>
+  </section>
+  <section class="block" id="credits">
+    <div class="wrap">
+      <p class="eyebrow">Credits and licences</p>
+      <h2>Whose code and data this page uses</h2>
+      <div class="cols credits">
+        <div><h3>Code shipped with the page</h3><ul class="tight">
+          <li><b>RDKit.js</b> (BSD-3-Clause): live drawing; its licence text ships in <code>rdkit/LICENSE</code>.</li>
+          <li><b>Octet-Draw</b> (Apache-2.0, © 2026 Sam Ellis; doi:10.5281/zenodo.24166447): curved arrows and lone pairs on every page that draws mechanisms; <a href="vendor/NOTICE-octet-draw.txt">NOTICE</a> and <a href="vendor/LICENSE-octet-draw.txt">licence</a>.</li>
+          <li><b>Cantera</b> (BSD-3-Clause) ran the kinetics; <b>CGRtools</b> (LGPL-3.0) is the prior art for reaction centres.</li>
+        </ul></div>
+        <div><h3>Data</h3><ul class="tight">
+          <li><b>RGD1</b>: Zhao et al., <i>Sci Data</i> 2023 (CC BY 4.0). <b>RDB7</b>: Spiekermann et al., <i>Sci Data</i> 2022 (CC BY 4.0). Both sampled and re-mapped here.</li>
+          <li><b>Literature set</b>: Jaworski et al.’s expert-mapped golden set (partly Reaxys-derived; USPTO rows excluded), via Lin et al.’s Reaction_Data_Cleaning (LGPL-2.1).</li>
+          <li><b>Hydrogen-study rows</b>: E2/SN2 from QMrxn20 (von Rudorff et al. 2020), Rad-6-RE (Stocker et al. 2020) and the log-rate set, as distributed in Heid &amp; Green’s reactiondatabase.</li>
+          <li><b>Mechanisms</b>: GRI-Mech 3.0 (Smith et al.) and the n-dodecane mechanism of Wang, Ra, Jia &amp; Reitz (<i>Fuel</i> 2014). Both are free to use and ask to be cited.</li>
+          <li><b>Enzymes</b>: UniProt and AlphaFold DB (CC BY 4.0); AlphaFold structures are cut down to Cα traces here.</li>
+          <li><b>Retrosynthesis</b>: ASKCOS (public instance, Reaxys-derived templates) and AiZynthFinder runs.</li>
+        </ul></div>
+        <div><h3>This project</h3><ul class="tight">
+          <li>InteractiveRxn is licensed AGPL-3.0-or-later. The repository is not public yet, so the commands above are for collaborators; file references like <code>results/…</code> point into it.</li>
+          <li>No cookies, analytics or third-party requests. CSV files you load stay in your browser. A local backend is used only on <code>localhost</code>.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row" style="justify-content:space-between">
+    <span>InteractiveRxn · by Sai Mahit Vaddadi</span>
+    <span>No cookies, no analytics, no third-party requests.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let G = null, mode = 'rxn', tpl = 'acs1996', current = null, lastSvg = '';
+
+  // ---------- Draw ----------
+  const RDOPTS = {
+    acs1996: { bondLineWidth: 1.2, baseFontSize: 0.6, additionalAtomLabelPadding: 0.1, fixedBondLength: 22 },
+    acs1996_bw: { bondLineWidth: 1.2, baseFontSize: 0.6, additionalAtomLabelPadding: 0.1, fixedBondLength: 22, atomColourPalette: { 0: [0, 0, 0], 7: [0, 0, 0], 8: [0, 0, 0], 16: [0, 0, 0], 9: [0, 0, 0], 17: [0, 0, 0] } },
+    chemdraw_classic: { bondLineWidth: 2, baseFontSize: 0.7, additionalAtomLabelPadding: 0.15, fixedBondLength: 30, atomColourPalette: { 7: [0, 0, 0], 8: [0, 0, 0], 16: [0, 0, 0] } },
+    wireframe: { bondLineWidth: 1, baseFontSize: 0.5, additionalAtomLabelPadding: 0.05 },
+    presentation: { bondLineWidth: 3.5, baseFontSize: 0.9, additionalAtomLabelPadding: 0.2, fixedBondLength: 40 }
+  };
+  let rdkitP = null;
+  function loadRDKit() {
+    if (rdkitP) return rdkitP;
+    $('engine').textContent = 'Loading RDKit in your browser (about 7 MB, once)…';
+    rdkitP = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'rdkit/RDKit_minimal.js';
+      s.onload = () => window.initRDKitModule({ locateFile: () => 'rdkit/RDKit_minimal.wasm' }).then((m) => { $('engine').textContent = 'RDKit ' + m.version() + ' running in your browser'; resolve(m); }, reject);
+      s.onerror = () => reject(new Error('could not load RDKit'));
+      document.head.appendChild(s);
+    });
+    rdkitP.catch(() => { $('engine').textContent = 'Examples are drawn by the backend'; });
+    return rdkitP;
+  }
+  function show(svg, label) {
+    const c = $('canvas');
+    lastSvg = svg;
+    c.classList.remove('enter'); void c.offsetWidth; if (!reduce) c.classList.add('enter');
+    c.innerHTML = svg;
+    c.setAttribute('aria-label', label);
+  }
+  function showInfo(info) {
+    const box = $('info');
+    if (!info) { box.hidden = true; return; }
+    const rows = [['Formula', info.formula], ['Mol. weight', info.molecular_weight != null ? (+info.molecular_weight).toFixed(2) : info.amw], ['Heavy atoms', info.num_heavy_atoms ?? info.NumHeavyAtoms], ['Rings', info.num_rings ?? info.NumRings], ['Rot. bonds', info.num_rotatable_bonds ?? info.NumRotatableBonds], ['logP', info.logp != null ? (+info.logp).toFixed(2) : (info.CrippenClogP != null ? (+info.CrippenClogP).toFixed(2) : undefined)], ['TPSA', info.tpsa != null ? (+info.tpsa).toFixed(1) : (info.tpsa ?? (info.TPSA != null ? (+info.TPSA).toFixed(1) : undefined))]].filter((r) => r[1] != null && r[1] !== '');
+    box.innerHTML = rows.map(([k, v]) => '<div><b>' + k + '</b><span>' + esc(v) + '</span></div>').join('');
+    box.hidden = !rows.length;
+  }
+  function list() { return mode === 'rxn' ? G.reactions : G.molecules; }
+  function renderChips() {
+    $('examples').innerHTML = list().map((e, i) => '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (current === e) + '">' + esc(e.name) + '</button>').join('');
+    $('templates').innerHTML = G.templates.map((t) => '<button type="button" class="chip" data-t="' + t.id + '" title="' + esc(t.description) + '" aria-pressed="' + (tpl === t.id) + '">' + esc(t.name) + '</button>').join('');
+  }
+  function pick(e) {
+    current = e; $('smiles').value = e.smiles;
+    show(e.svg[tpl], (mode === 'rxn' ? 'Reaction: ' : 'Molecule: ') + e.name);
+    $('draw-status').className = 'status'; $('draw-status').textContent = 'Drawn by the backend renderer (Python RDKit) in ' + G.templates.find((t) => t.id === tpl).name + '.';
+    showInfo(mode === 'mol' ? e.info : null);
+    announce({ smiles: e.smiles, isRxn: mode === 'rxn', mechId: e.mech_id || null, example: e.name });
+    $('engine').textContent = rdkitP ? $('engine').textContent : 'Showing the backend’s rendering';
+    renderChips();
+  }
+  async function drawCustom() {
+    const smi = $('smiles').value.trim();
+    if (!smi) return;
+    const fmtSel = $('fmt') ? $('fmt').value : 'auto';
+    if (window.IRXN.drawAny) {
+      const hit0 = list().find((e) => e.smiles === smi);
+      if (hit0) return pick(hit0);
+      current = null; renderChips();
+      return window.IRXN.drawAny(smi, fmtSel, window.IRXN.filename || null);
+    }
+    const hit = list().find((e) => e.smiles === smi);
+    if (hit) return pick(hit);
+    current = null; renderChips();
+    const st = $('draw-status'); st.className = 'status'; st.textContent = 'Drawing…';
+    try {
+      const RD = await loadRDKit();
+      const isRxn = smi.includes('>');
+      const opts = Object.assign({ width: isRxn ? 900 : 460, height: isRxn ? 280 : 340 }, RDOPTS[tpl] || {});
+      if (isRxn) {
+        const rxn = RD.get_rxn(smi.replace('<=>', '>>'));
+        if (!rxn) throw new Error('RDKit could not parse that reaction SMILES.');
+        show(rxn.get_svg_with_highlights(JSON.stringify(opts)), 'Your reaction'); rxn.delete(); showInfo(null);
+        announce({ smiles: smi, isRxn: true });
+      } else {
+        const mol = RD.get_mol(smi);
+        if (!mol || !mol.is_valid()) throw new Error('RDKit could not parse that SMILES. Check brackets, ring closures and charges.');
+        show(mol.get_svg_with_highlights(JSON.stringify(opts)), 'Your molecule');
+        let d = {}; try { d = JSON.parse(mol.get_descriptors()); } catch (e) {}
+        showInfo({ formula: d.MolecularFormula || undefined, amw: d.amw != null ? (+d.amw).toFixed(2) : undefined, NumHeavyAtoms: d.NumHeavyAtoms, NumRings: d.NumRings, NumRotatableBonds: d.NumRotatableBonds, CrippenClogP: d.CrippenClogP, TPSA: d.tpsa ?? d.TPSA });
+        mol.delete();
+      }
+      st.textContent = 'Drawn by RDKit.js in your browser in ' + G.templates.find((t) => t.id === tpl).name + ' style (close to the backend’s output, not identical).';
+    } catch (err) {
+      if (smi.includes('>')) announce({ smiles: smi, isRxn: true });
+      st.className = 'status err';
+      st.textContent = (err && /load RDKit|initRDKitModule|WebAssembly/i.test(String(err.message || err)))
+        ? 'Live drawing needs RDKit.js, which this copy of the site doesn’t carry. Pick an example above, or run the site from the repo (see Run it yourself) to draw any SMILES.'
+        : (err.message || String(err));
+    }
+  }
+  // tell js/app.js what was drawn, so it can show the atom map
+  function announce(d) { window.IRXN.last = d; document.dispatchEvent(new CustomEvent('irxn:drawn', { detail: d })); }
+  window.IRXN = { tpl: () => tpl, loadRDKit, last: null, show, showInfo, announce: (d) => announce(d), opts: () => Object.assign({}, RDOPTS[tpl] || {}), tplName: () => G.templates.find((t) => t.id === tpl).name, clearPick: () => { current = null; renderChips(); } };
+  function setMode(m) {
+    mode = m;
+    $('mode-rxn').setAttribute('aria-pressed', m === 'rxn'); $('mode-mol').setAttribute('aria-pressed', m === 'mol');
+    $('smiles-label').textContent = m === 'rxn' ? 'Reaction SMILES' : 'SMILES';
+    pick(list()[0]);
+  }
+
+
+  // ---------- Wire up ----------
+  fetch('data/gallery.json').then((r) => r.json()).then((g) => {
+    G = g;
+    $('hero').innerHTML = g.reactions[0].svg.acs1996;
+    setMode('rxn');
+    $('mode-rxn').onclick = () => setMode('rxn'); $('mode-mol').onclick = () => setMode('mol');
+    $('examples').onclick = (ev) => { const b = ev.target.closest('[data-i]'); if (b) pick(list()[+b.dataset.i]); };
+    $('templates').onclick = (ev) => { const b = ev.target.closest('[data-t]'); if (!b) return; tpl = b.dataset.t; document.dispatchEvent(new CustomEvent('irxn:style', { detail: tpl })); if (current) pick(current); else { renderChips(); drawCustom(); } };
+    $('draw-btn').onclick = drawCustom;
+    $('smiles').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); drawCustom(); } });
+    $('copy').onclick = async () => { try { await navigator.clipboard.writeText(lastSvg); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copy blocked'; } setTimeout(() => { $('copy').textContent = 'Copy SVG'; }, 1600); };
+  }).catch((e) => { $('draw-status').className = 'status err'; $('draw-status').textContent = 'Could not load the demo data: ' + e.message; });
+
+  // nav highlight
+  const secs = ['why', 'draw', 'mechanism', 'networks', 'benchmark', 'run'].map((id) => $(id));
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) document.querySelectorAll('nav.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach((s) => io.observe(s));
+})();
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

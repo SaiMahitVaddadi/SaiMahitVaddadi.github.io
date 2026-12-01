@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degradation — InteractiveRxn</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Degradation — InteractiveRxn">
+<meta property="og:description" content="BRICS, RECAP, degradation rules and retrosynthesis steps on 30 molecules, scored by four thermochemistry models that often disagree.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="BRICS, RECAP, degradation rules and retrosynthesis steps on 30 molecules, scored by four thermochemistry models that often disagree.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Cpath d=%27M5 9l5-3 5 3v6l-5 3-5-3z%27 fill=%27none%27 stroke=%27%231a1a1a%27 stroke-width=%271.8%27/%3E%3Cpath d=%27M16 13h7m-3-3 3 3-3 3%27 fill=%27none%27 stroke=%27%232a5db0%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .dg-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0}
+  .dg-ctl label{font-size:13px;display:inline-flex;gap:6px;align-items:center}
+  .dg-ctl select,.dg-ctl input[type=search]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #d6d6d2;border-radius:6px;background:#fff}
+  .dg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+  @media (max-width:980px){.dg-top{grid-template-columns:1fr}}
+  .dg-card{border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff;padding:16px}
+  .dg-card .pic{overflow:auto}
+  .dg-card .pic svg{max-width:100%;height:auto}
+  .dg-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:8px;color:var(--muted)}
+  .dg-legend span{display:inline-flex;align-items:center;gap:6px}
+  .dg-legend i{width:11px;height:4px;border-radius:2px;display:inline-block}
+  table.dg{border-collapse:collapse;width:100%;font-size:13px}
+  table.dg th{position:sticky;top:0;background:#fafaf8;text-align:left;padding:6px 8px;border-bottom:1px solid #ddd;cursor:pointer;white-space:nowrap;font-weight:600}
+  table.dg td{padding:5px 8px;border-bottom:1px solid #f0f0ee;white-space:nowrap}
+  table.dg td:nth-child(4){white-space:nowrap}
+  table.dg tr{cursor:pointer}
+  table.dg tr:hover td{background:#f6f8fd}
+  table.dg tr.sel td{background:#e8eefb}
+  .dg-wrap{max-height:460px;overflow:auto;border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff}
+  .dg-rxn{margin-top:22px;border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff;padding:18px}
+  .dg-rxn .canvas{overflow:auto;min-height:150px;margin-top:10px}
+  .dg-rxn .canvas svg{max-width:none}
+  .bar{height:14px;border-radius:3px;display:inline-block;vertical-align:-2px}
+  .bar.pos{background:#c2372b}.bar.neg{background:#1f8a4c}
+  .dg-rxn .canvas{-webkit-overflow-scrolling:touch}
+  .dg-models{border-collapse:collapse;font-size:13px;margin-top:10px;width:100%;max-width:720px}
+  .dg-models td,.dg-models th{padding:4px 8px;border-bottom:1px solid #eee;text-align:left}
+  .mono-wrap{font-family:var(--mono);font-size:12px;word-break:break-all;background:#f6f6f4;padding:6px 8px;border-radius:6px;margin:4px 0}
+  .known{color:#1f8a4c;font-weight:700}
+  .miss{color:#bbb}
+  .dg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:14px}
+  .dg-stats>div{overflow-x:auto}
+  .dg-stats table{border-collapse:collapse;font-size:13px;width:100%}
+  .dg-stats td,.dg-stats th{padding:4px 8px;border-bottom:1px solid #eee;text-align:left}
+  .dg-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .dg-chips .chip{font-size:12.5px;padding:5px 10px;min-height:30px}
+  .dg-tree{margin-top:26px;border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff;padding:18px}
+  .dg-tctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
+  .dg-tctl .seg button{padding:6px 12px;min-height:32px;font-size:12.5px}
+  .dg-tctl .seg button[disabled]{opacity:.4;cursor:not-allowed}
+  .dg-tctl select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #d6d6d2;border-radius:6px;background:#fff}
+  .dg-tctl .chip{font-size:12.5px;padding:5px 10px;min-height:30px}
+  .dg-graph{overflow:auto;border:1px solid #eee;border-radius:8px;background:#fcfcfb;min-height:180px;max-height:720px;-webkit-overflow-scrolling:touch}
+  .dg-graph svg{display:block;max-width:none;margin:0 auto}
+  .dg-graph .tn,.dg-graph .tj{cursor:pointer}
+  .dg-graph .tn:focus-visible rect,.dg-graph .tj:focus-visible rect{stroke:#2a5db0;stroke-width:2.5}
+  .dg-graph .tn:hover rect:first-child{stroke:#2a5db0}
+  .dg-tstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+  .dg-tstats div{display:flex;flex-direction:column;min-width:70px}
+  .dg-tstats b{font-size:20px;line-height:1.1}
+  .dg-tstats span{font-size:12px;color:var(--muted)}
+  .dg-frag{display:inline-block;background:#f3f7f1;border:1px solid #cfe3cb;border-radius:5px;padding:1px 5px;font-size:11.5px;margin:1px 2px;word-break:break-all}
+  .dg-tlegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .dg-tlegend i{width:16px;height:3px;display:inline-block;border-radius:2px;margin-right:6px;vertical-align:middle}
+  @media (prefers-reduced-motion: reduce){.dg-graph .tl{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="InteractiveRxn home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l5-3 5 3v6l-5 3-5-3z" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><path d="M16 13h7m-3-3 3 3-3 3" fill="none" stroke="#2a5db0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      InteractiveRxn
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="index.html#draw">Draw</a><a href="index.html#mechanism">Mechanism</a><a href="index.html#networks">Networks</a><a href="reactions.html">Reactions</a><a href="explore.html">Explore</a><a href="reactor.html">Reactor</a><a href="degradation.html" aria-current="true">Degradation</a><a href="benchmark.html">Benchmark</a><a href="data.html">Data</a><a href="index.html#run">Run it</a><a href="index.html#writing">Writing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px;padding-bottom:60px">
+  <p class="eyebrow">Fragmentation · thermochemistry</p>
+  <h1 style="font-size:clamp(30px,4vw,46px)">How a molecule comes apart</h1>
+  <p class="lede" style="max-width:860px">Four ways of proposing where a molecule breaks — BRICS, RECAP, a short list of degradation rules, and single steps of published retrosynthesis routes — applied to drugs, pesticides, polymer and biomass models and fuels. Every proposed cut is written as a balanced reaction and handed to every thermochemistry model that can cover its species. The point is not one number per reaction: it is which model can say anything at all, and whether the enumerators find the degradation that actually happens.</p>
+
+  <div class="dg-ctl" role="group" aria-label="Filters">
+    <label>Molecule <select id="dg-mol"></select></label>
+    <label>Class <select id="dg-class"><option value="">all</option></select></label>
+    <label>Cut from
+      <select id="dg-method"><option value="">all methods</option><option value="brics">BRICS</option><option value="recap">RECAP</option><option value="rule">degradation rule</option><option value="retro">retrosynthesis step</option></select></label>
+    <label>Reading
+      <select id="dg-mode"><option value="">all</option><option value="hydrolysis">hydrolysis</option><option value="hydrogenolysis">hydrogenolysis</option><option value="homolysis">homolysis (BDE)</option><option value="rule">rule</option><option value="retro">retro step</option></select></label>
+    <label><input type="checkbox" id="dg-known"> only the known route</label>
+    <label><input type="checkbox" id="dg-scored" checked> only reactions a model can score</label>
+    <span class="row"><span class="small">Drawing style</span><span class="seg" id="dg-style" role="group" aria-label="Drawing style"><button type="button" data-t="acs1996" aria-pressed="true">ACS-like</button><button type="button" data-t="acs1996_bw" aria-pressed="false">ACS-like (B&amp;W)</button><button type="button" data-t="chemdraw_classic" aria-pressed="false">ChemDraw Classic</button><button type="button" data-t="wireframe" aria-pressed="false">Wireframe</button><button type="button" data-t="presentation" aria-pressed="false">Presentation</button></span></span>
+  </div>
+
+  <div class="dg-top">
+    <div class="dg-card" id="dg-molcard"></div>
+    <div>
+      <p class="small" id="dg-count" style="margin:0 0 6px"></p>
+      <div class="dg-wrap"><table class="dg" id="dg-table"></table></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="chip" id="dg-csv">Download table (CSV)</button></div>
+    </div>
+  </div>
+
+  <section class="dg-tree" id="dg-tree" aria-label="Full breakdown tree">
+    <h2 style="margin:0">The full breakdown, cut by cut</h2>
+    <p class="small" style="color:var(--muted);max-width:900px;margin:6px 0 0">Every method is run to the end: each fragment is cut again, by every rule or bond the method allows, until nothing is left to cut. Identical fragments are one node. Click a fragment to open or close its cuts, click a cut to see the reaction and every model’s ΔH; Play rebuilds the breakdown level by level.</p>
+    <div class="dg-tctl">
+      <span class="seg" id="dg-tmethod" role="group" aria-label="Method"><button type="button" data-m="brics" aria-pressed="true">BRICS</button><button type="button" data-m="recap" aria-pressed="false">RECAP</button><button type="button" data-m="rule" aria-pressed="false">Rules</button><button type="button" data-m="retro" aria-pressed="false">Retro routes</button></span>
+      <label class="small">ΔH from <select id="dg-tmodel"><option value="cons">consensus (median)</option><option value="ga">group additivity</option><option value="alf">ALFABET (BDE cycle)</option><option value="tcit">TCIT</option><option value="rmg">RMG libraries</option></select></label>
+      <label class="small"><input type="checkbox" id="dg-tpath" checked> easiest complete breakdown only</label>
+      <button type="button" class="chip" id="dg-tplay">▶ Play</button>
+      <button type="button" class="chip" id="dg-texpand">Expand all</button>
+      <button type="button" class="chip" id="dg-tcollapse">Collapse</button>
+    </div>
+    <div class="dg-graph" id="dg-graph"></div>
+    <div class="dg-tlegend"><span><i style="background:#1f8a4c"></i>ΔH below −20 kJ/mol</span><span><i style="background:#b7791f"></i>−20 to +20</span><span><i style="background:#c2372b"></i>above +20</span><span><i style="background:#c9c9c4"></i>alternative cut (not on the easiest breakdown)</span><span>green tile = terminal fragment · ● = the documented route</span></div>
+    <div id="dg-tsum"></div>
+  </section>
+
+  <section class="dg-rxn" id="dg-rxn" hidden aria-label="Selected reaction"></section>
+
+  <section style="margin-top:34px">
+    <h2>What each model could do</h2>
+    <p class="small" style="color:var(--muted);max-width:860px">Coverage is the first result, not a footnote. A lookup table only knows the species it was built from, so it cannot score a reaction of a drug-sized molecule at all. Group additivity composes a value for anything whose groups it defines, and fails on most radicals. A bond-dissociation model covers every bond of every C/H/N/O molecule, and reaches the closed-shell reactions through a thermochemical cycle.</p>
+    <div class="dg-stats" id="dg-stats"></div>
+  </section>
+
+  <section style="margin-top:30px">
+    <h2>Did the enumerators find the real route?</h2>
+    <p class="small" style="color:var(--muted);max-width:860px">For the molecules whose main degradation route is unambiguous, the literature products are written down in <code>site/build_degradation.py</code> and a cut is marked <span class="known">known</span> when its products are exactly that set.</p>
+    <div id="dg-known-table"></div>
+  </section>
+
+  <section style="margin-top:30px">
+    <h2>Every tree at a glance</h2>
+    <p class="small" style="color:var(--muted);max-width:860px">One row per molecule and method. The order spread is the largest difference in total ΔH (kJ/mol) between complete breakdowns that end in the same fragments: 0 for a state function such as group additivity, and a measure of internal inconsistency for a bond-dissociation cycle. Click a row to open that tree.</p>
+    <p class="small" id="dg-known-trees" style="max-width:860px"></p>
+    <div class="dg-wrap" style="max-height:520px"><table class="dg" id="dg-trees-table"></table></div>
+  </section>
+
+  <section style="margin-top:30px">
+    <h2>Method notes</h2>
+    <ul class="tight small" id="dg-notes" style="max-width:860px"></ul>
+  </section>
+<!-- irxn:related -->
+<section class="wrap related-writing" aria-label="Related writing">
+  <h2>Related writing</h2>
+  <p class="small">From the series <a href="https://saimahitvaddadi.github.io/blog/">“Reaction data, honestly”</a>, where the results on this page are written up.</p>
+  <ol class="posts"><li><span class="pn">11</span><a href="https://saimahitvaddadi.github.io/blog/open-data-landscape/">Bond dissociation, A-factors and selectivity: the open data landscape</a></li></ol>
+</section>
+<!-- /irxn:related -->
+</main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>InteractiveRxn · by Sai Mahit Vaddadi · structures and arrows drawn with Octet-Draw (Apache-2.0) and RDKit (BSD-3) · <a href="index.html#credits">credits and licences</a></span><span>BRICS: Degen 2008 · RECAP: Lewell 1998 · pgradd · TCIT · RMG-database · ALFABET</span></div></footer>
+<script type="module" src="js/degradation.js"></script>
+</body>
+</html>

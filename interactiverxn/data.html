@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data: the reaction-data collection — InteractiveRxn</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data: the reaction-data collection — InteractiveRxn">
+<meta property="og:description" content="The reaction-data collection: thermochemistry, kinetics, yield and selectivity datasets in three licence tiers, with Hugging Face folders and Spaces.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The reaction-data collection: thermochemistry, kinetics, yield and selectivity datasets in three licence tiers, with Hugging Face folders and Spaces.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Cpath d=%27M5 9l5-3 5 3v6l-5 3-5-3z%27 fill=%27none%27 stroke=%27%231a1a1a%27 stroke-width=%271.8%27/%3E%3Cpath d=%27M16 13h7m-3-3 3 3-3 3%27 fill=%27none%27 stroke=%27%232a5db0%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .dt-sec{padding:30px 0;border-top:1px solid var(--border)}
+  .dt-sec h2{margin:0 0 6px}
+  .dt-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  @media (max-width:860px){.dt-tiers{grid-template-columns:1fr}}
+  .dt-tier{border:1px solid var(--border);border-radius:10px;background:#fff;padding:14px}
+  .dt-tier h3{margin:0 0 4px;font-size:16px}
+  .dt-tier .n{font:700 28px var(--mono)}
+  .dt-tier p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .t1{border-top:4px solid #1f8a4c}.t2{border-top:4px solid #e0b12a}.t3{border-top:4px solid #c2372b}
+  .dt-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0}
+  .dt-ctl label{font-size:13px;display:inline-flex;gap:6px;align-items:center}
+  .dt-ctl input[type=search],.dt-ctl select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #d6d6d2;border-radius:6px;background:#fff}
+  .dt-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px;background:#fff;max-height:640px}
+  table.dt{border-collapse:collapse;width:100%;font-size:13px}
+  table.dt th{position:sticky;top:0;background:#fafaf8;text-align:left;padding:6px 8px;border-bottom:1px solid #ddd;cursor:pointer;white-space:nowrap}
+  table.dt th[aria-sort=ascending]::after{content:" ↑"}table.dt th[aria-sort=descending]::after{content:" ↓"}
+  table.dt td{padding:6px 8px;border-bottom:1px solid #f0f0ee;vertical-align:top}
+  .pill{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .p1{background:#e3f4ea;color:#17683a}.p2{background:#fbf1d6;color:#8a6400}.p3{background:#f9e0dd;color:#962a20}
+  .built{color:#1f8a4c;font-weight:600}.script{color:#8a6400}
+  .dt-note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:10px 12px;font-size:13.5px;max-width:900px}
+  .dt-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 2px}
+  .mono{font-family:var(--mono);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="InteractiveRxn home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l5-3 5 3v6l-5 3-5-3z" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><path d="M16 13h7m-3-3 3 3-3 3" fill="none" stroke="#2a5db0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      InteractiveRxn
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="index.html#draw">Draw</a><a href="index.html#mechanism">Mechanism</a><a href="index.html#networks">Networks</a><a href="reactions.html">Reactions</a><a href="explore.html">Explore</a><a href="reactor.html">Reactor</a><a href="degradation.html">Degradation</a><a href="benchmark.html">Benchmark</a><a href="data.html" aria-current="true">Data</a><a href="index.html#run">Run it</a><a href="index.html#writing">Writing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px;padding-bottom:40px">
+  <p class="eyebrow">Data · thermochemistry, kinetics, yield, selectivity</p>
+  <h1 style="font-size:clamp(30px,4vw,46px)">The reaction-data collection</h1>
+  <p class="lede" style="max-width:860px">Every dataset this site draws on, prepared as Hugging Face dataset repos: tidy Parquet, a card with the licence and citation, and the script that rebuilds it from the original files. Three tiers decide where each one can go. The table is read straight from <code>hf_datasets/README.md</code> and each folder's card, so it matches what is in the repository.</p>
+  <div class="dt-note" id="dt-note"></div>
+
+  <section class="dt-sec">
+    <h2>Three tiers</h2>
+    <div class="dt-tiers" id="dt-tiers"></div>
+  </section>
+
+  <section class="dt-sec">
+    <h2>Every folder</h2>
+    <div class="dt-ctl">
+      <label>Search <input type="search" id="dt-q" placeholder="name, licence, what…" size="24"></label>
+      <label>Tier <select id="dt-tier"><option value="">all</option><option value="1">1 · public</option><option value="2">2 · gated</option><option value="3">3 · private dev-only</option></select></label>
+      <label>Status <select id="dt-built"><option value="">all</option><option value="built">built here</option><option value="script">script only</option></select></label>
+      <span class="small" id="dt-count" style="color:var(--muted)"></span>
+    </div>
+    <div class="dt-wrap"><table class="dt" id="dt-table"></table></div>
+    <p class="small" style="color:var(--muted)">"Built here" means the Parquet is in the folder; "script" means the source sits on Zenodo, figshare or another host this build could not reach, so the folder holds the card and <code>convert.py</code> to run after downloading. Nothing is uploaded yet: upload commands are in <code>hf_datasets/README.md</code>.</p>
+  </section>
+
+  <section class="dt-sec">
+    <h2>Models you can call: free inference Spaces</h2>
+    <div class="dt-wrap"><table class="dt" id="sp-table"></table></div>
+    <p class="small" style="color:var(--muted)" id="sp-models"></p>
+  </section>
+
+  <section class="dt-sec">
+    <h2>Beyond thermo and kinetics: the property survey</h2>
+    <p class="sub">A-factors, barriers, bond dissociation and radicals, yield, selectivity, enzymes, atmospheric and catalysis data, with licences read from the source where it could be read. Full write-up: <a id="sv-doc" href="#">the survey doc</a>.</p>
+    <div id="sv-bars"></div>
+    <div class="dt-ctl">
+      <label>Search <input type="search" id="sv-q" placeholder="dataset, property, licence…" size="24"></label>
+      <label>Class <select id="sv-class"><option value="">all</option></select></label>
+      <span class="small" id="sv-count" style="color:var(--muted)"></span>
+    </div>
+    <div class="dt-wrap"><table class="dt" id="sv-table"></table></div>
+  </section>
+<!-- irxn:related -->
+<section class="wrap related-writing" aria-label="Related writing">
+  <h2>Related writing</h2>
+  <p class="small">From the series <a href="https://saimahitvaddadi.github.io/blog/">“Reaction data, honestly”</a>, where the results on this page are written up.</p>
+  <ol class="posts"><li><span class="pn">1</span><a href="https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/">Same reaction, different numbers</a></li><li><span class="pn">10</span><a href="https://saimahitvaddadi.github.io/blog/who-owns-reaction-data/">Who owns reaction data? Licences across the thermo and kinetics datasets</a></li><li><span class="pn">11</span><a href="https://saimahitvaddadi.github.io/blog/open-data-landscape/">Bond dissociation, A-factors and selectivity: the open data landscape</a></li><li><span class="pn">12</span><a href="https://saimahitvaddadi.github.io/blog/reaction-datasets-are-islands/">Reaction datasets are islands</a></li><li><span class="pn">21</span><a href="https://saimahitvaddadi.github.io/blog/rgd1-style-cards-for-every-dataset/">RGD1-style cards for every reaction dataset</a></li><li><span class="pn">23</span><a href="https://saimahitvaddadi.github.io/blog/datasets-are-a-handful-of-centres/">Most reaction datasets are a handful of reaction centres</a></li></ol>
+</section>
+<!-- /irxn:related -->
+</main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>InteractiveRxn · by Sai Mahit Vaddadi</span><span>Each dataset belongs to its authors; cite them as their cards say.</span></div></footer>
+<script type="module" src="js/data.js"></script>
+</body>
+</html>

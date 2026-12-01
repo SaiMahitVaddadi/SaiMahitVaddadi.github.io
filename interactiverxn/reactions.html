@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2,100 benchmark reactions — InteractiveRxn</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 2,100 benchmark reactions — InteractiveRxn">
+<meta property="og:description" content="All 2,100 benchmark reactions on maps of reaction space, with arrows, reaction centres and every mapper’s answer side by side.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="All 2,100 benchmark reactions on maps of reaction space, with arrows, reaction centres and every mapper’s answer side by side.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Cpath d=%27M5 9l5-3 5 3v6l-5 3-5-3z%27 fill=%27none%27 stroke=%27%231a1a1a%27 stroke-width=%271.8%27/%3E%3Cpath d=%27M16 13h7m-3-3 3 3-3 3%27 fill=%27none%27 stroke=%27%232a5db0%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .rx-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:980px){.rx-top{grid-template-columns:1fr}}
+  .rx-map{position:relative;border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff;overflow:hidden}
+  .rx-map canvas{display:block;width:100%;height:520px;cursor:crosshair;touch-action:none}
+  .rx-tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:12px;padding:4px 7px;border-radius:5px;white-space:nowrap;transform:translate(10px,-24px)}
+  .rx-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin:8px 0 0}
+  .rx-key span{display:inline-flex;align-items:center;gap:6px}
+  .rx-key i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .rx-detail{border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff;padding:16px;min-height:520px}
+  .rx-detail .pic{overflow:auto;border-radius:8px;background:#fff}
+  .rx-detail table{border-collapse:collapse;font-size:13px;margin-top:8px}
+  .rx-detail td,.rx-detail th{padding:3px 8px;border-bottom:1px solid #eee;text-align:left}
+  .mono-wrap{font-family:var(--mono);font-size:12px;word-break:break-all;background:#f6f6f4;padding:6px 8px;border-radius:6px;margin:4px 0 10px}
+  .rx-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0}
+  .rx-ctl label{font-size:13px;display:inline-flex;gap:6px;align-items:center}
+  .rx-ctl select,.rx-ctl input[type=search]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #d6d6d2;border-radius:6px;background:#fff}
+  table.rx{border-collapse:collapse;width:100%;font-size:13px}
+  table.rx th{position:sticky;top:0;background:#fafaf8;text-align:left;padding:6px 8px;border-bottom:1px solid #ddd;cursor:pointer;white-space:nowrap;font-weight:600}
+  table.rx th[aria-sort]::after{content:" ↕";color:#bbb}
+  table.rx th[aria-sort=ascending]::after{content:" ↑";color:#333}
+  table.rx th[aria-sort=descending]::after{content:" ↓";color:#333}
+  table.rx td{padding:5px 8px;border-bottom:1px solid #f0f0ee;white-space:nowrap}
+  table.rx tr{cursor:pointer}
+  table.rx tr:hover td{background:#f6f8fd}
+  table.rx tr.sel td{background:#e8eefb}
+  .rx-tablewrap{max-height:620px;overflow:auto;border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff}
+  .y{color:#1f8a4c;font-weight:700}.n{color:#c2372b;font-weight:700}.na{color:#bbb}
+  .rx-viewer{margin-top:22px;border:1px solid var(--line,#e2e2df);border-radius:10px;background:#fff;padding:18px}
+  .rx-viewer .canvas{overflow:auto;border-radius:8px;min-height:200px;margin-top:12px}
+  .rx-viewer .canvas svg{max-width:none}
+  .rx-viewer .chip{font-size:12.5px;padding:6px 10px;min-height:32px}
+  .rx-viewer .seg button{padding:6px 12px;min-height:32px;font-size:12.5px}
+  .rx-viewer .ok{color:#1f8a4c;font-weight:700}.rx-viewer .bad{color:#c2372b;font-weight:700}
+  .rx-viewer .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+  .rx-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+  @media (max-width:820px){.rx-two{grid-template-columns:1fr}}
+  .rx-shell{overflow:auto}
+  #rx-compare td.sel{background:#dfe8fb;box-shadow:inset 0 0 0 1px #2a5db0}
+  .rxsmi{max-width:280px;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:11.5px;color:#555}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="InteractiveRxn home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l5-3 5 3v6l-5 3-5-3z" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><path d="M16 13h7m-3-3 3 3-3 3" fill="none" stroke="#2a5db0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      InteractiveRxn
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="index.html#draw">Draw</a><a href="index.html#mechanism">Mechanism</a><a href="index.html#networks">Networks</a><a href="reactions.html" aria-current="true">Reactions</a><a href="explore.html">Explore</a><a href="reactor.html">Reactor</a><a href="degradation.html">Degradation</a><a href="benchmark.html">Benchmark</a><a href="data.html">Data</a><a href="index.html#run">Run it</a><a href="index.html#writing">Writing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px;padding-bottom:60px">
+  <p class="eyebrow">Benchmark data · 2,100 reactions</p>
+  <h1 style="font-size:clamp(30px,4vw,46px)">Every reaction in the benchmark</h1>
+  <p class="lede" style="max-width:820px">The 2,100 reactions with known atom maps that the <a href="benchmark.html">lesson</a> grades the mappers on: 1,200 RGD1 and 400 RDB7 elementary steps, and 500 expert-mapped literature reactions (Jaworski et al.’s golden set). The map places similar reactions close together. Pick a measure and a colouring, click a point or a row, and see the reaction drawn with its curved arrows, what changed, its reaction centre, and each mapper’s own map beside the gold one.</p>
+
+  <div class="rx-ctl" role="group" aria-label="Filters and colouring">
+    <label>Search <input type="search" id="rx-q" placeholder="id or SMILES fragment" size="22"></label>
+    <label><input type="checkbox" data-set="rgd1" checked> RGD1</label>
+    <label><input type="checkbox" data-set="rdb7" checked> RDB7</label>
+    <label><input type="checkbox" data-set="indist" checked> Literature</label>
+    <label>Bonds changed <select id="rx-bf"><option value="">any</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option></select></label>
+    <label>Measure <select id="rx-m"><option value="0">exact map, all atoms with H</option><option value="1">exact map, heavy atoms</option><option value="2">reaction centre</option></select></label>
+    <label>Fingerprint <select id="rx-fp" title="How reactions are described before projecting"><option value="drfp">DRFP</option></select></label>
+    <label>Projection <select id="rx-proj" title="How the fingerprint space is flattened to 2D"><option value="umap">UMAP</option></select></label>
+    <label>Colour by <select id="rx-c"><option value="set">dataset</option><option value="bf">bonds changed</option><option value="nright">how many mappers are right</option></select></label>
+  </div>
+
+  <div class="rx-top">
+    <div>
+      <div class="rx-map"><canvas id="rx-map" role="img" aria-label="Map of the 2,100 reactions; click a point to open it"></canvas><div class="rx-tip" id="rx-tip" hidden></div></div>
+      <div class="rx-key" id="rx-key"></div>
+      <p class="small" style="color:var(--muted);margin:6px 0 0">Scroll to zoom, drag to pan, double-click to reset. <span id="rx-method"></span></p>
+      <p class="small" id="rx-mapscore" style="margin:6px 0 0"></p>
+      <details style="margin-top:6px"><summary class="small">Compare all maps</summary><p class="small" style="color:var(--muted);margin:6px 0">How well each fingerprint × projection keeps every reaction’s 10 nearest neighbours (fingerprint space vs map); bold = best. Click a cell to show that map. A high score means the map is faithful to that fingerprint, not that the fingerprint itself groups chemistry well.</p><div id="rx-compare" style="overflow:auto"></div></details>
+    </div>
+    <div class="rx-detail" id="rx-detail"><p class="small" style="color:var(--muted)">Click a point on the map or a row in the table.</p></div>
+  </div>
+
+  <section class="rx-viewer" id="rx-viewer" hidden aria-label="Reaction viewer">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px">
+      <div style="min-width:0"><h2 id="rv-title" style="margin:0;font-size:1.17em"></h2><p class="small" id="rv-sub" style="margin:2px 0 0;color:var(--muted)"></p></div>
+      <div class="seg" id="rv-view" role="group" aria-label="View">
+        <button type="button" data-view="arrows" aria-pressed="true">Arrows</button>
+        <button type="button" data-view="changes" aria-pressed="false">What changed</button>
+        <button type="button" data-view="plain" aria-pressed="false">Plain</button>
+        <button type="button" data-view="animate" aria-pressed="false">Animate</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px"><span class="lbl">Atom map from</span><div class="row" id="rv-src" role="group" aria-label="Atom map source" style="flex-wrap:wrap;gap:6px"></div></div>
+    <div class="canvas" id="rv-canvas" aria-live="polite"></div>
+    <div class="row" id="rv-animctl" hidden style="margin-top:10px">
+      <button type="button" class="chip" id="rv-play" aria-pressed="false">Play</button>
+      <input type="range" id="rv-t" min="0" max="100" value="0" aria-label="Reaction progress" style="flex:1">
+      <span class="small" id="rv-tlabel" style="min-width:170px">reactants</span>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:10px">
+      <span class="row" style="gap:16px;flex-wrap:wrap"><label class="check"><input type="checkbox" id="rv-maps" checked> Show atom-map numbers</label><label class="check"><input type="checkbox" id="rv-elec"> Show every lone pair</label><label class="check"><input type="checkbox" id="rv-wrong" checked> Mark atoms the mapper pairs wrongly</label></span>
+      <span class="row"><span class="small">Drawing style</span><span class="seg" id="rv-style" role="group" aria-label="Drawing style"><button type="button" data-t="acs1996" aria-pressed="true">ACS-like</button><button type="button" data-t="acs1996_bw" aria-pressed="false">ACS-like (B&amp;W)</button><button type="button" data-t="chemdraw_classic" aria-pressed="false">ChemDraw Classic</button><button type="button" data-t="wireframe" aria-pressed="false">Wireframe</button><button type="button" data-t="presentation" aria-pressed="false">Presentation</button></span></span>
+    </div>
+    <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button type="button" class="chip" id="rv-copy">Copy SVG</button><button type="button" class="chip" id="rv-cdxml" hidden>Copy CDXML</button><button type="button" class="chip" id="rv-rxn">Download MDL RXN</button><button type="button" class="chip" id="rv-smi">Copy mapped SMILES</button></div>
+    <p class="status" id="rv-status" aria-live="polite"></p>
+    <p class="mono small" id="rv-smiles" style="word-break:break-all;color:var(--muted);margin:4px 0"></p>
+    <div class="rx-two">
+      <div><h4 style="margin:0 0 6px">Changes</h4><ul class="mx-changes" id="rv-changes"></ul></div>
+      <div><h4 style="margin:0 0 6px">Read this with</h4><ul class="tight small" id="rv-notes"></ul></div>
+    </div>
+    <div id="rv-shell"></div>
+    <p class="small" id="rv-engine" style="color:var(--muted)"></p>
+  </section>
+
+  <div class="row" style="justify-content:space-between;margin:22px 0 8px">
+    <p class="small" id="rx-count" style="margin:0"></p>
+    <div class="row"><button type="button" class="chip" id="rx-csv">Download table (CSV)</button></div>
+  </div>
+  <div class="rx-tablewrap" tabindex="0" role="region" aria-label="All reactions table"><table class="rx" id="rx-table"></table></div>
+  <div style="margin-top:10px"><button type="button" class="chip" id="rx-more" hidden>Show 200 more</button></div>
+  <p class="small" style="color:var(--muted);margin-top:14px">Each mapper was given the reaction without its map; ✓ means its map matches the gold map under the chosen measure, ✗ that it does not, – that the measure is not defined there (the literature gold does not label hydrogens; 155 golds have no reaction centre). Formats: RInChI-style strings are assembled from standard InChIs; SMIRKS templates are the reaction centre plus one bond, checked by re-applying them. Maps: six reaction fingerprints (DRFP; RDKit difference and structural fingerprints; Morgan difference; reaction-centre Morgan and CGR-Morgan, which use the gold map) each projected with UMAP, t-SNE (openTSNE) and FloDR (a normalising-flow method; fast mode on 50 principal components); “kept” is the share of each reaction’s 10 nearest neighbours in fingerprint space that stay among its 10 nearest on the map, “trust” is scikit-learn trustworthiness (k = 10); <code>examples/atom_mapping_gold/embed_2100.py</code>. Data: <code>results/mapping_three_ways.json</code>, <code>site/build_reactions.py</code>.</p>
+<!-- irxn:related -->
+<section class="wrap related-writing" aria-label="Related writing">
+  <h2>Related writing</h2>
+  <p class="small">From the series <a href="https://saimahitvaddadi.github.io/blog/">“Reaction data, honestly”</a>, where the results on this page are written up.</p>
+  <ol class="posts"><li><span class="pn">2</span><a href="https://saimahitvaddadi.github.io/blog/eight-atom-mappers/">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></li><li><span class="pn">3</span><a href="https://saimahitvaddadi.github.io/blog/mapper-agreement-beats-confidence/">Two mappers agreeing beats any single mapper&#x27;s confidence</a></li><li><span class="pn">5</span><a href="https://saimahitvaddadi.github.io/blog/right-looking-maps-wrong-arrows/">A right-looking map can push electrons the wrong way</a></li><li><span class="pn">9</span><a href="https://saimahitvaddadi.github.io/blog/which-map-keeps-its-neighbours/">Which map of reaction space keeps its neighbours?</a></li><li><span class="pn">12</span><a href="https://saimahitvaddadi.github.io/blog/reaction-datasets-are-islands/">Reaction datasets are islands</a></li><li><span class="pn">13</span><a href="https://saimahitvaddadi.github.io/blog/count-the-hydrogens/">Count the hydrogens</a></li><li><span class="pn">14</span><a href="https://saimahitvaddadi.github.io/blog/barrier-trends-survive-the-level-of-theory/">Barrier trends survive the level of theory; the offset doesn&#x27;t</a></li><li><span class="pn">17</span><a href="https://saimahitvaddadi.github.io/blog/one-edit-away-reaction-cliffs/">One edit away: reaction cliffs and what fingerprints see</a></li><li><span class="pn">18</span><a href="https://saimahitvaddadi.github.io/blog/can-your-fingerprint-tell-reactions-apart/">Can your reaction fingerprint tell two reactions apart?</a></li><li><span class="pn">19</span><a href="https://saimahitvaddadi.github.io/blog/a-butina-cutoff-is-not-a-dial/">A Butina cutoff is not a dial</a></li><li><span class="pn">20</span><a href="https://saimahitvaddadi.github.io/blog/which-reaction-split-is-hard/">Your split is less hard than you think</a></li><li><span class="pn">21</span><a href="https://saimahitvaddadi.github.io/blog/rgd1-style-cards-for-every-dataset/">RGD1-style cards for every reaction dataset</a></li><li><span class="pn">23</span><a href="https://saimahitvaddadi.github.io/blog/datasets-are-a-handful-of-centres/">Most reaction datasets are a handful of reaction centres</a></li></ol>
+</section>
+<!-- /irxn:related -->
+</main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>InteractiveRxn · by Sai Mahit Vaddadi · structures and arrows drawn with Octet-Draw (Apache-2.0) and RDKit (BSD-3) · <a href="index.html#credits">credits and licences</a></span><span>Gold sets: RGD1 (Zhao et al. 2023), RDB7 (Spiekermann et al. 2022), Jaworski et al. (2019)</span></div></footer>
+<script type="module" src="js/reactions.js"></script>
+</body>
+</html>

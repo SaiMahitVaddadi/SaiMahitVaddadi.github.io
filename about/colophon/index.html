@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this site is built — Mahit Vaddadi</title>
+<meta name="description" content="This site is the first project built with Morphogen, a site generator I’m developing. Nothing here came from a template: the colors, type, figures and glyphs are computed, and the ">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="How this site is built — Mahit Vaddadi">
+<meta property="og:description" content="This site is the first project built with Morphogen, a site generator I’m developing. Nothing here came from a template: the colors, type, figures and glyphs are computed, and the ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/about/colophon/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+body{background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div id="main-content"></div>
+
+<div id="dc-root" data-props='{}'><!--dc:pre--><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"></path></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../../blog/index.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>About · Colophon</p>
+    <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 760px">How this site is built, and why it looks like no one else’s</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 640px">This site is the first project built with Morphogen, a site generator I’m developing. Nothing here came from a template: the colors, type, figures and glyphs are computed, and the build refuses to ship if a page fails a check.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 40px 48px; margin-top: 56px">
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">01 · COLOR</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Solved, not picked</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">One design genome stores color as OKLCH hue and chroma. A solver adjusts lightness until every text color reaches 4.5:1 on both background and surface, in both themes, and graphics reach 3:1.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">02 · FIGURES</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Computed at build time</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Fig. 1 on the home page is the Müller–Brown surface, contoured with marching squares, with its minimum-energy path found by Newton’s method and steepest descent. Project glyphs are skeletal formulas seeded from each project’s name.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">03 · TYPE</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Made for scientific reading</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Bricolage Grotesque for headings, STIX Two Text for reading (designed for scientific publishing) and IBM Plex Mono for labels. Self-hosted, Latin subsets only, 127 KB in total.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">04 · GATES</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Nothing ships until it passes</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Every page is rendered at 360, 768, 1280 and 1920 px and checked with Lighthouse and axe. Any overflow, contrast failure or serious accessibility issue fails the build.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">05 · CLAIMS</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Every fact has a source</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Titles, dates, papers and links come from the same data files as the CV, so pages can’t disagree. The build also fails if a page links to the wrong GitHub account or carries a placeholder.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">06 · PRIVACY</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">No third parties</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">No cookies, no analytics, no third-party scripts. Each page carries a hashed Content Security Policy, and the molecule drawing runs in a sandboxed worker.</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 72px">
+      <h2 style="margin: 0 0 18px; font: 720 30px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Before and after</h2>
+      <div style="overflow-x: auto; border: 1px solid #C5D5D5; border-radius: 6px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px">
+          <thead><tr style="background: #DFEDED; font: 500 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F; text-align: left">
+            <th style="padding: 12px 16px">CHECK</th><th style="padding: 12px 16px">OLD SITE</th><th style="padding: 12px 16px">THIS SITE</th></tr></thead>
+          <tbody>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Lighthouse, home (perf / a11y / BP / SEO)</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace">85 / 98 / 100 / 100</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; color: #007273">99 / 100 / 100 / 100</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Serious accessibility issues</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace">18</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; color: #007273">0</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Pages that overflow on a phone or tablet</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace">7</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; color: #007273">0</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Third-party scripts</td><td style="padding: 12px 16px">2, about 3 MB</td><td style="padding: 12px 16px; color: #007273">None</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Content Security Policy</td><td style="padding: 12px 16px">None</td><td style="padding: 12px 16px; color: #007273">Hashed, per page</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 12px 0 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Lighthouse mobile profile; accessibility from axe at four widths.</p>
+    </section>
+
+    <div style="margin-top: 64px; background: #122323; color: #E3F0F0; border-radius: 10px; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between">
+      <div style="max-width: 640px">
+        <h2 style="margin: 0 0 8px; font: 720 28px/1.15 'Bricolage Grotesque', sans-serif">Read the full case study on Morphogen</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9DADA">What the automated checks caught, what only my own records could catch, and what changed in Morphogen because of it.</p>
+      </div>
+      <a href="index.html" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 13px 20px">Morphogen case study →</a>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../../blog/index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="index.html">Morphogen</a><a href="../index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div><!--/dc:pre--></div>
+<template id="dc-tpl"><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../../blog/index.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>About · Colophon</p>
+    <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 760px">How this site is built, and why it looks like no one else’s</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 640px">This site is the first project built with Morphogen, a site generator I’m developing. Nothing here came from a template: the colors, type, figures and glyphs are computed, and the build refuses to ship if a page fails a check.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 40px 48px; margin-top: 56px">
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">01 · COLOR</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Solved, not picked</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">One design genome stores color as OKLCH hue and chroma. A solver adjusts lightness until every text color reaches 4.5:1 on both background and surface, in both themes, and graphics reach 3:1.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">02 · FIGURES</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Computed at build time</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Fig. 1 on the home page is the Müller–Brown surface, contoured with marching squares, with its minimum-energy path found by Newton’s method and steepest descent. Project glyphs are skeletal formulas seeded from each project’s name.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">03 · TYPE</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Made for scientific reading</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Bricolage Grotesque for headings, STIX Two Text for reading (designed for scientific publishing) and IBM Plex Mono for labels. Self-hosted, Latin subsets only, 127 KB in total.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">04 · GATES</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Nothing ships until it passes</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Every page is rendered at 360, 768, 1280 and 1920 px and checked with Lighthouse and axe. Any overflow, contrast failure or serious accessibility issue fails the build.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">05 · CLAIMS</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">Every fact has a source</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">Titles, dates, papers and links come from the same data files as the CV, so pages can’t disagree. The build also fails if a page links to the wrong GitHub account or carries a placeholder.</p>
+      </div>
+      <div style="border-top: 2px solid #122323; padding-top: 14px">
+        <p style="margin: 0; font: 500 12.5px 'IBM Plex Mono', monospace; color: #007273">06 · PRIVACY</p>
+        <h2 style="margin: 6px 0 8px; font: 700 23px 'Bricolage Grotesque', sans-serif">No third parties</h2>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55">No cookies, no analytics, no third-party scripts. Each page carries a hashed Content Security Policy, and the molecule drawing runs in a sandboxed worker.</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 72px">
+      <h2 style="margin: 0 0 18px; font: 720 30px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Before and after</h2>
+      <div style="overflow-x: auto; border: 1px solid #C5D5D5; border-radius: 6px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px">
+          <thead><tr style="background: #DFEDED; font: 500 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F; text-align: left">
+            <th style="padding: 12px 16px">CHECK</th><th style="padding: 12px 16px">OLD SITE</th><th style="padding: 12px 16px">THIS SITE</th></tr></thead>
+          <tbody>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Lighthouse, home (perf / a11y / BP / SEO)</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace">85 / 98 / 100 / 100</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; color: #007273">99 / 100 / 100 / 100</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Serious accessibility issues</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace">18</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; color: #007273">0</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Pages that overflow on a phone or tablet</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace">7</td><td style="padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; color: #007273">0</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Third-party scripts</td><td style="padding: 12px 16px">2, about 3 MB</td><td style="padding: 12px 16px; color: #007273">None</td></tr>
+            <tr style="border-top: 1px solid #C5D5D5"><td style="padding: 12px 16px">Content Security Policy</td><td style="padding: 12px 16px">None</td><td style="padding: 12px 16px; color: #007273">Hashed, per page</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 12px 0 0; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Lighthouse mobile profile; accessibility from axe at four widths.</p>
+    </section>
+
+    <div style="margin-top: 64px; background: #122323; color: #E3F0F0; border-radius: 10px; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between">
+      <div style="max-width: 640px">
+        <h2 style="margin: 0 0 8px; font: 720 28px/1.15 'Bricolage Grotesque', sans-serif">Read the full case study on Morphogen</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9DADA">What the automated checks caught, what only my own records could catch, and what changed in Morphogen because of it.</p>
+      </div>
+      <a href="index.html" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 13px 20px">Morphogen case study →</a>
+    </div>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../../blog/index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="index.html">Morphogen</a><a href="../index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div></template>
+
+<script src="../../assets/dc.js"></script>
+<script src="../../assets/dc/Colophon--about-colophon.js"></script>
+</body>
+</html>

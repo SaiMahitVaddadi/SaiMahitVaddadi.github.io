@@ -1,0 +1,1 @@
+{"type":"bars","orient":"h","title":"Tight budget, no constraint: mean best CO yield after 20 simulations (3 seeds)","cats":["Bayesian opt.","random search","Nelder–Mead"],"series":[{"label":"mean best CO yield","colors":["#b33a1a","#6b6660","#2980b9"],"vals":[0.944,0.762,0.768]}],"x":{"label":"mean best CO yield after 20 simulations","min":0,"max":1},"fmt":"{v}"}

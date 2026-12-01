@@ -1,0 +1,116 @@
+{
+ "rows": [
+  {
+   "property": "Bond dissociation energies",
+   "source": "BDE-db2 (DFT)",
+   "records": 831871,
+   "kind": "computed",
+   "tier": "gated: no licence file"
+  },
+  {
+   "property": "Bond dissociation energies",
+   "source": "ALFABET BDE-db (DFT)",
+   "records": 290664,
+   "kind": "computed",
+   "tier": "licence of the record not readable here"
+  },
+  {
+   "property": "Bond dissociation energies",
+   "source": "BonDNet BDNCM (DFT)",
+   "records": 60000,
+   "kind": "computed",
+   "tier": "open licence"
+  },
+  {
+   "property": "Bond dissociation energies",
+   "source": "BDE-db2 external set (expt.)",
+   "records": 82,
+   "kind": "experimental",
+   "tier": "gated: no licence file"
+  },
+  {
+   "property": "Bond dissociation energies",
+   "source": "iBonD / Luo handbook (expt.)",
+   "records": null,
+   "kind": "experimental",
+   "tier": "not redistributable"
+  },
+  {
+   "property": "Full Arrhenius (A, n, Ea)",
+   "source": "RDB7 TST fits",
+   "records": 104,
+   "kind": "computed",
+   "tier": "open licence"
+  },
+  {
+   "property": "Full Arrhenius (A, n, Ea)",
+   "source": "Pieters & Grinberg Dana H-abstractions",
+   "records": 1800,
+   "kind": "computed",
+   "tier": "licence of the record not readable here"
+  },
+  {
+   "property": "Full Arrhenius (A, n, Ea)",
+   "source": "RMG training reactions",
+   "records": 9585,
+   "kind": "mixed",
+   "tier": "gated: no licence file"
+  },
+  {
+   "property": "Full Arrhenius (A, n, Ea)",
+   "source": "RMG NIST determinations (expt. + theory)",
+   "records": 2698,
+   "kind": "experimental",
+   "tier": "gated: no licence file"
+  },
+  {
+   "property": "Full Arrhenius (A, n, Ea)",
+   "source": "NIST Kinetics / IUPAC / JPL (expt.)",
+   "records": null,
+   "kind": "experimental",
+   "tier": "not redistributable"
+  },
+  {
+   "property": "Barrier heights",
+   "source": "RGD1-CHNO (DFT)",
+   "records": 176992,
+   "kind": "computed",
+   "tier": "open licence"
+  },
+  {
+   "property": "Enantioselectivity",
+   "source": "AHO (literature)",
+   "records": 12619,
+   "kind": "experimental",
+   "tier": "open licence"
+  },
+  {
+   "property": "Regioselectivity",
+   "source": "Late-stage borylation (lit. + HTE)",
+   "records": 652,
+   "kind": "experimental",
+   "tier": "open licence"
+  },
+  {
+   "property": "Regioselectivity",
+   "source": "Guan & Coley (Pistachio)",
+   "records": 23441,
+   "kind": "experimental",
+   "tier": "not redistributable"
+  },
+  {
+   "property": "Yield",
+   "source": "HTE plates (B–H, Suzuki, direct arylation)",
+   "records": 12087,
+   "kind": "experimental",
+   "tier": "open licence"
+  },
+  {
+   "property": "Enzyme kcat",
+   "source": "DLKcat (BRENDA/SABIO)",
+   "records": 17010,
+   "kind": "experimental",
+   "tier": "open licence"
+  }
+ ]
+}
