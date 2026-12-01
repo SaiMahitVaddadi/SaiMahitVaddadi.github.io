@@ -1,0 +1,121 @@
+{
+ "page": "About",
+ "route": "/about/",
+ "blocks": [
+  {
+   "key": "About.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: none\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "About.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>About"
+  },
+  {
+   "key": "About.003",
+   "where": "h1 · A chemical engineer who builds models chemists can trust",
+   "text": "A chemical engineer who builds models chemists can trust"
+  },
+  {
+   "key": "About.004",
+   "where": "h2 · Background",
+   "text": "Background"
+  },
+  {
+   "key": "About.005",
+   "where": "p · Background",
+   "text": "I started at the University of Delaware simulating metal-catalyst nanoparticles, then spent my PhD at Purdue asking whether graph neural networks could predict how reactions behave. That work produced <a href=\"Egat.dc.html\">EGAT</a> and a co-authored dataset, <a href=\"Rgd1.dc.html\">RGD1</a>."
+  },
+  {
+   "key": "About.006",
+   "where": "p · Background",
+   "text": "Since then I’ve built generative design pipelines at Blueprint Medicines, and today I’m an AI/ML engineer at Onebridge working with Eli Lilly on property prediction, antibodies, and the <a href=\"ModelGateway.dc.html\">platform</a> that serves those models to scientists and agents."
+  },
+  {
+   "key": "About.007",
+   "where": "h2 · How I work",
+   "text": "How I work"
+  },
+  {
+   "key": "About.008",
+   "where": "h3 · Representation",
+   "text": "Representation"
+  },
+  {
+   "key": "About.009",
+   "where": "p · Representation",
+   "text": "Get the chemistry into the model the right way first; architecture second."
+  },
+  {
+   "key": "About.010",
+   "where": "h3 · Reliability",
+   "text": "Reliability"
+  },
+  {
+   "key": "About.011",
+   "where": "p · Reliability",
+   "text": "Every prediction should say how far to trust it."
+  },
+  {
+   "key": "About.012",
+   "where": "h3 · Honest results",
+   "text": "Honest results"
+  },
+  {
+   "key": "About.013",
+   "where": "p · Honest results",
+   "text": "Report what didn’t work, with the splits and baselines that show it."
+  },
+  {
+   "key": "About.014",
+   "where": "h2 · This site",
+   "text": "This site"
+  },
+  {
+   "key": "About.015",
+   "where": "p · This site",
+   "text": "Colors solved for contrast, figures computed at build time, no cookies or third-party scripts, and a build that fails if a fact or link drifts."
+  },
+  {
+   "key": "About.016",
+   "where": "a · This site",
+   "text": "How this site is built →"
+  },
+  {
+   "key": "About.017",
+   "where": "h2 · Contact",
+   "text": "Contact"
+  },
+  {
+   "key": "About.018",
+   "where": "div · Contact",
+   "text": "\n        <a href=\"mailto:[email]\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 13px 20px\">Email [email]</a>\n        <a href=\"https://github.com/SaiMahitVaddadi\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #E3F0F0; color: #E3F0F0; text-decoration: none; border-radius: 999px; padding: 12px 19px\">GitHub · SaiMahitVaddadi</a>\n        <a href=\"https://www.linkedin.com/in/[handle]\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #E3F0F0; color: #E3F0F0; text-decoration: none; border-radius: 999px; padding: 12px 19px\">LinkedIn</a>\n      "
+  },
+  {
+   "key": "About.019",
+   "where": "p · Contact",
+   "text": "Only verified channels. Google Scholar appears once its profile ID is added."
+  },
+  {
+   "key": "About.020",
+   "where": "a · Contact",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "About.021",
+   "where": "p · Contact",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "About.022",
+   "where": "div · Contact",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "About.023",
+   "where": "div · Contact",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

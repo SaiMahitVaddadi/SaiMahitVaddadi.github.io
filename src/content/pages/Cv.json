@@ -1,0 +1,111 @@
+{
+ "page": "Cv",
+ "route": "/resume/",
+ "blocks": [
+  {
+   "key": "Cv.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: none\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "Cv.002",
+   "where": "h1 · Sai Mahit Vaddadi",
+   "text": "Sai Mahit Vaddadi"
+  },
+  {
+   "key": "Cv.003",
+   "where": "p · Sai Mahit Vaddadi",
+   "text": "AI/ML Engineer · PhD, Chemical Engineering, Purdue · Indianapolis"
+  },
+  {
+   "key": "Cv.004",
+   "where": "button · Sai Mahit Vaddadi",
+   "text": "Print or save as PDF"
+  },
+  {
+   "key": "Cv.005",
+   "where": "h2 · EXPERIENCE",
+   "text": "EXPERIENCE"
+  },
+  {
+   "key": "Cv.006",
+   "where": "h2 · EDUCATION",
+   "text": "EDUCATION"
+  },
+  {
+   "key": "Cv.007",
+   "where": "p · EDUCATION",
+   "text": "2021–2025"
+  },
+  {
+   "key": "Cv.008",
+   "where": "p · EDUCATION",
+   "text": "<b>PhD, Chemical Engineering</b>, Purdue University. Thesis: <a href=\"Papers.dc.html\"><i>Can Computers Be Good Chemists?</i></a>"
+  },
+  {
+   "key": "Cv.009",
+   "where": "p · EDUCATION",
+   "text": "[year]"
+  },
+  {
+   "key": "Cv.010",
+   "where": "p · EDUCATION",
+   "text": "<b>B.S.</b>, University of Delaware"
+  },
+  {
+   "key": "Cv.011",
+   "where": "h2 · PUBLICATIONS AND TALKS",
+   "text": "PUBLICATIONS AND TALKS"
+  },
+  {
+   "key": "Cv.012",
+   "where": "p · PUBLICATIONS AND TALKS",
+   "text": "Three papers (<i>J. Phys. Chem. A</i> 2024, first author; <i>Scientific Data</i> 2023; <i>Drug Discovery Today</i> 2026, Model Gateway), the PhD thesis, talks at APS 2025 and Pfizer Chemistry Connect 2024, and two second places at GIRS 2024. <a href=\"Papers.dc.html\">Full list with DOIs →</a>"
+  },
+  {
+   "key": "Cv.013",
+   "where": "h2 · SKILLS",
+   "text": "SKILLS"
+  },
+  {
+   "key": "Cv.014",
+   "where": "p · SKILLS",
+   "text": "<b>Modeling:</b> graph neural networks, protein and chemical language models, multi-task learning, conformal uncertainty, temporal and leakage-aware splits"
+  },
+  {
+   "key": "Cv.015",
+   "where": "p · SKILLS",
+   "text": "<b>Chemistry:</b> RDKit, reaction datasets, transition states, atom mapping, molecular dynamics (LAMMPS, ASE)"
+  },
+  {
+   "key": "Cv.016",
+   "where": "p · SKILLS",
+   "text": "<b>Platform:</b> Python, PyTorch Lightning, Ray, Optuna, FastAPI, Docker, Kubernetes (EKS), AWS, GitHub Actions, Weights &amp; Biases"
+  },
+  {
+   "key": "Cv.017",
+   "where": "p · SKILLS",
+   "text": "<b>Agents:</b> MCP tools, LangGraph, LiteLLM gateways, LLM-as-judge evaluation"
+  },
+  {
+   "key": "Cv.018",
+   "where": "a · SKILLS",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "Cv.019",
+   "where": "p · SKILLS",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "Cv.020",
+   "where": "div · SKILLS",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "Cv.021",
+   "where": "div · SKILLS",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

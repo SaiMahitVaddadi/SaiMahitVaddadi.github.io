@@ -1,0 +1,251 @@
+{
+ "page": "ConsultSkills",
+ "route": "/consulting/skills-hub/",
+ "blocks": [
+  {
+   "key": "ConsultSkills.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultSkills.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultSkills.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultSkills.004",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 22px; height: 2px; background: #F6B84D\"></span>06 — SKILLS HUB"
+  },
+  {
+   "key": "ConsultSkills.005",
+   "where": "h1 · What I know.",
+   "text": "What I know."
+  },
+  {
+   "key": "ConsultSkills.006",
+   "where": "p · What I know.",
+   "text": "Technical capabilities organized by domain. Color-coded after CPK element conventions — the same system chemists use to tell carbon from oxygen at a glance."
+  },
+  {
+   "key": "ConsultSkills.007",
+   "where": "span · What I know.",
+   "text": "C"
+  },
+  {
+   "key": "ConsultSkills.008",
+   "where": "h2 · Machine Learning",
+   "text": "Machine Learning"
+  },
+  {
+   "key": "ConsultSkills.009",
+   "where": "li · Machine Learning",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">PyTorch</span> <span style=\"color: #A9BDBD\">graph neural networks, transformers, multimodal fusion</span>"
+  },
+  {
+   "key": "ConsultSkills.010",
+   "where": "li · Machine Learning",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">DGL / PyG</span> <span style=\"color: #A9BDBD\">molecular graph construction and message passing</span>"
+  },
+  {
+   "key": "ConsultSkills.011",
+   "where": "li · Machine Learning",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Conformal prediction</span> <span style=\"color: #A9BDBD\">coverage-guaranteed uncertainty sets</span>"
+  },
+  {
+   "key": "ConsultSkills.012",
+   "where": "li · Machine Learning",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">MLflow</span> <span style=\"color: #A9BDBD\">experiment tracking and model registry</span>"
+  },
+  {
+   "key": "ConsultSkills.013",
+   "where": "li · Machine Learning",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Hydra</span> <span style=\"color: #A9BDBD\">config composition for ML pipelines</span>"
+  },
+  {
+   "key": "ConsultSkills.014",
+   "where": "span · Machine Learning",
+   "text": "O"
+  },
+  {
+   "key": "ConsultSkills.015",
+   "where": "h2 · Drug Discovery",
+   "text": "Drug Discovery"
+  },
+  {
+   "key": "ConsultSkills.016",
+   "where": "li · Drug Discovery",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">ADME/tox prediction</span> <span style=\"color: #A9BDBD\">small molecules, peptides, antibodies</span>"
+  },
+  {
+   "key": "ConsultSkills.017",
+   "where": "li · Drug Discovery",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Applicability domain</span> <span style=\"color: #A9BDBD\">OOD detection, structure–activity landscapes</span>"
+  },
+  {
+   "key": "ConsultSkills.018",
+   "where": "li · Drug Discovery",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">ChemBERTa</span> <span style=\"color: #A9BDBD\">molecular language model fine-tuning</span>"
+  },
+  {
+   "key": "ConsultSkills.019",
+   "where": "li · Drug Discovery",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">ESM-2</span> <span style=\"color: #A9BDBD\">protein sequence embeddings for ADMET tasks</span>"
+  },
+  {
+   "key": "ConsultSkills.020",
+   "where": "li · Drug Discovery",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">ABLang-2</span> <span style=\"color: #A9BDBD\">antibody-specific language model integration</span>"
+  },
+  {
+   "key": "ConsultSkills.021",
+   "where": "li · Drug Discovery",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">RDKit</span> <span style=\"color: #A9BDBD\">featurization, fingerprints, molecular descriptors</span>"
+  },
+  {
+   "key": "ConsultSkills.022",
+   "where": "span · Drug Discovery",
+   "text": "N"
+  },
+  {
+   "key": "ConsultSkills.023",
+   "where": "h2 · AI Infrastructure",
+   "text": "AI Infrastructure"
+  },
+  {
+   "key": "ConsultSkills.024",
+   "where": "li · AI Infrastructure",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Claude API</span> <span style=\"color: #A9BDBD\">skill design, tool use, multi-step agents</span>"
+  },
+  {
+   "key": "ConsultSkills.025",
+   "where": "li · AI Infrastructure",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">MCP (Model Context Protocol)</span> <span style=\"color: #A9BDBD\">server authoring and deployment</span>"
+  },
+  {
+   "key": "ConsultSkills.026",
+   "where": "li · AI Infrastructure",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">FastAPI</span> <span style=\"color: #A9BDBD\">production ML serving and internal tooling APIs</span>"
+  },
+  {
+   "key": "ConsultSkills.027",
+   "where": "li · AI Infrastructure",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Kubernetes</span> <span style=\"color: #A9BDBD\">model deployment and scaling</span>"
+  },
+  {
+   "key": "ConsultSkills.028",
+   "where": "li · AI Infrastructure",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Docker</span> <span style=\"color: #A9BDBD\">reproducible ML environments</span>"
+  },
+  {
+   "key": "ConsultSkills.029",
+   "where": "li · AI Infrastructure",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">PostgreSQL</span> <span style=\"color: #A9BDBD\">vector search and structured data backends</span>"
+  },
+  {
+   "key": "ConsultSkills.030",
+   "where": "span · AI Infrastructure",
+   "text": "S"
+  },
+  {
+   "key": "ConsultSkills.031",
+   "where": "h2 · Applied AI Consulting",
+   "text": "Applied AI Consulting"
+  },
+  {
+   "key": "ConsultSkills.032",
+   "where": "li · Applied AI Consulting",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Workflow analysis</span> <span style=\"color: #A9BDBD\">identifying AI leverage points</span>"
+  },
+  {
+   "key": "ConsultSkills.033",
+   "where": "li · Applied AI Consulting",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">RAG systems</span> <span style=\"color: #A9BDBD\">retrieval-augmented assistants over internal docs</span>"
+  },
+  {
+   "key": "ConsultSkills.034",
+   "where": "li · Applied AI Consulting",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Document processing</span> <span style=\"color: #A9BDBD\">extraction, classification, summarization</span>"
+  },
+  {
+   "key": "ConsultSkills.035",
+   "where": "li · Applied AI Consulting",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Customer-facing AI</span> <span style=\"color: #A9BDBD\">chat, FAQ deflection, knowledge interfaces</span>"
+  },
+  {
+   "key": "ConsultSkills.036",
+   "where": "li · Applied AI Consulting",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Team enablement</span> <span style=\"color: #A9BDBD\">training, docs, handoff protocols</span>"
+  },
+  {
+   "key": "ConsultSkills.037",
+   "where": "span · Applied AI Consulting",
+   "text": "P"
+  },
+  {
+   "key": "ConsultSkills.038",
+   "where": "h2 · Engineering",
+   "text": "Engineering"
+  },
+  {
+   "key": "ConsultSkills.039",
+   "where": "li · Engineering",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Python</span> <span style=\"color: #A9BDBD\">primary language for all ML and backend work</span>"
+  },
+  {
+   "key": "ConsultSkills.040",
+   "where": "li · Engineering",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">TypeScript</span> <span style=\"color: #A9BDBD\">Tauri apps, Astro sites, Node.js tooling</span>"
+  },
+  {
+   "key": "ConsultSkills.041",
+   "where": "li · Engineering",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Tauri</span> <span style=\"color: #A9BDBD\">cross-platform desktop apps with Rust shell</span>"
+  },
+  {
+   "key": "ConsultSkills.042",
+   "where": "li · Engineering",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">React</span> <span style=\"color: #A9BDBD\">UI for internal tools and desktop applications</span>"
+  },
+  {
+   "key": "ConsultSkills.043",
+   "where": "li · Engineering",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Astro</span> <span style=\"color: #A9BDBD\">static sites with island architecture</span>"
+  },
+  {
+   "key": "ConsultSkills.044",
+   "where": "li · Engineering",
+   "text": "<span style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; color: #E3F0F0\">Ansible</span> <span style=\"color: #A9BDBD\">infra automation and deployment orchestration</span>"
+  },
+  {
+   "key": "ConsultSkills.045",
+   "where": "p · Engineering",
+   "text": "HOW I WORK"
+  },
+  {
+   "key": "ConsultSkills.046",
+   "where": "h2 · Depth over breadth.",
+   "text": "Depth over breadth."
+  },
+  {
+   "key": "ConsultSkills.047",
+   "where": "p · Depth over breadth.",
+   "text": "I do not offer every technology. I offer deep competence in the stack that actually builds and ships reliable AI systems — from the model layer through the serving infrastructure to the user interface."
+  },
+  {
+   "key": "ConsultSkills.048",
+   "where": "p · Depth over breadth.",
+   "text": "When a project requires a skill outside this set, I say so. Knowing the limits of your applicability domain is the first sign of a reliable model."
+  },
+  {
+   "key": "ConsultSkills.049",
+   "where": "div · Depth over breadth.",
+   "text": "\n      <a href=\"ConsultHub.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Overview</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

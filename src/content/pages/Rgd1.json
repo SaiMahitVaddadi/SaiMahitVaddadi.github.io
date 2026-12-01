@@ -1,0 +1,96 @@
+{
+ "page": "Rgd1",
+ "route": "/projects/rgd1/",
+ "blocks": [
+  {
+   "key": "Rgd1.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "Rgd1.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2021–2023"
+  },
+  {
+   "key": "Rgd1.003",
+   "where": "h1 · RGD1 reaction dataset",
+   "text": "RGD1 reaction dataset"
+  },
+  {
+   "key": "Rgd1.004",
+   "where": "p · RGD1 reaction dataset",
+   "text": "A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs."
+  },
+  {
+   "key": "Rgd1.005",
+   "where": "p · RGD1 reaction dataset",
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">complete</span> · datasets · reactions · quantum chemistry"
+  },
+  {
+   "key": "Rgd1.006",
+   "where": "div · RGD1 reaction dataset",
+   "text": "\n          <a href=\"https://doi.org/10.1038/s41597-023-02043-z\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Paper (Scientific Data)</a>\n          <a href=\"Egat.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">See EGAT, trained on it</a>\n        "
+  },
+  {
+   "key": "Rgd1.007",
+   "where": "figcaption · RGD1 reaction dataset",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · RGD1 as a field of reactions. Each tile is a reactant with its reacting bonds dashed; solid tiles stand for the DFT-level set, fading ones for the larger xTB-level search behind it. Motifs are illustrative, not drawn from the data."
+  },
+  {
+   "key": "Rgd1.008",
+   "where": "p · RGD1 reaction dataset",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Notes"
+  },
+  {
+   "key": "Rgd1.009",
+   "where": "p · RGD1 reaction dataset",
+   "text": "Reaction models are only as good as the reactions they learn from, and most public reaction data is either small or skewed toward chemistry people already ran. RGD1 takes the other route: start from molecular graphs, enumerate the reactions they allow, and compute the transition states."
+  },
+  {
+   "key": "Rgd1.010",
+   "where": "p · RGD1 reaction dataset",
+   "text": "I was a co-author on the <em>Scientific Data</em> paper led by Qiyuan Zhao in Brett Savoie’s group. The dataset became the training ground for my own barrier-prediction work on <a href=\"Egat.dc.html\">EGAT</a>, and later for testing atom-mapping tools on reactions outside their training data in <a href=\"InteractiveRxn.dc.html\">InteractiveRxn</a>."
+  },
+  {
+   "key": "Rgd1.011",
+   "where": "h2 · Figures from the paper",
+   "text": "Figures from the paper"
+  },
+  {
+   "key": "Rgd1.012",
+   "where": "figcaption · Figures from the paper",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · What RGD1 contains: reactions by type and size, the atoms and bonds that change, and example reactions with their barriers. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1)."
+  },
+  {
+   "key": "Rgd1.013",
+   "where": "figcaption · Figures from the paper",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Forward and reverse activation energies (ΔE‡max, ΔE‡min) by number of bonds broken. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1)."
+  },
+  {
+   "key": "Rgd1.014",
+   "where": "p · Figures from the paper",
+   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+  },
+  {
+   "key": "Rgd1.015",
+   "where": "a · Figures from the paper",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "Rgd1.016",
+   "where": "p · Figures from the paper",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "Rgd1.017",
+   "where": "div · Figures from the paper",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "Rgd1.018",
+   "where": "div · Figures from the paper",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

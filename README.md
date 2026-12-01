@@ -61,6 +61,10 @@ Conventions follow Morphogen (the generator behind the design): tokens in one pl
 
 ---
 
+## Editing text
+
+Edit posts, page copy and site labels in a browser with **Pages CMS** (`.pages.yml`), from the **Design canvas** with `scripts/canvas_sync.py`, or by hand in `src/content/` and `src/posts/`. A push to `main` that touches `src/**` rebuilds prod (repo root) and dev (the `dev` branch) via `.github/workflows/build.yml`. Setup and details: [docs/editing.md](docs/editing.md).
+
 ## Who this is for
 
 This site is a single resource for three audiences:

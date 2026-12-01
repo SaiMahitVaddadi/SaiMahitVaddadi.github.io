@@ -1,0 +1,122 @@
+# Pages CMS (https://pagescms.org) — edit the site's text in a browser; every save is a commit.
+# A push to main that touches src/** rebuilds prod (main) and dev (the dev branch): .github/workflows/build.yml
+#
+# What is here:
+#   Posts       src/posts/*.md            JSON front matter + HTML body (status: draft = dev only)
+#   Page copy   src/content/pages/*.json  every text block of the design-canvas pages (key → text)
+#   Site        src/content/site.json     name, description, contact links, thread labels
+#   Writing     src/content/writing.json  the Writing page's intro text (prod overview and dev index)
+# Text fields hold HTML: keep tags like <em>, <a href="…"> and entities like &amp; as they are.
+
+media:
+  input: src/assets/img
+  output: /assets/img
+
+settings:
+  content:
+    merge: true          # keep keys the forms below don't describe (dek_html, hero, …)
+  commit:
+    templates:
+      update: "content: update {path} (Pages CMS)"
+      create: "content: create {path} (Pages CMS)"
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/posts
+    filename: "{fields.slug}.md"
+    format: json-frontmatter
+    delimiters: "---"
+    view:
+      fields: [order, title, status, thread]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: Slug (URL), type: string, required: true, description: "The post lives at /blog/<slug>/. Changing it changes the URL." }
+      - { name: order, label: Order in the series, type: number, required: true }
+      - name: status
+        label: Status
+        type: select
+        description: "draft = dev only. published = dev, and prod once posts are switched on for prod (src/site.json → prod.posts)."
+        options: { values: [published, draft] }
+      - name: thread
+        label: Thread
+        type: select
+        options:
+          values:
+            - { value: data, label: Data }
+            - { value: maps, label: Atom maps }
+            - { value: kinetics, label: "Kinetics & search" }
+            - { value: space, label: Reaction space }
+      - { name: date, label: Date (YYYY-MM-DD), type: string }
+      - { name: read_minutes, label: Minutes to read, type: number }
+      - { name: description, label: Description (meta / cards), type: text }
+      - { name: dek_html, label: Standfirst under the title (HTML), type: text }
+      - { name: blurb, label: Blurb (llms.txt), type: text }
+      - { name: series, label: Series, type: string }
+      - { name: icon, label: Icon key (src/icons.json), type: string }
+      - { name: hero, label: Hero figure (fig/*.json), type: string }
+      - name: body
+        label: Body (HTML; <figure data-rxfig="…"> blocks are interactive figures — keep them intact)
+        type: code
+        options: { format: html }
+
+  - name: pages
+    label: Page copy
+    type: collection
+    path: src/content/pages
+    format: json
+    view:
+      fields: [page, route]
+    fields:
+      - { name: page, label: Page (design-canvas artboard), type: string, readonly: true }
+      - { name: route, label: URL, type: string, readonly: true }
+      - name: blocks
+        label: Text blocks (in page order)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.where}"
+        fields:
+          - { name: key, label: Key, type: string, readonly: true }
+          - { name: where, label: Where on the page, type: string, readonly: true }
+          - { name: text, label: Text (HTML), type: text }
+
+  - name: site
+    label: Site
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - name: site
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: description, label: Site description, type: text }
+          - { name: email, label: Email, type: string }
+          - { name: linkedin, label: LinkedIn URL, type: string }
+          - { name: github, label: GitHub URL, type: string }
+      - name: threads
+        label: Writing threads
+        type: object
+        list: true
+        fields:
+          - { name: id, type: string, readonly: true }
+          - { name: label, type: string }
+          - { name: blurb, type: text }
+
+  - name: writing
+    label: Writing page
+    type: file
+    path: src/content/writing.json
+    format: json
+    fields:
+      - { name: series_title, label: Series title, type: string }
+      - { name: lede, label: Intro (HTML), type: text }
+      - { name: index_sub, label: Sub-line on the full index (dev), type: text }
+      - { name: overview_sub, label: Sub-line on the overview (prod), type: text }
+      - { name: overview_heading, label: Overview heading, type: string }
+      - { name: overview_note_before, label: "Note before the Projects/Papers links", type: text }
+      - { name: overview_note_after, label: "Note after the links", type: text }

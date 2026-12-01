@@ -1,0 +1,106 @@
+{
+ "page": "ConsultHub",
+ "route": "/consulting/",
+ "blocks": [
+  {
+   "key": "ConsultHub.001",
+   "where": "p",
+   "text": "<span>Draft · visible only in your development build.</span><a href=\"ConsultPublic.dc.html\" style=\"color: #0A1919; font-weight: 600\">Visitors see “Under construction” →</a>"
+  },
+  {
+   "key": "ConsultHub.002",
+   "where": "a",
+   "text": "← Portfolio"
+  },
+  {
+   "key": "ConsultHub.003",
+   "where": "nav",
+   "text": "<a href=\"ConsultHub.dc.html\" style=\"color: #E3F0F0; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\" aria-current=\"page\">Overview</a><a href=\"ConsultStrategy.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Strategy</a><a href=\"ConsultSchedule.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Schedule</a><a href=\"ConsultProjects.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Projects</a><a href=\"ConsultNews.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">News</a><a href=\"ConsultSkills.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Skills Hub</a><a href=\"ConsultMcp.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">MCP Hub</a><a href=\"ConsultAgents.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Agents Hub</a><a href=\"ConsultContact.dc.html\" style=\"color: #A9BDBD; text-decoration: none; text-decoration-color: #F6B84D; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 2px; white-space: nowrap\">Contact</a>"
+  },
+  {
+   "key": "ConsultHub.004",
+   "where": "p",
+   "text": "VADDADI.AI"
+  },
+  {
+   "key": "ConsultHub.005",
+   "where": "h1 · AI that moves the needle.",
+   "text": "AI that moves the needle."
+  },
+  {
+   "key": "ConsultHub.006",
+   "where": "p · AI that moves the needle.",
+   "text": "Not strategy decks. Working systems."
+  },
+  {
+   "key": "ConsultHub.007",
+   "where": "p · AI that moves the needle.",
+   "text": "01 · THE GAP"
+  },
+  {
+   "key": "ConsultHub.008",
+   "where": "h2 · Most businesses are not short on data or ambition.",
+   "text": "Most businesses are not short on data or ambition."
+  },
+  {
+   "key": "ConsultHub.009",
+   "where": "p · Most businesses are not short on data or ambition.",
+   "text": "They are short on the engineering capacity to turn either into a working AI system. Vaddadi.ai bridges that gap: I work directly with business owners and their teams to identify where AI creates measurable leverage, then build and deploy it."
+  },
+  {
+   "key": "ConsultHub.010",
+   "where": "p · Most businesses are not short on data or ambition.",
+   "text": "The work is practical and scoped. Not a strategy deck. Not a six-month engagement with a dozen consultants. Typically: a focused audit of your current workflows, a clear prioritized list of AI opportunities, and hands-on implementation of the two or three that move the needle most."
+  },
+  {
+   "key": "ConsultHub.011",
+   "where": "p · Most businesses are not short on data or ambition.",
+   "text": "02 · SERVICES"
+  },
+  {
+   "key": "ConsultHub.012",
+   "where": "h2 · How I engage.",
+   "text": "How I engage."
+  },
+  {
+   "key": "ConsultHub.013",
+   "where": "button · How I engage.",
+   "text": "01 · Audit"
+  },
+  {
+   "key": "ConsultHub.014",
+   "where": "button · How I engage.",
+   "text": "02 · Build"
+  },
+  {
+   "key": "ConsultHub.015",
+   "where": "button · How I engage.",
+   "text": "03 · Equip"
+  },
+  {
+   "key": "ConsultHub.016",
+   "where": "p · How I engage.",
+   "text": "<a href=\"ConsultStrategy.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; text-decoration: none\">The full breakdown, phase by phase →</a>"
+  },
+  {
+   "key": "ConsultHub.017",
+   "where": "p · How I engage.",
+   "text": "READY TO START"
+  },
+  {
+   "key": "ConsultHub.018",
+   "where": "p · How I engage.",
+   "text": "Tell me about your situation."
+  },
+  {
+   "key": "ConsultHub.019",
+   "where": "div · How I engage.",
+   "text": "\n        <a href=\"mailto:mahit@vaddadi.ai\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #F6B84D; color: #0A1919; text-decoration: none; border-radius: 999px; padding: 14px 22px\">mahit@vaddadi.ai</a>\n        <a href=\"ConsultSchedule.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #E3F0F0; color: #E3F0F0; text-decoration: none; border-radius: 999px; padding: 13px 21px\">Book a call</a>\n      "
+  },
+  {
+   "key": "ConsultHub.020",
+   "where": "div · How I engage.",
+   "text": "\n      <a href=\"Home.dc.html\" style=\"color: #5FD8CC; text-decoration: none\">← Back to portfolio</a><span>Vaddadi.ai © 2026</span>\n    "
+  }
+ ]
+}

@@ -37,7 +37,7 @@ a{color:#007273}a:hover{color:#122323}
     <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
       <a href="Home.dc.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
-      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center" data-t="Main.001">
         <a href="Main.dc.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
         <a href="Papers.dc.html" style="color: #122323; text-decoration: none">Papers</a>
         <a href="Writing.dc.html" style="color: #122323; text-decoration: none">Writing</a>
@@ -50,12 +50,12 @@ a{color:#007273}a:hover{color:#122323}
   </header>
 
   <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px">
-    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Projects</p>
-    <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 64px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 620px">Things I’ve built and measured</h1>
-    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px">Four projects, each with a paper or code you can check. A reaction dataset, the graph network I trained on it, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
+    <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px" data-t="Main.002"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Projects</p>
+    <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 64px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 620px" data-t="Main.003">Things I’ve built and measured</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px" data-t="Main.004">Four projects, each with a paper or code you can check. A reaction dataset, the graph network I trained on it, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
 
     <fieldset style="border: 0; padding: 0; margin: 44px 0 0">
-      <legend style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 10px">Show</legend>
+      <legend style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 10px" data-t="Main.005">Show</legend>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
         <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
       </div>
@@ -149,14 +149,14 @@ a{color:#007273}a:hover{color:#122323}
   <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
       <div style="max-width: 360px">
-        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
-        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
+        <a href="Home.dc.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none" data-t="Main.006">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F" data-t="Main.007">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="Colophon.dc.html">Morphogen</a>.</p>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start" data-t="Main.008">
         <a href="Home.dc.html">Home</a><a href="Main.dc.html">Projects</a><a href="Papers.dc.html">Papers and talks</a><a href="Writing.dc.html">Writing</a><a href="Cv.dc.html">CV</a><a href="About.dc.html">About</a><a href="Consulting.dc.html">Consulting</a><a href="MorphogenHome.dc.html">Morphogen</a><a href="About.dc.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
       </div>
     </div>
-    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F" data-t="Main.009">
       <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
     </div>
   </footer>
