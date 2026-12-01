@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Same reaction, different numbers — Mahit Vaddadi</title><meta name="description" content="I lined up RMG-database&#x27;s thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree."><meta name="author" content="Mahit Vaddadi"><link rel="canonical" href="https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/"><!-- Open Graph --><meta property="og:title" content="Same reaction, different numbers — Mahit Vaddadi"><meta property="og:description" content="I lined up RMG-database&#x27;s thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree."><meta property="og:type" content="article"><meta property="og:url" content="https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/"><meta property="og:image" content="https://saimahitvaddadi.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Mahit Vaddadi"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Same reaction, different numbers"><meta name="twitter:description" content="I lined up RMG-database&#x27;s thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree."><meta name="twitter:image" content="https://saimahitvaddadi.github.io/og.png"><!-- Favicon --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- JSON-LD structured data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahit Vaddadi","url":"https://saimahitvaddadi.github.io","jobTitle":"AI Scientist","worksFor":{"@type":"Organization","name":"Eli Lilly and Company"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Purdue University"},"knowsAbout":["Machine Learning","Drug Discovery","Graph Neural Networks","Computational Chemistry","Large Language Models","AI Infrastructure"],"sameAs":["https://www.linkedin.com/in/mahitvaddadi","https://github.com/mahitvaddadi"],"email":"mahit@vaddadi.ai"}</script><link rel="stylesheet" href="/_astro/Nav.B3BPrI4G.css">
+<style>.blog-wrap[data-astro-cid-ijnerlr2]{padding-block:var(--space-12)}.blog-header[data-astro-cid-ijnerlr2]{display:flex;align-items:center;gap:var(--space-3);border-top:1px solid var(--rule);padding-top:var(--space-6);margin-bottom:var(--space-6)}.blog-rule[data-astro-cid-ijnerlr2]{flex:1;height:1px;background:var(--rule)}.blog-title[data-astro-cid-ijnerlr2]{font-family:var(--font-display);font-size:var(--step-hero);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;margin-bottom:var(--space-6)}.blog-lede[data-astro-cid-ijnerlr2]{max-width:var(--measure);margin-bottom:var(--space-8);color:var(--muted)}.blog-empty[data-astro-cid-ijnerlr2]{display:grid;grid-template-columns:1fr;gap:var(--space-6);align-items:start}@media(min-width:768px){.blog-empty[data-astro-cid-ijnerlr2]{grid-template-columns:minmax(0,1fr) 18rem;gap:var(--space-8)}}.blog-empty-card[data-astro-cid-ijnerlr2]{background:#b33a1a0a;border:1px solid var(--rule);border-left:2px solid var(--accent);padding:var(--space-4) var(--space-4) var(--space-4) var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}.blog-empty-tag[data-astro-cid-ijnerlr2]{font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase}.blog-empty-headline[data-astro-cid-ijnerlr2]{font-family:var(--font-display);font-size:var(--step-3);font-weight:300;color:var(--ink);letter-spacing:-.01em;font-variation-settings:"opsz" 60,"SOFT" 0,"WONK" 0;margin-bottom:var(--space-1)}.blog-empty-body[data-astro-cid-ijnerlr2]{font-size:var(--step-0);line-height:1.7}.topics[data-astro-cid-ijnerlr2]{list-style:none;display:flex;flex-direction:column;gap:var(--space-2);padding-top:var(--space-2)}.topics[data-astro-cid-ijnerlr2] li[data-astro-cid-ijnerlr2]{display:grid;grid-template-columns:1.75rem 1fr;gap:var(--space-2);align-items:baseline;padding-block:var(--space-2);border-top:1px solid var(--rule);font-family:var(--font-body);font-size:var(--step-0);line-height:1.45;color:var(--ink)}.topics[data-astro-cid-ijnerlr2] li[data-astro-cid-ijnerlr2]:last-child{border-bottom:1px solid var(--rule)}.blog-sub[data-astro-cid-ijnerlr2]{font-size:var(--step--1);letter-spacing:.06em}.prose[data-astro-cid-ijnerlr2]{font-family:var(--font-body);font-size:var(--step-1);line-height:1.65;color:var(--ink);hyphens:auto}.post-list[data-astro-cid-ijnerlr2]{list-style:none;display:flex;flex-direction:column}.post-entry[data-astro-cid-ijnerlr2]{display:grid;grid-template-columns:3.5rem 1fr;gap:var(--space-4);align-items:baseline;padding-block:var(--space-3);border-top:1px solid var(--rule)}.post-entry[data-astro-cid-ijnerlr2]:last-child{border-bottom:1px solid var(--rule)}.post-year[data-astro-cid-ijnerlr2]{font-variant-numeric:tabular-nums lining-nums;font-size:var(--step--1);padding-top:.2em}.post-details[data-astro-cid-ijnerlr2]{cursor:default}.post-details[data-astro-cid-ijnerlr2] summary[data-astro-cid-ijnerlr2]{list-style:none;display:flex;flex-direction:column;gap:var(--space-1);cursor:pointer}.post-details[data-astro-cid-ijnerlr2] summary[data-astro-cid-ijnerlr2]::-webkit-details-marker{display:none}.post-title-link[data-astro-cid-ijnerlr2]{font-family:var(--font-body);font-size:var(--step-1);line-height:1.4;color:var(--ink);font-weight:400}.post-meta[data-astro-cid-ijnerlr2]{font-size:var(--step--1);display:flex;flex-wrap:wrap;gap:.4em;color:var(--muted)}.post-pull[data-astro-cid-ijnerlr2]{font-size:var(--step-0);line-height:1.6;color:var(--muted);margin-top:var(--space-2);padding-left:var(--space-3);border-left:1px solid var(--rule);hyphens:auto;font-family:var(--font-body);font-style:italic}.blog-back[data-astro-cid-ijnerlr2]{font-size:var(--step--1);margin-top:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--rule);display:block}
+</style><style>
+.post-wrap{padding-block:var(--space-12)}
+.post-head{max-width:46rem}
+.post-kicker{font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:.6em;flex-wrap:wrap}
+.post-kicker a{color:var(--accent)}
+.post-h1{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.4rem);font-weight:300;line-height:1.08;letter-spacing:-.02em;color:var(--ink);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;margin:var(--space-3) 0 var(--space-3)}
+.post-dek{font-family:var(--font-body);font-size:var(--step-1);line-height:1.55;color:var(--muted);max-width:var(--measure);margin-bottom:var(--space-4)}
+.post-body{font-family:var(--font-body);font-size:1.15rem;line-height:1.7;color:var(--ink);max-width:46rem;hyphens:auto}
+.post-body p,.post-body ul,.post-body ol,.post-body table,.post-body pre{margin:0 0 1.1em}
+.post-body ul,.post-body ol{padding-left:1.3em}.post-body ul{list-style:disc}.post-body ol{list-style:decimal}.post-body li{margin:.3em 0}
+.post-body h2{font-family:var(--font-display);font-weight:400;font-size:var(--step-3);line-height:1.2;margin:2em 0 .6em;letter-spacing:-.01em;border-top:1px solid var(--rule);padding-top:.8em}
+.post-body h3{font-family:var(--font-display);font-weight:500;font-size:var(--step-1);margin:1.6em 0 .5em}
+.post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.post-body code{font-family:var(--font-mono);font-size:.82em;overflow-wrap:anywhere;background:#6b66600f;padding:.08em .3em;border-radius:3px}
+.post-body pre{background:#1a1a1a;color:#f3efe6;padding:1em 1.1em;border-radius:6px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+.post-body pre code{background:none;padding:0;color:inherit}
+.post-body table{border-collapse:collapse;font-size:.92rem;line-height:1.4;display:block;overflow-x:auto;max-width:100%}
+.post-body th,.post-body td{border-bottom:1px solid var(--rule);padding:.45em .7em;text-align:left;vertical-align:top}
+.post-body th{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.03em;color:var(--muted);font-weight:500;border-bottom:1px solid var(--ink)}
+.post-body img{display:block;width:100%;max-width:58rem;height:auto;border:1px solid var(--rule);background:#faf8f3;margin:1.4em 0 .4em}
+.post-body p:has(> img){max-width:58rem;width:min(58rem,calc(100vw - 2*var(--gutter)))}
+.post-body img + em,.post-body p > em:only-child{font-size:.92rem;color:var(--muted)}
+.post-body strong{font-weight:600}
+.post-series{margin-top:var(--space-8);border-top:1px solid var(--rule);padding-top:var(--space-4);max-width:46rem}
+.post-series h2{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:var(--space-2)}
+.post-series ol{list-style:none;padding:0;margin:0}
+.post-series li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:.45rem 0;border-top:1px solid var(--rule);font-family:var(--font-body);font-size:1rem}
+.post-series li.is-current{font-weight:600}.post-series li.is-coming{color:var(--muted)}
+.post-series a{color:var(--ink)}.post-series a:hover{color:var(--accent)}
+.post-pager{display:flex;justify-content:space-between;gap:1rem;margin-top:var(--space-4);font-size:var(--step--1);max-width:46rem}
+.post-pager a{color:var(--accent)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Same reaction, different numbers", "description": "I lined up RMG-database's thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree.", "datePublished": "2026-12-01", "author": {"@type": "Person", "name": "Mahit Vaddadi", "url": "https://saimahitvaddadi.github.io"}, "url": "https://saimahitvaddadi.github.io/blog/same-reaction-different-numbers/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Reaction data, honestly"}, "keywords": "reaction-data, thermochemistry, kinetics, reaction-yields, data-quality"}</script><link rel="stylesheet" href="/blog/assets/rxfig.css"><script type="module" src="/blog/assets/rxfig.js"></script></head> <body>  <nav class="site-nav" aria-label="Site navigation" data-astro-cid-dmqpwcec> <div class="content-wrap nav-inner" data-astro-cid-dmqpwcec> <a href="/" class="nav-wordmark" aria-label="Mahit Vaddadi — home" data-astro-cid-dmqpwcec>MV</a> <div class="nav-links" data-astro-cid-dmqpwcec> <a href="/" class="nav-link" data-astro-cid-dmqpwcec> Home </a><a href="/about" class="nav-link" data-astro-cid-dmqpwcec> About </a><a href="/projects" class="nav-link" data-astro-cid-dmqpwcec> Projects </a><a href="/papers" class="nav-link" data-astro-cid-dmqpwcec> Papers </a><a href="/resume" class="nav-link" data-astro-cid-dmqpwcec> Resume </a><a href="/consulting" class="nav-link" data-astro-cid-dmqpwcec> Consulting </a><a href="/blog" class="nav-link is-active" aria-current="page" data-astro-cid-dmqpwcec> Blog </a> </div> <a href="/contact" class="nav-cta" data-astro-cid-dmqpwcec>
+Contact
+</a> </div> </nav> <main id="main-content" data-astro-cid-ijnerlr2> <div class="content-wrap post-wrap" data-astro-cid-ijnerlr2> <div class="blog-header" data-astro-cid-ijnerlr2> <div class="section-label" data-astro-cid-ijnerlr2>§&thinsp;/ Blog &ensp;/&ensp; Reaction data, honestly &ensp;/&ensp; 01</div> <div class="blog-rule" data-astro-cid-ijnerlr2></div> </div><article><header class="post-head"><p class="post-kicker mono"><span>2026-12-01</span><span>·</span><span>11 min read</span><span>·</span><a href="/blog/">Series: Reaction data, honestly</a></p><h1 class="post-h1">Same reaction, different numbers</h1><p class="post-dek">I lined up RMG-database&#x27;s thermo and kinetics libraries, 2,698 NIST rate records and two high-throughput yield sets, matched the same species and reactions, and plotted how much the numbers disagree.</p></header><div class="post-body"><p>Every few months someone asks me which reaction dataset they should train on. The honest answer usually starts with a question back: <em>have you checked whether the dataset agrees with itself, or with anyone else?</em> Reaction data gets copied between libraries, mechanisms, papers and benchmark repos, and every copy is a chance to lose a unit, swap an electronic state, or quietly drop a few hundred rows. So I did the boring thing. I pulled every reaction thermochemistry, kinetics and yield source I could get to, matched the same species and the same reactions across them, and plotted the differences.</p>
+<p>The short version:</p>
+<ul>
+<li><strong>Thermochemistry libraries agree less than you'd hope.</strong> Of the 1,159 species that show up in two or more RMG-database thermo libraries, 48% differ by more than 1 kcal/mol (4.184 kJ/mol) between the highest and lowest value, and 13% by more than 4 kcal/mol.</li>
+<li><strong>The biggest disagreements are bookkeeping, not physics:</strong> electronic states that share a molecular graph, typos, and unit labels that are off by Avogadro's number.</li>
+<li><strong>Half of the "independent" kinetics values are copies.</strong> For 52% of the reactions found in two or more RMG kinetics libraries, every library carries exactly the same rate constant at 1000 K.</li>
+<li><strong>NIST rate determinations for the same reaction are mostly consistent:</strong> 74% of records sit within a factor of 2 of the median for their reaction. A few are off by more than 1,000×.</li>
+<li><strong>The yield copies I could check were faithful,</strong> but a reaction SMILES without its conditions is not a reaction: the same reactants and product span 69 percentage points of yield (median) across conditions in the Buchwald–Hartwig set.</li>
+<li><strong>The thermo/kinetics world and the yield world barely touch.</strong> They share 9 molecules (mostly solvents and water) and no reactions.</li>
+</ul>
+<p>All the code is in <code>examples/blog_thermo_yield/</code> in my InteractiveRxn repo. Every number below comes out of those scripts.</p>
+<h2>What I compared</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it holds</th>
+<th>How I got it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ReactionMechanismGenerator/RMG-database">RMG-database</a> thermo libraries</td>
+<td>24,280 species entries in 63 gas-phase libraries (GRI-Mech, JetSurF, Burcat, G4 sets, CCSD(T)-F12 sets, ...)</td>
+<td>git</td>
+</tr>
+<tr>
+<td>RMG-database kinetics libraries</td>
+<td>20,429 reaction entries in 61 libraries</td>
+<td>git</td>
+</tr>
+<tr>
+<td>RMG-database family <code>NIST/</code> records</td>
+<td>2,698 Arrhenius determinations of 968 reactions, each with its NIST citation</td>
+<td>git</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41597-023-02043-z">RGD1</a> (Zhao et al. 2023)</td>
+<td>176,992 DFT reactions; I used the 1,200-reaction sample that ships with InteractiveRxn</td>
+<td>sample only, see below</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41597-022-01529-6">RDB7</a> (Spiekermann et al. 2022)</td>
+<td>11,926 reactions at CCSD(T)-F12 and two DFT levels; I used the 400-reaction sample</td>
+<td>sample only, see below</td>
+</tr>
+<tr>
+<td>Buchwald–Hartwig HTE (<a href="https://doi.org/10.1126/science.aar5169">Ahneman et al. 2018</a>)</td>
+<td>4,599 wells: original <a href="https://github.com/doylelab/rxnpredict"><code>doylelab/rxnpredict</code></a> and the copy in <a href="https://github.com/rxn4chemistry/rxn_yields"><code>rxn4chemistry/rxn_yields</code></a></td>
+<td>git</td>
+</tr>
+<tr>
+<td>Suzuki–Miyaura HTE (<a href="https://doi.org/10.1126/science.aap9112">Perera et al. 2018</a>)</td>
+<td>5,760 wells: the SI spreadsheet and the reaction-SMILES copy in <code>rxn_yields</code></td>
+<td>git</td>
+</tr>
+</tbody>
+</table>
+<p>Two things I could not get from this sandbox, and I want to be upfront about them. The RGD1 and RDB7 energy files live on figshare and Zenodo, and the USPTO yield subset and the Open Reaction Database copies sit behind Box and Hugging Face. So RGD1 and RDB7 appear here only as structure samples (for the overlap analysis), not as energies. The obvious follow-up post is RDB7's three levels of theory against each other, and against RGD1's B3LYP-D3 barriers for whatever reactions the two share.</p>
+<h3>Reading RMG-database without running it</h3>
+<p>RMG-database stores its data as Python files full of <code>entry(...)</code> calls. You <em>could</em> <code>exec</code> them with RMG-Py installed. I didn't want to run downloaded code, so I parse each file with Python's <code>ast</code> module and read the arguments of every <code>entry(...)</code> call as literals:</p>
+<pre><code class="language-python">tree = ast.parse(path.read_text())
+for st in tree.body:
+    if isinstance(st, ast.Expr) and getattr(st.value.func, &quot;id&quot;, &quot;&quot;) == &quot;entry&quot;:
+        yield {k.arg: lit(k.value) for k in st.value.keywords}   # Arrhenius(...) -&gt; tagged dict
+</code></pre>
+<p>Species come from the adjacency lists, with every hydrogen explicit and radicals stated rather than guessed. That is better than SMILES for radical chemistry. ΔfH(298 K) is read directly from <code>ThermoData</code> entries or integrated from the NASA polynomials.</p>
+<p><strong>The first trap: InChIKeys ignore spin.</strong> N₂ and triplet N₂(T), or singlet and triplet CH₂, share one InChIKey. My first pass reported a 722 kJ/mol spread for N₂. That wasn't a disagreement, it was two different electronic states. So the key I match on is the InChIKey plus the spin multiplicity from the adjacency list, and I drop the 60 entries labelled as excited states (<code>(S)</code>, <code>*</code>). Match on InChIKey alone and you will "discover" a lot of fake errors.</p>
+<h2>How much do the datasets even overlap?</h2>
+<figure class="rxf" data-rxfig="fig/fig1_overlap.json"><noscript><img loading="lazy" alt="Overlap of species and reactions across the sets" src="fig/fig1_overlap.png" /></noscript><figcaption>Figure 1. Shared species (left, by InChIKey) and shared reactions (right, direction-free, spectators removed) between every pair of sets.</figcaption></figure>
+<p>The thermochemistry and kinetics sets are a small-molecule club. RMG's thermo libraries contain 1,523 of the 1,758 species in its kinetics libraries, and the NIST records and the RGD1/RDB7 samples overlap them at the level of hundreds of species. At the reaction level the overlap thins out fast. The 1,200 RGD1 reactions share 12 reactions with the RMG kinetics libraries and 3 with the NIST records, and RGD1 and RDB7 share only 2 reactions between the two samples. That is what you'd expect from enumerated graph-depth chemistry compared with curated combustion mechanisms.</p>
+<p>The yield sets are a different universe. Across both HTE sets and every thermo/kinetics set, the shared molecules are THF, acetonitrile, triethylamine, DMF, methanol, 5-methylisoxazole, HCl, water and Li⁺: solvents, a base, an additive and salts. <strong>No reaction appears on both sides.</strong> If you were hoping to put a computed reaction enthalpy next to a measured yield for the same reaction, these datasets can't do it yet. Sizes make the point too: the B–H and Suzuki sets each contain only 15 distinct reactant→product pairs. The remaining thousands of rows are conditions.</p>
+<h2>Same molecule, different ΔfH</h2>
+<figure class="rxf" data-rxfig="fig/fig2_species_spread.json"><noscript><img loading="lazy" alt="Spread of ΔfH across libraries" src="fig/fig2_species_spread.png" /></noscript><figcaption>Figure 2. For each species found in two or more RMG thermo libraries: the highest minus the lowest ΔfH(298 K).</figcaption></figure>
+<p>Three populations show up:</p>
+<ol>
+<li><strong>A spike of exact agreement:</strong> 113 species (10%) are identical to 0.01 kJ/mol in every library that has them. Across all 8,744 library-pair comparisons, 32% are identical to 0.01 kJ/mol. These aren't independent confirmations. They are the same number copied from one source (often GRI-Mech or Burcat) into many mechanisms.</li>
+<li><strong>A broad hump around 1–20 kJ/mol:</strong> genuine method differences. The median spread is 3.7 kJ/mol, 48% of species exceed 1 kcal/mol and 13% exceed 4 kcal/mol. Group additivity, G4, CCSD(T)-F12 with bond-additivity corrections and fitted mechanism thermo simply don't agree to chemical accuracy, especially for radicals and strained or unsaturated species.</li>
+<li><strong>A tail beyond 40 kJ/mol</strong> (42 species over 10 kcal/mol). I read through the worst ones, and they are mostly bookkeeping:
+   - <strong>Atomic carbon:</strong> 717 kJ/mol in five libraries (the accepted value) and about 400 kJ/mol higher in one. That gap looks like an excited electronic state stored under the ground-state graph.
+   - <strong>HSS:</strong> about 105 kJ/mol in five libraries and 438 kJ/mol in BurcatNS.
+   - <strong>2-pentyl radical (<code>C[CH]CCC</code>):</strong> 46 kJ/mol in CurranPentane and JetSurF1.0, and 174 kJ/mol in JetSurF2.0. Same label, same structure, and 128 kJ/mol apart. That pattern looks like a transcription error in one mechanism file.</li>
+</ol>
+<figure class="rxf" data-rxfig="fig/fig3_library_pairs.json"><noscript><img loading="lazy" alt="Library-pair agreement" src="fig/fig3_library_pairs.png" /></noscript><figcaption>Figure 3. Median absolute ΔfH difference over shared species, for the 16 libraries with the most overlap.</figcaption></figure>
+<p>The pair map makes the provenance visible. The combustion mechanisms (GRI-Mech, JetSurF, USC-Mech, FFCM, Chernov, Fluorine, 2-BTP) agree to within ~0.2 kJ/mol of each other because they share ancestors. The quantum-chemistry libraries (<code>thermo_DFT_CCSDTF12_BAC</code>, <code>DFT_QCI_thermo</code>, <code>CHON_G4</code>) sit ~1–3 kJ/mol away from that cluster. Off the map, the worst pairs are systematic: <code>CHON</code> vs <code>CHON_G4</code> differ by a median of 30 kJ/mol over 20 shared species, and the aromatic libraries (<code>Lai_Hexylbenzene</code>, <code>SABIC_aromatics</code>, <code>C10H11</code>, <code>naphthalene_H</code>) differ from each other by a median of 11–13 kJ/mol.</p>
+<h2>Same reaction, different ΔrH</h2>
+<p>Species errors propagate into reactions. For each of the 11,798 directional reactions in the RMG kinetics libraries and NIST records, I computed ΔrH(298 K) separately from every thermo library that covers all of its species. 5,522 reactions can be computed by at least two libraries (median 3).</p>
+<figure class="rxf" data-rxfig="fig/fig4_reaction_dH_spread.json"><noscript><img loading="lazy" alt="Reaction enthalpy spread" src="fig/fig4_reaction_dH_spread.png" /></noscript><figcaption>Figure 4. Spread of ΔrH(298 K) for the same reaction when each thermo library computes it, with the species spreads from Figure 2 for comparison.</figcaption></figure>
+<p>The median spread is 3.3 kJ/mol. 43% of reactions disagree by more than 1 kcal/mol, and 12% by more than 4 kcal/mol. A 4 kcal/mol error in ΔrH is a factor of ~7 in an equilibrium constant at 1000 K and ~850 at room temperature. That is plenty to flip a predicted product distribution. So the thermo library you pair with a mechanism is a modelling choice, not a detail. The biggest ΔrH disagreements are inherited from the species tail: reactions through atomic C, CH₂ and vinylidene (H₂CC) top the list.</p>
+<h2>Same reaction, different rate constant</h2>
+<figure class="rxf" data-rxfig="fig/fig5_kinetics_libraries.json"><noscript><img loading="lazy" alt="Kinetics libraries" src="fig/fig6_kinetics_libraries.png" /></noscript><figcaption>Figure 5. Reactions found (same direction) in two or more RMG kinetics libraries, binned by the spread of k(1000 K).</figcaption></figure>
+<p>3,172 reactions appear in at least two kinetics libraries with a comparable rate expression (Arrhenius, multi-Arrhenius, or the high-pressure limit of a Troe/Lindemann fall-off). They break down like this:</p>
+<ul>
+<li>52% are identical: copies again.</li>
+<li>24% agree within a factor of 2.</li>
+<li>15% agree within a factor of 10.</li>
+<li>8% are 10–1000× apart.</li>
+<li>50 reactions (2%) are more than 1000× apart.</li>
+</ul>
+<p>I looked at the worst of those 50:</p>
+<ul>
+<li><strong>IC₃H₇ + O₂ → C₃H₆ + HO₂:</strong> one library writes A = 4.5×10⁻¹⁹ in <code>cm^3/(mol*s)</code>. That number only makes sense per <em>molecule</em>, so the units label is off by Avogadro's number (~10²⁴).</li>
+<li><strong>NH₂OH → NH₂ + OH:</strong> two libraries are 24 orders apart, which again smells like a per-molecule vs per-mole label.</li>
+<li><strong>Many of the 3–5-order cases are pressure-dependent reactions</strong> (HCO ⇌ H + CO, CO + OH ⇌ HOCO). Here one library gives a high-pressure limit and another an effective rate at some pressure, and my comparison treats them alike. That is a caveat on my method as much as on the data.</li>
+</ul>
+<figure class="rxf" data-rxfig="fig/fig6_nist_spread.json"><noscript><img loading="lazy" alt="NIST spread" src="fig/fig5_nist_spread.png" /></noscript><figcaption>Figure 6. Left: each NIST record against the median for the same reaction at 1000 K. Only records whose stated validity range contains 1000 K are included, for reactions with at least three such records (522 records, 94 reactions). Right: all 36 records for CH₄ + OH.</figcaption></figure>
+<p>NIST is where you'd expect real disagreement, because these are independent measurements and calculations. It is better behaved than the libraries' tail:</p>
+<ul>
+<li>74% of records fall within a factor of 2 of their reaction's median, and 5% are more than 10× off.</li>
+<li>Theory and experiment agree on average: for the 43 reactions with both, the median log₁₀(k_theory / k_exp) is −0.06, and the median absolute difference is 0.26 log units (about a factor of 1.8).</li>
+<li>The kinetics libraries match NIST experiment to a median 0.18 log units for the 69 reactions I could pair.</li>
+</ul>
+<p><strong>Six records are more than 1,000× off.</strong> The CH₄ + OH panel shows why you still have to look. 34 of 36 records sit within 2.4 log units of each other, most within half a unit of 10⁶ m³ mol⁻¹ s⁻¹. Two experimental records (Madronich 1985 and Felder 1986, the same Arrhenius parameters entered twice) sit 5.4 orders of magnitude lower. Average over all 36 naively and you get a number that is wrong. Taking the median and flagging outliers per reaction costs three lines of pandas.</p>
+<h2>Same reaction, different yield</h2>
+<figure class="rxf" data-rxfig="fig/fig7_yields.json"><noscript><img loading="lazy" alt="Yields" src="fig/fig7_yields.png" /></noscript><figcaption>Figure 7. Left: Buchwald–Hartwig yields in the original release vs the <code>rxn_yields</code> copy. Middle: yields for each reactant→product pair across conditions. Right: Suzuki–Miyaura LC-UV area % vs MS ion count for the same well.</figcaption></figure>
+<p>The good news first: <strong>the copies I could check are faithful.</strong></p>
+<ul>
+<li><strong>Buchwald–Hartwig:</strong> all 3,955 rows of the <code>rxn_yields</code> spreadsheet match the original <code>rxnpredict</code> table to floating-point precision, once I compared SMILES without stereo. One copy writes AdBrettPhos with meaningless stereo tags on the adamantyl cages, so even a join on stereo-aware canonical SMILES loses 990 rows.</li>
+<li><strong>The 644 rows that didn't make it into the copy</strong> are exactly the 287 controls with no aryl halide, the 180 wells with no additive, and the 177 wells of one additive (3-phenyl-1,2,4-oxadiazole). Know that before comparing your model to a paper that used the other version.</li>
+<li><strong>The <code>Plate2_new</code> sheet</strong> in the same workbook is the same 3,955 numbers again, not a replicate plate.</li>
+<li><strong>Suzuki:</strong> all 5,760 <code>rxn_yields</code> values are the SI spreadsheet's LC-UV area % divided by 100.</li>
+</ul>
+<p>Now the less comfortable part:</p>
+<ul>
+<li><strong>A reaction SMILES is not a reaction.</strong> Both HTE sets contain just 15 reactant→product pairs each. For a given pair, B–H yields span a median of 69 percentage points across 288 conditions, and Suzuki yields span 92 points across 384 conditions. Strip the conditions and treat "the reaction" as the unit, and the label is mostly noise.</li>
+<li><strong>"Yield" isn't always yield.</strong> The Suzuki "yield" is an LC-UV area percentage. The same spreadsheet also reports the MS ion count for each well, and the two agree only loosely (Spearman ρ = 0.30). The scatter splits into bands, plausibly different products ionising differently. Nobody is doing anything wrong here, but a model trained on area % is learning area %.</li>
+</ul>
+<h2>What I'd take away</h2>
+<ol>
+<li><strong>Count your copies.</strong> Agreement between sources often means they share a source. Before treating two values as independent confirmation, check whether they are bit-identical. A third of thermo library pairs and half of kinetics library reactions are.</li>
+<li><strong>Match on the right identity.</strong> InChIKey plus spin multiplicity for thermochemistry. Reactants, product <em>and</em> conditions for yields. Neither SMILES nor InChIKey alone is enough.</li>
+<li><strong>Look at the tail by hand.</strong> The 5–30 order-of-magnitude outliers here are units and states, not chemistry. They are easy to fix once seen and hard to see in an aggregate metric.</li>
+<li><strong>Report the spread, not just the value.</strong> For thermochemistry, the spread between libraries (median 3–4 kJ/mol) is the same size as the errors ML models claim to beat. If your test labels disagree with each other by 1 kcal/mol, don't celebrate a 0.5 kcal/mol MAE.</li>
+<li><strong>Thermo and yield data don't meet yet.</strong> Linking computed reaction energetics to measured outcomes needs datasets designed for it: the same reactions, computed and run.</li>
+</ol>
+<h3>Reproduce it</h3>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/ReactionMechanismGenerator/RMG-database
+git clone --depth 1 https://github.com/rxn4chemistry/rxn_yields
+git clone --depth 1 https://github.com/doylelab/rxnpredict
+cd examples/blog_thermo_yield/scripts
+python rmg_load.py ../../RMG-database/input ../data        # tables from RMG-database (ast-parsed, nothing executed)
+python thermo.py ../data                                     # species / reaction / kinetics / NIST spreads
+python yields.py ../../rxnpredict ../../rxn_yields ../data   # yield copies and condition spread
+python overlap.py ../data ../../atom_mapping_gold ../../rxn_yields ../../rxnpredict
+python figures.py ../data ../figures
+</code></pre>
+<p>Versions: RMG-database commit <code>2cb99fa</code> (15 November 2026), rxn_yields <code>d9e6b87</code>, rxnpredict <code>57e15fd</code> (MIT). RGD1 (CC BY 4.0) and RDB7 (CC BY 4.0) appear here only as structure samples.</p></div></article><section class="post-series" aria-label="The series"><h2>Reaction data, honestly — the series</h2><ol><li class="is-current"><span class="mono text-muted">01</span><span>Same reaction, different numbers</span></li><li><span class="mono text-muted">02</span><span><a href="/blog/eight-atom-mappers/">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></span></li><li><span class="mono text-muted">03</span><span><a href="/blog/mapper-agreement-beats-confidence/">Two mappers agreeing beats any single mapper&#x27;s confidence</a></span></li><li><span class="mono text-muted">04</span><span><a href="/blog/the-bug-in-my-metric/">The bug in my metric</a></span></li><li><span class="mono text-muted">05</span><span><a href="/blog/right-looking-maps-wrong-arrows/">A right-looking map can push electrons the wrong way</a></span></li><li><span class="mono text-muted">06</span><span><a href="/blog/ml-as-priors-not-answers/">ML as priors, not answers</a></span></li><li><span class="mono text-muted">07</span><span><a href="/blog/experiments-for-information-conditions-for-robustness/">Choose experiments for information, and conditions for robustness</a></span></li><li><span class="mono text-muted">08</span><span><a href="/blog/bo-vs-slsqp-vs-de/">Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism</a></span></li><li><span class="mono text-muted">09</span><span><a href="/blog/which-map-keeps-its-neighbours/">Which map of reaction space keeps its neighbours?</a></span></li><li><span class="mono text-muted">10</span><span><a href="/blog/who-owns-reaction-data/">Who owns reaction data? Licences across the thermo and kinetics datasets</a></span></li><li><span class="mono text-muted">11</span><span><a href="/blog/open-data-landscape/">Bond dissociation, A-factors and selectivity: the open data landscape</a></span></li><li><span class="mono text-muted">12</span><span><a href="/blog/reaction-datasets-are-islands/">Reaction datasets are islands</a></span></li><li><span class="mono text-muted">13</span><span><a href="/blog/count-the-hydrogens/">Count the hydrogens</a></span></li><li><span class="mono text-muted">14</span><span><a href="/blog/barrier-trends-survive-the-level-of-theory/">Barrier trends survive the level of theory; the offset doesn&#x27;t</a></span></li><li><span class="mono text-muted">15</span><span><a href="/blog/the-spread-ranks-errors/">An ensemble&#x27;s spread ranks its errors; it doesn&#x27;t size them</a></span></li><li><span class="mono text-muted">16</span><span><a href="/blog/searching-a-reaction-network-on-a-budget/">Searching a reaction network on a budget</a></span></li><li><span class="mono text-muted">17</span><span><a href="/blog/one-edit-away-reaction-cliffs/">One edit away: reaction cliffs and what fingerprints see</a></span></li><li><span class="mono text-muted">18</span><span><a href="/blog/can-your-fingerprint-tell-reactions-apart/">Can your reaction fingerprint tell two reactions apart?</a></span></li><li><span class="mono text-muted">19</span><span><a href="/blog/a-butina-cutoff-is-not-a-dial/">A Butina cutoff is not a dial</a></span></li></ol></section><nav class="post-pager mono" aria-label="Series navigation"><span></span><a href="/blog/eight-atom-mappers/">Eight atom mappers, 2,100 reactions, and the rule-based one wins &rarr;</a></nav><p class="blog-back mono" data-astro-cid-ijnerlr2> <a href="/blog/" data-astro-cid-ijnerlr2>&larr; All posts</a> &ensp; <a href="/" data-astro-cid-ijnerlr2>Home</a> </p></div></main>  </body></html>

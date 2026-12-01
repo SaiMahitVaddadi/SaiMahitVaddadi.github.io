@@ -1,0 +1,17 @@
+{
+ "total": 2698,
+ "A_mult": 860,
+ "A_add": 214,
+ "Ea": 701,
+ "both": 509,
+ "none": 1432,
+ "covariance": 0,
+ "reference_type": {
+  "experiment": 1366,
+  "review": 709,
+  "theory": 618,
+  "uncategorized": 4
+ },
+ "A_only": 565,
+ "Ea_only": 192
+}
