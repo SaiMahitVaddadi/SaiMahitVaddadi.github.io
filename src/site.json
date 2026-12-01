@@ -28,17 +28,18 @@
     "writing": "overview",
     "interactiverxn_public": true,
     "_interactiverxn_public": "false: prod's InteractiveRxn page shows screenshots and 'live demo coming soon'. true: prod links to /interactiverxn/ — then also run scripts/sync_interactiverxn.sh into dist/prod before deploy_prod.py.",
-    "hide_route_prefixes": ["/consulting/", "/about/colophon/"],
+    "hide_route_prefixes": ["/consulting/", "/about/colophon/", "/projects/lillyprop/", "/projects/abgym/"],
     "hide_links_to": ["Consulting", "ConsultHub", "ConsultStrategy", "ConsultSchedule", "ConsultProjects", "ConsultNews",
                       "ConsultSkills", "ConsultMcp", "ConsultAgents", "ConsultContact", "ConsultPublic",
                       "MorphogenHome", "MorphogenEngine", "MorphogenDemo", "MorphogenCase", "MorphogenPricing", "MorphogenCompany",
-                      "Colophon", "Post"],
+                      "Colophon", "Post", "LillyProp", "AbGym"],
     "remove_text": [
       [" ?Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>\\.", ""],
       [", and <a href=\"Colophon.dc.html\">Morphogen</a>, the generator that grew this site\\.", ", a reaction viewer and atom-mapping benchmark (in progress)."],
       [" Written up as <a href=\"Writing.dc.html\">a \\d+-post series</a>\\.", ""]
     ],
-    "redirect_hidden": {"/consulting/": "/", "/about/colophon/": "/about/", "/blog/*": "/blog/"}
+    "redirect_hidden": {"/consulting/": "/", "/about/colophon/": "/about/", "/blog/*": "/blog/",
+                        "/projects/lillyprop/": "/projects/", "/projects/abgym/": "/projects/"}
   },
 
   "pages": [
@@ -48,6 +49,8 @@
     {"route": "/projects/egat-molecules/", "dc": "EgatMolecules", "title": "EGAT for molecules — Mahit Vaddadi", "description": "EGAT on molecular property prediction against Chemprop, with a critique of the manuscript."},
     {"route": "/projects/egat-open-shell/", "dc": "EgatOpenShell", "title": "EGAT for open-shell molecules — Mahit Vaddadi", "description": "Bond dissociation energies, ionisation potentials and other radical thermochemistry with EGAT."},
     {"route": "/projects/rgd1/", "dc": "Rgd1", "title": "RGD1 reaction dataset — Mahit Vaddadi"},
+    {"route": "/projects/lillyprop/", "dc": "LillyProp", "title": "LillyPROP — Mahit Vaddadi", "description": "A registry-driven property-prediction framework across six molecular modalities, with the validation layer that decides whether a prediction is trustworthy."},
+    {"route": "/projects/abgym/", "dc": "AbGym", "title": "AbGym — Mahit Vaddadi", "description": "A zero-shot benchmark for antibody developability across protein language model families."},
     {"route": "/projects/model-gateway/", "dc": "ModelGateway", "title": "Model Gateway — Mahit Vaddadi", "description": "The platform that serves Lilly’s drug-discovery models to apps and LLM agents: architecture, load tests and my part in it."},
     {"route": "/projects/interactiverxn/", "dc": "InteractiveRxn", "title": "InteractiveRxn (work in progress) — Mahit Vaddadi", "app_banner": true},
     {"route": "/papers/", "dc": "Papers", "title": "Papers and talks — Mahit Vaddadi"},
@@ -75,7 +78,7 @@
     "_about": "Where each design-canvas artboard (X.dc.html) lives on the built site.",
     "Home": "/", "Main": "/projects/", "Papers": "/papers/", "Cv": "/resume/", "About": "/about/",
     "Colophon": "/about/colophon/", "Writing": "/blog/", "Post": "/blog/right-looking-maps-wrong-arrows/",
-    "Egat": "/projects/egat/", "EgatMolecules": "/projects/egat-molecules/", "EgatOpenShell": "/projects/egat-open-shell/", "Rgd1": "/projects/rgd1/", "ModelGateway": "/projects/model-gateway/",
+    "Egat": "/projects/egat/", "EgatMolecules": "/projects/egat-molecules/", "EgatOpenShell": "/projects/egat-open-shell/", "Rgd1": "/projects/rgd1/", "LillyProp": "/projects/lillyprop/", "AbGym": "/projects/abgym/", "ModelGateway": "/projects/model-gateway/",
     "InteractiveRxn": "/projects/interactiverxn/",
     "Consulting": "/consulting/", "ConsultHub": "/consulting/", "ConsultStrategy": "/consulting/strategy/",
     "ConsultSchedule": "/consulting/schedule/", "ConsultProjects": "/consulting/projects/", "ConsultNews": "/consulting/news/",
