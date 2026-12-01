@@ -8,6 +8,8 @@
 - https://saimahitvaddadi.github.io/
 - https://saimahitvaddadi.github.io/projects/
 - https://saimahitvaddadi.github.io/projects/egat/
+- https://saimahitvaddadi.github.io/projects/egat-molecules/
+- https://saimahitvaddadi.github.io/projects/egat-open-shell/
 - https://saimahitvaddadi.github.io/projects/rgd1/
 - https://saimahitvaddadi.github.io/projects/model-gateway/
 - https://saimahitvaddadi.github.io/projects/interactiverxn/
