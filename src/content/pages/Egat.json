@@ -10,151 +10,361 @@
   {
    "key": "Egat.002",
    "where": "p",
-   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2021–2025"
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2021–2024 · PhD, Savoie group, Purdue"
   },
   {
    "key": "Egat.003",
-   "where": "h1 · EGAT",
-   "text": "EGAT"
+   "where": "h1 · EGAT for reactions",
+   "text": "EGAT for reactions"
   },
   {
    "key": "Egat.004",
-   "where": "p · EGAT",
-   "text": "A graph neural network that lets bond features take part in attention, for predicting reaction and molecular properties."
+   "where": "p · EGAT for reactions",
+   "text": "Predicting activation energies straight from reactant and product graphs, and finding out exactly where that stops working."
   },
   {
    "key": "Egat.005",
-   "where": "p · EGAT",
-   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">complete</span> · graph neural networks · reactions · PhD"
+   "where": "p · EGAT for reactions",
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">published</span> · <em>J. Phys. Chem. A</em> 128(13), 2024 · graph neural networks · kinetics"
   },
   {
    "key": "Egat.006",
-   "where": "div · EGAT",
-   "text": "\n          <a href=\"https://github.com/SaiMahitVaddadi/ChemEGAT\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Code</a>\n          <a href=\"https://doi.org/10.1021/acs.jpca.3c07240\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Paper (J. Phys. Chem. A)</a>\n          <a href=\"https://github.com/SaiMahitVaddadi/RGD1_EGAT_Paper_Files\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Paper files</a>\n        "
+   "where": "div · EGAT for reactions",
+   "text": "\n          <a href=\"https://doi.org/10.1021/acs.jpca.3c07240\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Paper (J. Phys. Chem. A)</a>\n          <a href=\"https://chemrxiv.org/engage/chemrxiv/article-details/65410dc248dad23120c6e954\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Preprint (ChemRxiv)</a>\n          <a href=\"https://github.com/SaiMahitVaddadi/ChemEGAT\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Code</a>\n          <a href=\"https://github.com/SaiMahitVaddadi/RGD1_EGAT_Paper_Files\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Paper files</a>\n        "
   },
   {
    "key": "Egat.007",
-   "where": "p · EGAT",
+   "where": "p · EGAT for reactions",
    "text": "~4 <span style=\"font-size: 20px\">kcal/mol</span>"
   },
   {
    "key": "Egat.008",
-   "where": "p · EGAT",
-   "text": "MAE on held-out RGD1 reactions, matched by every attention variant tested"
+   "where": "p · EGAT for reactions",
+   "text": "Mean absolute error on 12,139 held-out RGD1 reactions, reached by every architecture we tried"
   },
   {
    "key": "Egat.009",
-   "where": "p · EGAT",
-   "text": "3 shifts"
+   "where": "p · EGAT for reactions",
+   "text": "73%"
   },
   {
    "key": "Egat.010",
-   "where": "p · EGAT",
-   "text": "External tests that change mechanism, molecularity or reactant size, where errors rise sharply"
+   "where": "p · EGAT for reactions",
+   "text": "Of the 100 worst predictions were unintended transition states, against 1% of the 100 best"
   },
   {
    "key": "Egat.011",
-   "where": "p · EGAT",
-   "text": "Shared"
+   "where": "p · EGAT for reactions",
+   "text": "30"
   },
   {
    "key": "Egat.012",
-   "where": "p · EGAT",
-   "text": "Other graph-to-activation-energy models show the same limited transfer"
+   "where": "p · EGAT for reactions",
+   "text": "Citations so far (OpenAlex, December 2026), rising from 7 in 2024 to 12 in 2025"
   },
   {
    "key": "Egat.013",
-   "where": "p · EGAT",
-   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Notes"
+   "where": "p · EGAT for reactions",
+   "text": "One architecture, four projects"
   },
   {
    "key": "Egat.014",
-   "where": "p · EGAT",
-   "text": "Most graph networks for molecules pass messages between atoms and treat bonds as an afterthought. In a reaction, the bonds are the story: which ones break, which ones form. EGAT (edge-featured graph attention) puts bond features inside the attention step, so the model can weigh a neighbour by the bond that connects it, not just by the atom at the other end."
+   "where": "div · EGAT for reactions",
+   "text": "\n        <span style=\"display: block; padding: 12px 16px; border-radius: 6px; background: #122323; color: #EEF8F8\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for reactions</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #C5D5D5\">Published 2024 · you are here</span></span><a href=\"EgatMolecules.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for molecules</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Manuscript</span></a><a href=\"EgatOpenShell.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for open-shell</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Thesis chapter</span></a><a href=\"Rgd1.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">RGD1 dataset</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Published 2023</span></a>\n      "
   },
   {
    "key": "Egat.015",
-   "where": "p · EGAT",
-   "text": "It was the core of my PhD. I trained it on the RGD1 transition-state dataset to predict activation energies straight from reactant and product graphs. The <em>J. Phys. Chem. A</em> paper found that this architecture and several variants all reach the irreducible error of the data on held-out reactions, but transfer poorly to chemistry they haven’t seen. Later work applied the same architecture to molecular properties and to electron-ionization mass spectra."
+   "where": "p · EGAT for reactions",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
   },
   {
    "key": "Egat.016",
-   "where": "p · EGAT",
-   "text": "<b>What’s in the repo:</b> configuration-driven training for reaction and molecular property prediction, with the files behind the published results in a companion repository."
+   "where": "h2 · Why graph-to-barrier models plateau",
+   "text": "Why graph-to-barrier models plateau"
   },
   {
    "key": "Egat.017",
+   "where": "p · Why graph-to-barrier models plateau",
+   "text": "A reaction’s activation energy decides whether it happens on a useful timescale, and computing one properly means a transition-state search at the highest level of theory you can afford. Around 2020 several groups showed you could skip the search and predict the barrier from the reactant and product graphs alone, given a big enough dataset and a flexible enough network."
+  },
+  {
+   "key": "Egat.018",
+   "where": "p · Why graph-to-barrier models plateau",
+   "text": "Our group had just built that dataset: <a href=\"Rgd1.dc.html\">RGD1</a>, 176,992 reactions of C, H, N and O molecules with up to ten heavy atoms, each with a DFT-level transition state. I built EGAT (edge-featured graph attention) to test the idea on it. In a reaction the bonds are the story, so EGAT puts bond features inside the attention step: a neighbouring atom is weighted by the bond that connects it, not just by the atom at the other end."
+  },
+  {
+   "key": "Egat.019",
+   "where": "p · Why graph-to-barrier models plateau",
+   "text": "The paper’s real contribution turned out to be the diagnosis rather than the architecture. Every reasonable model hits the same error floor, the floor is set by the data, and none of them transfer to reactions that differ from what they were trained on."
+  },
+  {
+   "key": "Egat.020",
+   "where": "p · Why graph-to-barrier models plateau",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
+  },
+  {
+   "key": "Egat.021",
+   "where": "h2 · How the study was set up",
+   "text": "How the study was set up"
+  },
+  {
+   "key": "Egat.022",
+   "where": "h3 · Data",
+   "text": "Data"
+  },
+  {
+   "key": "Egat.023",
+   "where": "p · Data",
+   "text": "RGD1 transition states were found by graph enumeration of reactions from PubChem reactants, double-ended searches at GFN2-xTB, then refinement at B3LYP-D3/TZVP. Before training I removed reactions that differed only by tautomer (to stop leakage between splits) and kept the lowest-barrier transition state for each reaction, leaving 135,455 distinct reactions. These were split 80/10/10 at random, with one direction of each reaction only."
+  },
+  {
+   "key": "Egat.024",
+   "where": "h3 · Model",
+   "text": "Model"
+  },
+  {
+   "key": "Egat.025",
+   "where": "p · Model",
+   "text": "Each reaction is two graphs, reactant and product, with atom features (element, charge, hybridisation, neighbours, ring membership) and bond features (order, conjugation, ring, stereochemistry). Stacked EGAT layers update both atom and bond fingerprints; the difference between product and reactant fingerprints is pooled into one fixed-length reaction vector, and a small feed-forward stack makes the prediction. Four heads share that encoder:"
+  },
+  {
+   "key": "Egat.026",
+   "where": "li · Model",
+   "text": "<b>G → E<sub>a</sub></b>: graphs only."
+  },
+  {
+   "key": "Egat.027",
+   "where": "li · Model",
+   "text": "<b>G, ΔH<sub>r</sub> → E<sub>a</sub></b>: the reaction enthalpy as an extra input."
+  },
+  {
+   "key": "Egat.028",
+   "where": "li · Model",
+   "text": "<b>G → BEP</b>: the network predicts the slope and intercept of a Bell–Evans–Polanyi line, and E<sub>a</sub> = αΔH<sub>r</sub> + β. The hope was that a physics-shaped output would transfer better."
+  },
+  {
+   "key": "Egat.029",
+   "where": "li · Model",
+   "text": "<b>G → ΔH<sub>r</sub>, E<sub>a</sub></b>: multi-task, predicting both (loss weighted 0.8/0.2 towards E<sub>a</sub>), so ΔH<sub>r</sub> is needed only during training."
+  },
+  {
+   "key": "Egat.030",
+   "where": "p · Model",
+   "text": "Every variant was trained as a five-model ensemble (Adam, batch 50, learning-rate warm-up then exponential decay, early stopping), alongside matching Chemprop D-MPNN models using the hyperparameters Heid and co-workers published."
+  },
+  {
+   "key": "Egat.031",
+   "where": "h3 · Experiments beyond the test score",
+   "text": "Experiments beyond the test score"
+  },
+  {
+   "key": "Egat.032",
+   "where": "li · Experiments beyond the test score",
+   "text": "<b>Learning curves</b> from 10k to 100k training reactions, to see whether more data would still help."
+  },
+  {
+   "key": "Egat.033",
+   "where": "li · Experiments beyond the test score",
+   "text": "<b>An outlier audit.</b> For the 100 best- and 100 worst-predicted test reactions we reran the transition-state search with 10 conformers instead of 3, and ran DFT-level intrinsic reaction coordinate (IRC) calculations to check that each transition state really connects the labelled reactant and product."
+  },
+  {
+   "key": "Egat.034",
+   "where": "li · Experiments beyond the test score",
+   "text": "<b>Transfer case studies.</b> Train on one slice of RGD1 and test on the rest, slicing by bonds broken and formed (b2f2 against everything else), by molecularity (R1P1, R2P2) and by size (3–7 against 8–10 heavy atoms). Then pre-train on one slice and fine-tune on another."
+  },
+  {
+   "key": "Egat.035",
+   "where": "h2 · The model and the task",
+   "text": "The model and the task"
+  },
+  {
+   "key": "Egat.036",
+   "where": "figcaption · The model and the task",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · The task. A barrier predicted from two graphs, optionally helped by ΔH<sub>r</sub>, and why the label itself depends on which conformers were sampled."
+  },
+  {
+   "key": "Egat.037",
+   "where": "figcaption · The model and the task",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · The architecture. Atom and bond fingerprints for reactant and product, differenced and pooled into one reaction fingerprint."
+  },
+  {
+   "key": "Egat.038",
+   "where": "p · The model and the task",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
+  },
+  {
+   "key": "Egat.039",
+   "where": "h2 · What we found",
+   "text": "What we found"
+  },
+  {
+   "key": "Egat.040",
+   "where": "h3 · 1 · Every model lands at about 4 kcal/mol",
+   "text": "1 · Every model lands at about 4 kcal/mol"
+  },
+  {
+   "key": "Egat.041",
+   "where": "p · 1 · Every model lands at about 4 kcal/mol",
+   "text": "All four EGAT heads reach a test MAE of about 4 kcal/mol with negligible bias. The graph-only model is the weakest, but only by about 0.5 kcal/mol against the best (G → BEP), and the spread across each ensemble is of the same size. The best EGAT model edges the best Chemprop model, by too little to call. Median errors are 2–3 kcal/mol, so the mean is being pulled up by a tail."
+  },
+  {
+   "key": "Egat.042",
+   "where": "p · 1 · Every model lands at about 4 kcal/mol",
+   "text": "The learning curves say the ceiling is not a lack of data. Going from 10k to 40k reactions cuts error from about 8 to 5.5 kcal/mol, but 75k to 100k buys less than 1 kcal/mol, and extrapolating to a million reactions predicts only about 0.1 kcal/mol more."
+  },
+  {
+   "key": "Egat.043",
+   "where": "h3 · 2 · The tail is the dataset, not the model",
+   "text": "2 · The tail is the dataset, not the model"
+  },
+  {
+   "key": "Egat.044",
+   "where": "p · 2 · The tail is the dataset, not the model",
+   "text": "There are 796 test reactions (about 7%) with errors above 10.2 kcal/mol, three robust standard deviations; normal statistics would predict about 14. Different architectures fail on the same reactions. The outlier audit explains why:"
+  },
+  {
+   "key": "Egat.045",
+   "where": "li · 2 · The tail is the dataset, not the model",
+   "text": "Re-sampling conformers lowered the barrier by about 2.5 kcal/mol on average for the best-predicted reactions and about 6.5 kcal/mol for the worst, by up to 30 kcal/mol. The model was often right and the label too high."
+  },
+  {
+   "key": "Egat.046",
+   "where": "li · 2 · The tail is the dataset, not the model",
+   "text": "73% of the 100 worst predictions were <b>unintended</b>: the saddle point connects a different reactant or product from the one labelled. Among the 100 best it was 1%. In the 1,000 worst training reactions it was 63.8%."
+  },
+  {
+   "key": "Egat.047",
+   "where": "li · 2 · The tail is the dataset, not the model",
+   "text": "Dropping the three-sigma outliers improves every model by 1–2 kcal/mol."
+  },
+  {
+   "key": "Egat.048",
+   "where": "p · 2 · The tail is the dataset, not the model",
+   "text": "Together these put RGD1’s irreducible error for this task at roughly 1–2 kcal/mol from imperfect filtering of unintended transition states plus 2–3 kcal/mol from incomplete conformer sampling: about the 4 kcal/mol every model reaches."
+  },
+  {
+   "key": "Egat.049",
+   "where": "h3 · 3 · None of them transfer",
+   "text": "3 · None of them transfer"
+  },
+  {
+   "key": "Egat.050",
+   "where": "p · 3 · None of them transfer",
+   "text": "Trained on one slice of reaction space and tested on another, every model fails. The drop for unseen reaction classes is far larger than the smaller training set explains, and often worse than predicting the training mean. That held whether the slice was bond-change type, molecularity or size, reactions we expected to share mechanisms. ΔH<sub>r</sub> helped only marginally, the BEP head did not rescue transfer, Chemprop did better than EGAT out of distribution except on larger reactants, and neither was reliable. Out-of-distribution validation error barely moves during training, and pre-training on one class then fine-tuning on another forgets the first class within one epoch."
+  },
+  {
+   "key": "Egat.051",
    "where": "h2 · Figures from the paper",
    "text": "Figures from the paper"
   },
   {
-   "key": "Egat.018",
+   "key": "Egat.052",
    "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · Edge-featured attention. Bond features join both atoms in scoring each neighbour (schematic, redrawn for the site)."
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Accuracy on held-out RGD1 reactions, learning curves, and the parity plot for G → BEP."
   },
   {
-   "key": "Egat.019",
-   "where": "span · Figures from the paper",
-   "text": "Fig. 3 · in the published paper"
-  },
-  {
-   "key": "Egat.020",
-   "where": "span · Figures from the paper",
-   "text": "Predicted vs computed activation energies on held-out RGD1 reactions"
-  },
-  {
-   "key": "Egat.021",
-   "where": "span · Figures from the paper",
-   "text": "Open it in J. Phys. Chem. A →"
-  },
-  {
-   "key": "Egat.022",
+   "key": "Egat.053",
    "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Predicted against computed activation energies on held-out RGD1 reactions (~4 kcal/mol MAE)."
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 4</b> · Where the outliers come from: shared failures, under-sampled conformers and unintended transition states."
   },
   {
-   "key": "Egat.023",
-   "where": "span · Figures from the paper",
-   "text": "Fig. 4 · in the published paper"
-  },
-  {
-   "key": "Egat.024",
-   "where": "span · Figures from the paper",
-   "text": "How error rises on external sets that change mechanism, molecularity or reactant size"
-  },
-  {
-   "key": "Egat.025",
-   "where": "span · Figures from the paper",
-   "text": "Open it in J. Phys. Chem. A →"
-  },
-  {
-   "key": "Egat.026",
+   "key": "Egat.054",
    "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 4</b> · Error on external sets that differ in mechanism, molecularity or reactant size."
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 5</b> · Transfer. Models trained on one class of reactions and tested on others."
   },
   {
-   "key": "Egat.027",
+   "key": "Egat.055",
    "where": "p · Figures from the paper",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Impact"
+  },
+  {
+   "key": "Egat.056",
+   "where": "h2 · How the field has used it",
+   "text": "How the field has used it"
+  },
+  {
+   "key": "Egat.057",
+   "where": "p · How the field has used it",
+   "text": "The paper has 30 citations (7 in 2024, 12 in 2025, 11 so far in 2026). Counts are from <a href=\"https://openalex.org/\">OpenAlex</a> on 1 December 2026. Google Scholar usually shows somewhat higher numbers because it also counts preprints, theses and slides."
+  },
+  {
+   "key": "Egat.058",
+   "where": "p · How the field has used it",
+   "text": "Most of the citing work goes in the direction the conclusions point: away from 2D graphs alone and towards geometry, electronic structure and better transition-state data. The most-cited citing papers:"
+  },
+  {
+   "key": "Egat.059",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2024</span><span><span style=\"display: block\">High-throughput QTAIM for geometric deep learning of molecular and reaction properties</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Digital Discovery</em> · Vargas et al., UCLA</span></span>"
+  },
+  {
+   "key": "Egat.060",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2025</span><span><span style=\"display: block\">A computational renaissance in high-energy density materials research</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Chemical Reviews</em> · Gao et al.</span></span>"
+  },
+  {
+   "key": "Egat.061",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2025</span><span><span style=\"display: block\">Computational tools for predicting site- and regioselectivity of organic reactions</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Chemical Science</em> review · Sigmund et al., AstraZeneca</span></span>"
+  },
+  {
+   "key": "Egat.062",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2024</span><span><span style=\"display: block\">3DReact: geometric deep learning for chemical reactions</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>J. Chem. Inf. Model.</em> · van Gerwen et al., EPFL</span></span>"
+  },
+  {
+   "key": "Egat.063",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2025</span><span><span style=\"display: block\">Chemical reaction networks from scratch with reaction prediction and kinetics-guided exploration</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>J. Chem. Theory Comput.</em> · Woulfe et al., Purdue</span></span>"
+  },
+  {
+   "key": "Egat.064",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2025</span><span><span style=\"display: block\">GoFlow: transition-state geometry prediction with flow matching</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Digital Discovery</em> · Galustian et al., TU Wien</span></span>"
+  },
+  {
+   "key": "Egat.065",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2026</span><span><span style=\"display: block\">ChemTorch: a framework for benchmarking reaction property prediction models</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>J. Chem. Inf. Model.</em> · De Landsheere et al., TU Wien</span></span>"
+  },
+  {
+   "key": "Egat.066",
+   "where": "p · How the field has used it",
+   "text": "The dataset underneath it has travelled further. RGD1 (Zhao, Vaddadi et al., <em>Scientific Data</em> 2023) has 81 citations, including the Chemprop software paper, a <em>Chemical Reviews</em> article on data for ML potentials, and transition-state generators in <em>Nature Computational Science</em>, <em>Nature Communications</em> and <em>Nature Machine Intelligence</em>. More on the <a href=\"Rgd1.dc.html\">RGD1 page</a>."
+  },
+  {
+   "key": "Egat.067",
+   "where": "h3 · What came next",
+   "text": "What came next"
+  },
+  {
+   "key": "Egat.068",
+   "where": "p · What came next",
+   "text": "The two open problems from this paper, label noise and transfer across reaction classes, are what my current work is about. <a href=\"InteractiveRxn.dc.html\">InteractiveRxn</a> applies the RGD1-style analysis to every public reaction dataset, looks at how reaction-aware splits change the picture, and asks which barriers are additive in their reaction centres. The same architecture also went on to <a href=\"EgatMolecules.dc.html\">molecules</a> and <a href=\"EgatOpenShell.dc.html\">open-shell species</a>."
+  },
+  {
+   "key": "Egat.069",
+   "where": "p · What came next",
    "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
   },
   {
-   "key": "Egat.028",
-   "where": "a · Figures from the paper",
+   "key": "Egat.070",
+   "where": "a · What came next",
    "text": "Mahit Vaddadi"
   },
   {
-   "key": "Egat.029",
-   "where": "p · Figures from the paper",
+   "key": "Egat.071",
+   "where": "p · What came next",
    "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
   },
   {
-   "key": "Egat.030",
-   "where": "div · Figures from the paper",
+   "key": "Egat.072",
+   "where": "div · What came next",
    "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
   },
   {
-   "key": "Egat.031",
-   "where": "div · Figures from the paper",
+   "key": "Egat.073",
+   "where": "div · What came next",
    "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
   }
  ]

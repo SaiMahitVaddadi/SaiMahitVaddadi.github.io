@@ -10,7 +10,7 @@
   {
    "key": "ModelGateway.002",
    "where": "p",
-   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Industry 2025–present"
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Industry 2025–present · client work at Eli Lilly"
   },
   {
    "key": "ModelGateway.003",
@@ -20,146 +20,216 @@
   {
    "key": "ModelGateway.004",
    "where": "p · Model Gateway",
-   "text": "The platform that serves Lilly’s machine-learning and computational models to scientists, discovery pipelines and LLM agents, with versioning, access control and autoscaling in one place."
+   "text": "The platform that registers, versions, secures and serves Lilly’s drug-discovery models to applications, design tools and LLM agents."
   },
   {
    "key": "ModelGateway.005",
    "where": "p · Model Gateway",
-   "text": "<span style=\"border: 1px solid #007273; color: #007273; padding: 1px 6px\">active</span> · MLOps · Kubernetes · drug discovery · client work"
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">active</span> · arXiv 2512.05462 · MLOps · Kubernetes · client work"
   },
   {
    "key": "ModelGateway.006",
    "where": "div · Model Gateway",
-   "text": "\n          <a href=\"https://arxiv.org/abs/2512.05462\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Paper (arXiv preprint)</a>\n        "
+   "text": "\n          <a href=\"https://arxiv.org/abs/2512.05462\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Preprint (arXiv)</a>\n        "
   },
   {
    "key": "ModelGateway.007",
    "where": "p · Model Gateway",
-   "text": "0% <span style=\"font-size: 20px\">failures</span>"
+   "text": "0%"
   },
   {
    "key": "ModelGateway.008",
    "where": "p · Model Gateway",
-   "text": "submitting and collecting jobs, up to 10,000 simultaneous clients in load tests"
+   "text": "Failed requests with up to 10,000 simultaneous clients submitting and collecting model jobs"
   },
   {
    "key": "ModelGateway.009",
    "where": "p · Model Gateway",
-   "text": "1,114 <span style=\"font-size: 20px\">req/s</span>"
+   "text": "1,114 <span style=\"font-size: 20px\">/s</span>"
   },
   {
    "key": "ModelGateway.010",
    "where": "p · Model Gateway",
-   "text": "peak result retrieval, at 1,000 users"
+   "text": "Results returned per second at 1,000 clients, on a single 16-core test machine"
   },
   {
    "key": "ModelGateway.011",
    "where": "p · Model Gateway",
-   "text": "445 <span style=\"font-size: 20px\">req/s</span>"
+   "text": "1"
   },
   {
    "key": "ModelGateway.012",
    "where": "p · Model Gateway",
-   "text": "peak job submission, at 1,000 users"
+   "text": "Citation so far for the December 2025 preprint (OpenAlex)"
   },
   {
    "key": "ModelGateway.013",
    "where": "p · Model Gateway",
-   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Notes"
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
   },
   {
    "key": "ModelGateway.014",
-   "where": "p · Model Gateway",
-   "text": "A drug-discovery group ends up with hundreds of models: property predictors, structure tools, consensus models built from other models. Without one place to find, version and call them, results stop being reproducible and every team writes its own wrappers. Model Gateway is that place. It runs on Kubernetes, takes jobs asynchronously through a queue, and scales workers with the length of that queue."
+   "where": "h2 · One front door for every model",
+   "text": "One front door for every model"
   },
   {
    "key": "ModelGateway.015",
-   "where": "p · Model Gateway",
-   "text": "My part is the path in and the path out. I wrote the CLI that takes a model from a local training run to a registered, versioned model on the gateway, the CI/CD that builds and tests its images, and the testing harness for new models. The same models are called by virtual-screening and generative-design pipelines, inside design tools, and as tools for LLM agents."
+   "where": "p · One front door for every model",
+   "text": "A drug-discovery group ends up with a great many models: property predictors for small molecules, peptides and proteins, structure tools, and consensus models built from other models. Before Model Gateway, each owner at Lilly managed their own, which made models hard to find, results hard to reproduce across versions, and access inconsistent between teams."
   },
   {
    "key": "ModelGateway.016",
-   "where": "p · Model Gateway",
-   "text": "<b>Client work.</b> Architecture and numbers here are the ones published in the paper; anything beyond that belongs to the client."
+   "where": "p · One front door for every model",
+   "text": "Model Gateway is the central platform that replaced that: a cloud service where model owners register and version models, administrators control access and scaling, and any client, from a web app to a molecular design suite to an LLM agent, submits a molecule and collects a result through one API."
   },
   {
    "key": "ModelGateway.017",
-   "where": "h2 · Figures from the paper",
-   "text": "Figures from the paper"
+   "where": "p · One front door for every model",
+   "text": "<b>My part is the path in and the path out.</b> I wrote the CLI that takes a model from a local training run to a registered, versioned model on the gateway, the CI/CD that builds and tests its images, and the testing harness for new models. The public preprint (v1, December 2025) is by Yan-Shiun Wu and Nathan Morin; I am a co-author on the revised version for <em>Drug Discovery Today</em> (2026)."
   },
   {
    "key": "ModelGateway.018",
-   "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · The Model Gateway ecosystem: agents and applications above, the gateway in the middle, models below (redrawn from the paper)."
+   "where": "p · One front door for every model",
+   "text": "This is client work: the architecture and numbers here are the ones in the public preprint, and anything beyond that belongs to the client."
   },
   {
    "key": "ModelGateway.019",
-   "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · Asynchronous model execution. Jobs get a workflow ID, wait in a first-in, first-out queue, and run on workers that scale with it (redrawn from the paper)."
+   "where": "p · One front door for every model",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
   },
   {
    "key": "ModelGateway.020",
-   "where": "span · Figures from the paper",
-   "text": "Fig. 3 · in the published paper"
+   "where": "h2 · How it is built and tested",
+   "text": "How it is built and tested"
   },
   {
    "key": "ModelGateway.021",
-   "where": "span · Figures from the paper",
-   "text": "Requests and failures per second, response times and users over a Locust load test"
+   "where": "li · How it is built and tested",
+   "text": "<b>Platform:</b> containerised models on a Kubernetes cluster, with a model owner control panel, platform admin tools, and an API for clients."
   },
   {
    "key": "ModelGateway.022",
-   "where": "span · Figures from the paper",
-   "text": "Open it in the arXiv preprint →"
+   "where": "li · How it is built and tested",
+   "text": "<b>Execution:</b> asynchronous. A client submits a job and gets an ID back at once; the job runs from a queue on a Redis cluster (three primaries, three workers), and the client collects the result later. Model metadata lives in Postgres."
   },
   {
    "key": "ModelGateway.023",
-   "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Load testing with Locust: requests and failures per second, response times and users over a run."
+   "where": "li · How it is built and tested",
+   "text": "<b>Model management:</b> version control, per-model access control, elastic scaling, and dynamic consensus models that combine several underlying models into one prediction."
   },
   {
    "key": "ModelGateway.024",
-   "where": "span · Figures from the paper",
-   "text": "Fig. 4 · in the published paper"
+   "where": "li · How it is built and tested",
+   "text": "<b>Training and deployment:</b> a pipeline from research data to trained, registered and deployed models."
   },
   {
    "key": "ModelGateway.025",
-   "where": "span · Figures from the paper",
-   "text": "Response time and success rate for submitting jobs and fetching results, 1 to 100,000 simulated users"
+   "where": "li · How it is built and tested",
+   "text": "<b>Load test:</b> Locust, run from a GitHub Codespace (16 vCPUs, 64 GB), ramping from 1 to 100,000 simulated clients over 10-minute runs, each submitting a consensus hepatocyte model job on caffeine and then retrieving the result."
   },
   {
    "key": "ModelGateway.026",
-   "where": "span · Figures from the paper",
-   "text": "Open it in the arXiv preprint →"
+   "where": "h2 · Architecture",
+   "text": "Architecture"
   },
   {
    "key": "ModelGateway.027",
-   "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 4</b> · Response time and success rate for job submission and result retrieval, from 1 to 100,000 simulated users."
+   "where": "figcaption · Architecture",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · The ecosystem: agents and apps on top, the gateway in the middle, models underneath."
   },
   {
    "key": "ModelGateway.028",
-   "where": "p · Figures from the paper",
-   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+   "where": "figcaption · Architecture",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · Training and deployment pipeline."
   },
   {
    "key": "ModelGateway.029",
-   "where": "a · Figures from the paper",
-   "text": "Mahit Vaddadi"
+   "where": "figcaption · Architecture",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Asynchronous submit-then-collect execution."
   },
   {
    "key": "ModelGateway.030",
-   "where": "p · Figures from the paper",
-   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+   "where": "p · Architecture",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
   },
   {
    "key": "ModelGateway.031",
-   "where": "div · Figures from the paper",
-   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+   "where": "h2 · Load-test results",
+   "text": "Load-test results"
   },
   {
    "key": "ModelGateway.032",
-   "where": "div · Figures from the paper",
+   "where": "p · Load-test results",
+   "text": "<b>Submitting jobs.</b> Every request succeeded up to 10,000 simultaneous clients. Throughput peaked at about 445 requests per second at 1,000 clients and eased to 376 at 10,000, while median response time grew from 0.6 s to 24 s. At 100,000 clients the single test machine saturated and only 1% of submissions succeeded."
+  },
+  {
+   "key": "ModelGateway.033",
+   "where": "p · Load-test results",
+   "text": "<b>Collecting results.</b> Every request succeeded at every load, including 100,000 clients, though throughput there fell to about 10 per second. Throughput reached about 1,114 requests per second at 1,000 clients with a 3 ms median response; at 100,000 the median rose to 3.3 s."
+  },
+  {
+   "key": "ModelGateway.034",
+   "where": "p · Load-test results",
+   "text": "The limit in these tests is the one test machine, not the design: the platform scales horizontally, which the preprint leaves for future work along with deeper integration of generative design tools and LLM agents."
+  },
+  {
+   "key": "ModelGateway.035",
+   "where": "h2 · Load testing",
+   "text": "Load testing"
+  },
+  {
+   "key": "ModelGateway.036",
+   "where": "figcaption · Load testing",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 4</b> · A Locust run: throughput, failures, response times and user count."
+  },
+  {
+   "key": "ModelGateway.037",
+   "where": "figcaption · Load testing",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 5</b> · Job submission success rate."
+  },
+  {
+   "key": "ModelGateway.038",
+   "where": "figcaption · Load testing",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 6</b> · Result retrieval success rate."
+  },
+  {
+   "key": "ModelGateway.039",
+   "where": "p · Load testing",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Impact"
+  },
+  {
+   "key": "ModelGateway.040",
+   "where": "h2 · Where its impact shows",
+   "text": "Where its impact shows"
+  },
+  {
+   "key": "ModelGateway.041",
+   "where": "p · Where its impact shows",
+   "text": "The arXiv preprint has one citation so far (OpenAlex, December 2026), which is expected for an engineering paper about one company’s infrastructure. Its impact is inside Lilly, where it is how models reach the virtual-screening and generative-design pipelines, design tools and LLM agents that call them."
+  },
+  {
+   "key": "ModelGateway.042",
+   "where": "p · Where its impact shows",
+   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+  },
+  {
+   "key": "ModelGateway.043",
+   "where": "a · Where its impact shows",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "ModelGateway.044",
+   "where": "p · Where its impact shows",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "ModelGateway.045",
+   "where": "div · Where its impact shows",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "ModelGateway.046",
+   "where": "div · Where its impact shows",
    "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
   }
  ]

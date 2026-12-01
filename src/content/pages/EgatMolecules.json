@@ -1,0 +1,366 @@
+{
+ "page": "EgatMolecules",
+ "route": "/projects/egat-molecules/",
+ "blocks": [
+  {
+   "key": "EgatMolecules.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "EgatMolecules.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2023–2025 · manuscript and thesis chapters 4 and 6"
+  },
+  {
+   "key": "EgatMolecules.003",
+   "where": "h1 · EGAT for molecules",
+   "text": "EGAT for molecules"
+  },
+  {
+   "key": "EgatMolecules.004",
+   "where": "p · EGAT for molecules",
+   "text": "The same edge-featured attention model aimed at molecular properties: single-task, multi-task, one model trained on everything, and a pre-trained “large property model”."
+  },
+  {
+   "key": "EgatMolecules.005",
+   "where": "p · EGAT for molecules",
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">unpublished</span> · ChemEGAT manuscript · uncertainty · multi-task learning"
+  },
+  {
+   "key": "EgatMolecules.006",
+   "where": "div · EGAT for molecules",
+   "text": "\n          <a href=\"https://github.com/SaiMahitVaddadi/ChemEGAT\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Code</a>\n          <a href=\"Egat.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Reaction paper it builds on</a>\n        "
+  },
+  {
+   "key": "EgatMolecules.007",
+   "where": "p · EGAT for molecules",
+   "text": "0.45 <span style=\"font-size: 20px\">vs 0.45</span>"
+  },
+  {
+   "key": "EgatMolecules.008",
+   "where": "p · EGAT for molecules",
+   "text": "ESOL solubility MAE (log units), EGAT with residual connections against Chemprop. Base EGAT: 0.55"
+  },
+  {
+   "key": "EgatMolecules.009",
+   "where": "p · EGAT for molecules",
+   "text": "65%"
+  },
+  {
+   "key": "EgatMolecules.010",
+   "where": "p · EGAT for molecules",
+   "text": "Of PCQMv2 test molecules where Chemprop beats EGAT on the HOMO–LUMO gap"
+  },
+  {
+   "key": "EgatMolecules.011",
+   "where": "p · EGAT for molecules",
+   "text": "~98%"
+  },
+  {
+   "key": "EgatMolecules.012",
+   "where": "p · EGAT for molecules",
+   "text": "Of molecules in the combined “global” dataset carry only one property label"
+  },
+  {
+   "key": "EgatMolecules.013",
+   "where": "p · EGAT for molecules",
+   "text": "One architecture, four projects"
+  },
+  {
+   "key": "EgatMolecules.014",
+   "where": "div · EGAT for molecules",
+   "text": "\n        <a href=\"Egat.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for reactions</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Published 2024</span></a><span style=\"display: block; padding: 12px 16px; border-radius: 6px; background: #122323; color: #EEF8F8\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for molecules</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #C5D5D5\">Manuscript · you are here</span></span><a href=\"EgatOpenShell.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for open-shell</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Thesis chapter</span></a><a href=\"Rgd1.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">RGD1 dataset</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Published 2023</span></a>\n      "
+  },
+  {
+   "key": "EgatMolecules.015",
+   "where": "p · EGAT for molecules",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
+  },
+  {
+   "key": "EgatMolecules.016",
+   "where": "h2 · Can a reaction model do molecules?",
+   "text": "Can a reaction model do molecules?"
+  },
+  {
+   "key": "EgatMolecules.017",
+   "where": "p · Can a reaction model do molecules?",
+   "text": "After the <a href=\"Egat.dc.html\">reaction paper</a>, the obvious question was whether edge-featured attention earns its keep on the much larger world of molecular property prediction, where Chemprop’s directed message passing is the standard to beat. The second question, which I think is the more useful one, was <em>where</em> the errors and the uncertainty live inside a dataset."
+  },
+  {
+   "key": "EgatMolecules.018",
+   "where": "p · Can a reaction model do molecules?",
+   "text": "The work is written up as the ChemEGAT manuscript and as chapters 4 and 6 of my thesis. It has not been published. Below is a summary, then my own critique of the manuscript as it stands and why I still think it matters."
+  },
+  {
+   "key": "EgatMolecules.019",
+   "where": "p · Can a reaction model do molecules?",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
+  },
+  {
+   "key": "EgatMolecules.020",
+   "where": "h2 · How the study was set up",
+   "text": "How the study was set up"
+  },
+  {
+   "key": "EgatMolecules.021",
+   "where": "h3 · Data",
+   "text": "Data"
+  },
+  {
+   "key": "EgatMolecules.022",
+   "where": "li · Data",
+   "text": "<b>Experimental, single-task:</b> ESOL (solubility), FreeSolv (hydration free energy, 641 molecules), Lipophilicity (log D) and the larger Heid-SAMPL log P set compiled by Greenman and co-workers."
+  },
+  {
+   "key": "EgatMolecules.023",
+   "where": "li · Data",
+   "text": "<b>Computed:</b> PCQMv2 HOMO–LUMO gaps (single-task, by far the largest set) and the 12 QM9 properties (multi-task). QM9, PCQMv2 and Heid-SAMPL use the splits from the Chemprop paper (Heid et al.); the MoleculeNet sets use in-house random 80/10/10 splits."
+  },
+  {
+   "key": "EgatMolecules.024",
+   "where": "li · Data",
+   "text": "<b>Global:</b> the union of everything, keeping molecules with missing labels, split 80/10/10 within bins of how many datasets each molecule appears in. QM8 excitation energies were added to test transfer to properties the model had not seen."
+  },
+  {
+   "key": "EgatMolecules.025",
+   "where": "li · Data",
+   "text": "<b>Pre-training (thesis ch. 6):</b> Savoie-Auto3D, about 12 million PubChem molecules with Auto3D geometries and 23 properties from GFN2-xTB or PubChem."
+  },
+  {
+   "key": "EgatMolecules.026",
+   "where": "h3 · Model",
+   "text": "Model"
+  },
+  {
+   "key": "EgatMolecules.027",
+   "where": "p · Model",
+   "text": "Molecular graph → stacked EGAT layers → pooling → feed-forward predictor, with integer-coded atom features where Chemprop uses one-hot vectors. On top of the base model I tested residual connections in several places (nodes, edges, specific layer passes and an activation-gated final residual), layer normalisation for multi-task runs, and two multi-task heads: one shared feed-forward stack (<b>FFNN</b>) or a small separate head per property on a shared fingerprint (<b>SubNet</b>). Missing labels are masked out of the loss and the loss is rescaled by the number of labels present."
+  },
+  {
+   "key": "EgatMolecules.028",
+   "where": "p · Model",
+   "text": "All models are five-model ensembles, trained with an MAE loss, warm-up then cosine decay and early stopping; the ensemble standard deviation is the uncertainty. Chemprop baselines use their published settings. Beyond MAE, comparisons use paired statistics: per-molecule win rates, McNemar’s test and Tukey HSD intervals."
+  },
+  {
+   "key": "EgatMolecules.029",
+   "where": "h3 · Where the error lives",
+   "text": "Where the error lives"
+  },
+  {
+   "key": "EgatMolecules.030",
+   "where": "p · Where the error lives",
+   "text": "For each test set I binned molecules by target value, counted how many molecules fall in each bin, and plotted the bin’s mean error and mean uncertainty against that local density. This is the analysis I would keep from the whole project."
+  },
+  {
+   "key": "EgatMolecules.031",
+   "where": "h3 · Large property model",
+   "text": "Large property model"
+  },
+  {
+   "key": "EgatMolecules.032",
+   "where": "p · Large property model",
+   "text": "For chapter 6 the EGAT encoder was pre-trained on Savoie-Auto3D (and, for comparison, a 40k subset and QM8), then frozen; only the predictor head was fine-tuned on ESOL, with training sets from 400 molecules down to 5. BERT- and GPT-style language models were run on the same tasks."
+  },
+  {
+   "key": "EgatMolecules.033",
+   "where": "h2 · Set-up",
+   "text": "Set-up"
+  },
+  {
+   "key": "EgatMolecules.034",
+   "where": "figcaption · Set-up",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · Tasks and workflows covered: direct, multi-task and mixed-in descriptors."
+  },
+  {
+   "key": "EgatMolecules.035",
+   "where": "figcaption · Set-up",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · Architecture, with the residual and multi-task head variants."
+  },
+  {
+   "key": "EgatMolecules.036",
+   "where": "p · Set-up",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
+  },
+  {
+   "key": "EgatMolecules.037",
+   "where": "h2 · What we found",
+   "text": "What we found"
+  },
+  {
+   "key": "EgatMolecules.038",
+   "where": "h3 · Small experimental sets: residuals close the gap",
+   "text": "Small experimental sets: residuals close the gap"
+  },
+  {
+   "key": "EgatMolecules.039",
+   "where": "p · Small experimental sets: residuals close the gap",
+   "text": "Bigger datasets give lower normalised error, and the smallest shows the clearest overfitting: on FreeSolv the test error is 2.6 times the training error, against 1.2–1.4 for the others. Base EGAT is worse than Chemprop on ESOL (0.55 against 0.45 log units), but adding residual connections brings it level (0.45). Chemprop still has the highest per-molecule win rates on FreeSolv and ESOL. Residuals help everywhere, most on FreeSolv."
+  },
+  {
+   "key": "EgatMolecules.040",
+   "where": "h3 · Large computed set: Chemprop is more accurate",
+   "text": "Large computed set: Chemprop is more accurate"
+  },
+  {
+   "key": "EgatMolecules.041",
+   "where": "p · Large computed set: Chemprop is more accurate",
+   "text": "On PCQMv2, Chemprop’s test MAE is lower by 0.036 eV, and it wins 65% of test molecules. EGAT’s training and test errors sit much closer together, so it overfits less, but it is less accurate."
+  },
+  {
+   "key": "EgatMolecules.042",
+   "where": "h3 · QM9 multi-task: mixed at best",
+   "text": "QM9 multi-task: mixed at best"
+  },
+  {
+   "key": "EgatMolecules.043",
+   "where": "p · QM9 multi-task: mixed at best",
+   "text": "In the manuscript’s own win-rate panel, single- and multi-task Chemprop take the most per-molecule wins (about 39% and 34%), shared-head multi-task EGAT about 21%, and single-task EGAT and the SubNet variant under 5%. Multi-task training helped EGAT relative to single-task EGAT on the collective properties (polarisability, heat capacity, spatial extent). Errors concentrate on molecules that are extreme in several properties at once."
+  },
+  {
+   "key": "EgatMolecules.044",
+   "where": "h3 · Error and uncertainty follow local data density",
+   "text": "Error and uncertainty follow local data density"
+  },
+  {
+   "key": "EgatMolecules.045",
+   "where": "p · Error and uncertainty follow local data density",
+   "text": "This is the result I trust most. Across datasets and both architectures, a molecule’s error and its ensemble uncertainty both fall roughly as a power law in how many training molecules share its region of property space, with diminishing returns above about 10<sup>4</sup> per bin. Ensemble uncertainty ranks error usefully. The practical consequence: past a point, more of the same data barely helps, and new data should go to the sparse, high-uncertainty tail."
+  },
+  {
+   "key": "EgatMolecules.046",
+   "where": "h3 · The global model is limited by overlap",
+   "text": "The global model is limited by overlap"
+  },
+  {
+   "key": "EgatMolecules.047",
+   "where": "p · The global model is limited by overlap",
+   "text": "Training one model on every dataset at once works about as well as the separate models where labels are dense, and badly where they are sparse; error falls steadily as the fraction of non-missing labels rises. About 98% of molecules carry one label, so there is little shared signal to learn from. On unseen QM8 properties the global model gets the first two excitation energies roughly right, but oscillator strengths collapse towards the mean."
+  },
+  {
+   "key": "EgatMolecules.048",
+   "where": "h3 · Pre-training helps a little; few-shot does not work",
+   "text": "Pre-training helps a little; few-shot does not work"
+  },
+  {
+   "key": "EgatMolecules.049",
+   "where": "p · Pre-training helps a little; few-shot does not work",
+   "text": "With a frozen Auto3D-pretrained encoder, a per-property SubNet head fine-tunes slightly better on ESOL than a shared head. With 20 or fewer training molecules every variant’s error is around 1 log unit or worse, and the language models did no better: none of these networks is a few-shot learner as trained."
+  },
+  {
+   "key": "EgatMolecules.050",
+   "where": "h2 · Figures from the manuscript and thesis",
+   "text": "Figures from the manuscript and thesis"
+  },
+  {
+   "key": "EgatMolecules.051",
+   "where": "figcaption · Figures from the manuscript and thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Experimental sets: error against dataset size, the ESOL comparison, and uncertainty against local density."
+  },
+  {
+   "key": "EgatMolecules.052",
+   "where": "figcaption · Figures from the manuscript and thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 4</b> · PCQMv2 HOMO–LUMO gap: Chemprop more accurate, EGAT tighter train–test gap; error and uncertainty fall with density."
+  },
+  {
+   "key": "EgatMolecules.053",
+   "where": "figcaption · Figures from the manuscript and thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 5</b> · QM9 multi-task. Note panels D and E: Chemprop leads the win rates."
+  },
+  {
+   "key": "EgatMolecules.054",
+   "where": "figcaption · Figures from the manuscript and thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 6</b> · The global model: error rises as a property’s labels get sparser."
+  },
+  {
+   "key": "EgatMolecules.055",
+   "where": "figcaption · Figures from the manuscript and thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 7</b> · Pre-trained encoder fine-tuned on ESOL, down to five training molecules (thesis ch. 6)."
+  },
+  {
+   "key": "EgatMolecules.056",
+   "where": "p · Figures from the manuscript and thesis",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Critique"
+  },
+  {
+   "key": "EgatMolecules.057",
+   "where": "h2 · What I would change before submitting it",
+   "text": "What I would change before submitting it"
+  },
+  {
+   "key": "EgatMolecules.058",
+   "where": "p · What I would change before submitting it",
+   "text": "Reading the manuscript again with a reviewer’s eye, the data are more interesting than the framing, and in places the framing contradicts the data."
+  },
+  {
+   "key": "EgatMolecules.059",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>The text and the figures disagree.</b> The QM9 discussion says the multi-task EGAT variants take most of the wins and that SubNet often edges FFNN; the win-rate panel shows Chemprop leading and SubNet last. The figure has to win that argument."
+  },
+  {
+   "key": "EgatMolecules.060",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>So does the calibration claim.</b> The PCQMv2 section calls EGAT’s uncertainty better calibrated, but its own numbers (mean error divided by σ of 1.82 for EGAT against 1.45 for Chemprop) say EGAT is more over-confident."
+  },
+  {
+   "key": "EgatMolecules.061",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>EGAT here is a 2D model.</b> The inputs are topological atom and bond features, yet the QM9 conclusions credit “explicit 3D equivariance”. Those sentences should go."
+  },
+  {
+   "key": "EgatMolecules.062",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>Random splits undercut the motivation.</b> The introduction says small datasets need scaffold splits and frames transferability as the open problem, then uses random 80/10/10 splits for every small set. After the reaction paper, the out-of-distribution test is the one that matters."
+  },
+  {
+   "key": "EgatMolecules.063",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>Best-of-several against one baseline.</b> Several residual variants were tried and the best one is compared with Chemprop on default settings. That favours EGAT; all variants, or a held-out choice, should be reported."
+  },
+  {
+   "key": "EgatMolecules.064",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>Speculation outruns evidence.</b> The idea that attention “shows its true power” on larger datasets is contradicted by PCQMv2, the largest set, where Chemprop wins clearly."
+  },
+  {
+   "key": "EgatMolecules.065",
+   "where": "li · What I would change before submitting it",
+   "text": "<b>The global model is barely multi-task.</b> With about 98% of molecules carrying one label, its dependence on label overlap is close to built in."
+  },
+  {
+   "key": "EgatMolecules.066",
+   "where": "h3 · Why it still matters",
+   "text": "Why it still matters"
+  },
+  {
+   "key": "EgatMolecules.067",
+   "where": "p · Why it still matters",
+   "text": "An honest version of this paper is a useful negative result plus a reusable diagnostic. On 2D graphs, edge-featured attention does not beat directed message passing; residual connections are what close the gap on small data. That is worth publishing with the paired statistics the manuscript already has, because method papers rarely report a loss this carefully. The density-binned analysis, showing error and uncertainty falling as a power law in local data density, is general: it gives a dataset builder a concrete rule for where the next thousand calculations should go, and it is the thread that connects this work to the reaction-dataset coverage questions in <a href=\"InteractiveRxn.dc.html\">InteractiveRxn</a>. Masked training across incomplete datasets is also the practical setting most industrial property data lives in. I would retitle the paper around those findings rather than around the architecture."
+  },
+  {
+   "key": "EgatMolecules.068",
+   "where": "p · Why it still matters",
+   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+  },
+  {
+   "key": "EgatMolecules.069",
+   "where": "a · Why it still matters",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "EgatMolecules.070",
+   "where": "p · Why it still matters",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "EgatMolecules.071",
+   "where": "div · Why it still matters",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "EgatMolecules.072",
+   "where": "div · Why it still matters",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

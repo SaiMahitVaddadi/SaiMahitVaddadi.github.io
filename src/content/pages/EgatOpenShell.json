@@ -1,0 +1,316 @@
+{
+ "page": "EgatOpenShell",
+ "route": "/projects/egat-open-shell/",
+ "blocks": [
+  {
+   "key": "EgatOpenShell.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "EgatOpenShell.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2023–2025 · thesis chapter 5"
+  },
+  {
+   "key": "EgatOpenShell.003",
+   "where": "h1 · EGAT for open-shell molecules",
+   "text": "EGAT for open-shell molecules"
+  },
+  {
+   "key": "EgatOpenShell.004",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "Radicals, ions and broken bonds: the thermochemistry most molecular datasets leave out, framed both as molecules and as reactions."
+  },
+  {
+   "key": "EgatOpenShell.005",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">thesis chapter</span> · not yet a paper · thermochemistry · TCIT"
+  },
+  {
+   "key": "EgatOpenShell.006",
+   "where": "div · EGAT for open-shell molecules",
+   "text": "\n          <a href=\"Egat.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Reaction model it reuses</a>\n          <a href=\"EgatMolecules.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Molecular model it reuses</a>\n        "
+  },
+  {
+   "key": "EgatOpenShell.007",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "~2.4 <span style=\"font-size: 20px\">kcal/mol</span>"
+  },
+  {
+   "key": "EgatOpenShell.008",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "Test MAE for closed-shell ΔH<sub>f</sub>(298 K) on the TCIT set. The TCIT method itself reports 4.67 kJ/mol against experiment"
+  },
+  {
+   "key": "EgatOpenShell.009",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "~2 <span style=\"font-size: 20px\">kcal/mol</span>"
+  },
+  {
+   "key": "EgatOpenShell.010",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "Bond dissociation energy on ALFABET, against about 8 for predicting the training mean"
+  },
+  {
+   "key": "EgatOpenShell.011",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "~15 <span style=\"font-size: 20px\">vs ~18</span>"
+  },
+  {
+   "key": "EgatOpenShell.012",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "Ionisation potential on open-shell TCIT, against the mean predictor: barely better than a guess"
+  },
+  {
+   "key": "EgatOpenShell.013",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "One architecture, four projects"
+  },
+  {
+   "key": "EgatOpenShell.014",
+   "where": "div · EGAT for open-shell molecules",
+   "text": "\n        <a href=\"Egat.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for reactions</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Published 2024</span></a><a href=\"EgatMolecules.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for molecules</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Manuscript</span></a><span style=\"display: block; padding: 12px 16px; border-radius: 6px; background: #122323; color: #EEF8F8\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for open-shell</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #C5D5D5\">Thesis chapter · you are here</span></span><a href=\"Rgd1.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">RGD1 dataset</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Published 2023</span></a>\n      "
+  },
+  {
+   "key": "EgatOpenShell.015",
+   "where": "p · EGAT for open-shell molecules",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
+  },
+  {
+   "key": "EgatOpenShell.016",
+   "where": "h2 · Why open-shell species",
+   "text": "Why open-shell species"
+  },
+  {
+   "key": "EgatOpenShell.017",
+   "where": "p · Why open-shell species",
+   "text": "Radicals, radical ions and diradicals run combustion, atmospheric chemistry, battery redox and the decomposition of energetic materials, but they are scarce in the datasets graph models are trained on: QM9 and RGD1 are almost entirely closed-shell. They are also expensive to compute well, often needing multireference or coupled-cluster methods."
+  },
+  {
+   "key": "EgatOpenShell.018",
+   "where": "p · Why open-shell species",
+   "text": "This chapter asks two things. Can EGAT learn open-shell thermochemistry from the data that exist? And is a property like a bond dissociation energy better framed as a property of one molecule or, as in the <a href=\"Egat.dc.html\">reaction model</a>, as a reaction from parent to fragments?"
+  },
+  {
+   "key": "EgatOpenShell.019",
+   "where": "p · Why open-shell species",
+   "text": "The reference point is TCIT (TAFFI component increment theory), the Savoie group’s group-additivity method. TCIT splits ΔH<sub>f</sub> into chemically specific components fitted to Gaussian-4 calculations on algorithmically generated model compounds, and beats classic Benson group additivity against experiment (MAE 4.67 against 5.84 kJ/mol on 626 acyclic compounds)."
+  },
+  {
+   "key": "EgatOpenShell.020",
+   "where": "p · Why open-shell species",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
+  },
+  {
+   "key": "EgatOpenShell.021",
+   "where": "h2 · How the study was set up",
+   "text": "How the study was set up"
+  },
+  {
+   "key": "EgatOpenShell.022",
+   "where": "li · How the study was set up",
+   "text": "<b>Closed-shell check:</b> EGAT trained on the TCIT dataset for ΔH<sub>f</sub> at 0 and 298 K, S, ΔG<sub>f</sub> and C<sub>v</sub>."
+  },
+  {
+   "key": "EgatOpenShell.023",
+   "where": "li · How the study was set up",
+   "text": "<b>Open-shell TCIT (OS-TCIT):</b> bond dissociation energy (BDE), ionisation potential (IP), electron affinity (EA), hydrogen-atom exchange (HAE) and HCE, each as its own single-task model."
+  },
+  {
+   "key": "EgatOpenShell.024",
+   "where": "li · How the study was set up",
+   "text": "<b>External sets:</b> ALFABET bond dissociation energies, and two ionisation-potential sets (NIST and Dandu)."
+  },
+  {
+   "key": "EgatOpenShell.025",
+   "where": "li · How the study was set up",
+   "text": "<b>Two framings:</b> the molecular model from the <a href=\"EgatMolecules.dc.html\">molecules work</a>, which for ALFABET predicts a molecule’s lowest BDE, and the reaction model, which sees parent and fragment graphs (marked “Reaction” in the figures)."
+  },
+  {
+   "key": "EgatOpenShell.026",
+   "where": "li · How the study was set up",
+   "text": "<b>Baseline:</b> a null model that predicts the training-set mean, so each MAE can be read against “knows nothing”. All splits are random 80/10/10."
+  },
+  {
+   "key": "EgatOpenShell.027",
+   "where": "p · How the study was set up",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
+  },
+  {
+   "key": "EgatOpenShell.028",
+   "where": "h2 · What we found",
+   "text": "What we found"
+  },
+  {
+   "key": "EgatOpenShell.029",
+   "where": "h3 · Closed-shell thermochemistry is easy",
+   "text": "Closed-shell thermochemistry is easy"
+  },
+  {
+   "key": "EgatOpenShell.030",
+   "where": "p · Closed-shell thermochemistry is easy",
+   "text": "On the TCIT set the test MAE is about 2.4 kcal/mol for ΔH<sub>f</sub>(298 K), about 1.1 cal/mol·K for entropy and under 0.5 cal/mol·K for C<sub>v</sub>, with training, validation and test errors close together. Error is lowest for molecules of 10–20 atoms and climbs past about 25 atoms, where the data thin out."
+  },
+  {
+   "key": "EgatOpenShell.031",
+   "where": "h3 · Open-shell results range from good to barely better than a g",
+   "text": "Open-shell results range from good to barely better than a guess"
+  },
+  {
+   "key": "EgatOpenShell.032",
+   "where": "p · Open-shell results range from good to barely better than a g",
+   "text": "Test MAE for each open-shell set, with the mean predictor for comparison (values read from the chapter’s figure, kcal/mol):"
+  },
+  {
+   "key": "EgatOpenShell.033",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">BDE · ALFABET</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 11.0%; background: #007273; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">2.2 </span>"
+  },
+  {
+   "key": "EgatOpenShell.034",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">BDE · OS-TCIT (reaction)</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 23.0%; background: #007273; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">4.6 </span>"
+  },
+  {
+   "key": "EgatOpenShell.035",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">BDE · ALFABET-40K (reaction)</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 24.5%; background: #007273; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">4.9 </span>"
+  },
+  {
+   "key": "EgatOpenShell.036",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">BDE · OS-TCIT</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 35.5%; background: #007273; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">7.1 </span>"
+  },
+  {
+   "key": "EgatOpenShell.037",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">BDE · null</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 40.5%; background: #9BB0AF; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">8.1 </span>"
+  },
+  {
+   "key": "EgatOpenShell.038",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">IP · Dandu</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 29.0%; background: #3568B2; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">5.8 </span>"
+  },
+  {
+   "key": "EgatOpenShell.039",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">IP · NIST</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 35.0%; background: #3568B2; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">7 </span>"
+  },
+  {
+   "key": "EgatOpenShell.040",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">IP · OS-TCIT</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 77.5%; background: #3568B2; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">15.5 </span>"
+  },
+  {
+   "key": "EgatOpenShell.041",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">IP · null</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 89.0%; background: #9BB0AF; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">17.8 </span>"
+  },
+  {
+   "key": "EgatOpenShell.042",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">EA · OS-TCIT</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 41.5%; background: #AF7100; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">8.3 </span>"
+  },
+  {
+   "key": "EgatOpenShell.043",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">EA · null</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 81.0%; background: #9BB0AF; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">16.2 </span>"
+  },
+  {
+   "key": "EgatOpenShell.044",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">HAE · OS-TCIT (reaction)</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 71.5%; background: #BD4238; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">14.3 </span>"
+  },
+  {
+   "key": "EgatOpenShell.045",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">HAE · OS-TCIT</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 72.0%; background: #BD4238; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">14.4 </span>"
+  },
+  {
+   "key": "EgatOpenShell.046",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">HAE · null</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 78.5%; background: #9BB0AF; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">15.7 </span>"
+  },
+  {
+   "key": "EgatOpenShell.047",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">HCE · OS-TCIT</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 78.5%; background: #4D5F5F; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">15.7 </span>"
+  },
+  {
+   "key": "EgatOpenShell.048",
+   "where": "div · Open-shell results range from good to barely better than a g",
+   "text": "<span style=\"font-size: 15px\">HCE · null</span><span style=\"display: block; height: 14px; background: #DFEDED; border-radius: 3px\"><span style=\"display: block; height: 14px; width: 98.0%; background: #9BB0AF; border-radius: 3px\"></span></span><span style=\"font: 500 13px 'IBM Plex Mono', monospace\">19.6 </span>"
+  },
+  {
+   "key": "EgatOpenShell.049",
+   "where": "p · Open-shell results range from good to barely better than a g",
+   "text": "test MAE in kcal/mol; grey bars are the mean-predictor baselines"
+  },
+  {
+   "key": "EgatOpenShell.050",
+   "where": "li · Open-shell results range from good to barely better than a g",
+   "text": "<b>BDE works.</b> On ALFABET the molecular model reaches about 2 kcal/mol. On OS-TCIT, framing BDE as a reaction cut the error from about 7 to under 5 kcal/mol."
+  },
+  {
+   "key": "EgatOpenShell.051",
+   "where": "li · Open-shell results range from good to barely better than a g",
+   "text": "<b>IP depends on the dataset.</b> The two experimental sets reach 6–7 kcal/mol; open-shell TCIT ionisation potentials are only a little better than the mean."
+  },
+  {
+   "key": "EgatOpenShell.052",
+   "where": "li · Open-shell results range from good to barely better than a g",
+   "text": "<b>HAE and HCE barely beat the null model</b>, and the reaction framing did nothing for HAE."
+  },
+  {
+   "key": "EgatOpenShell.053",
+   "where": "p · Open-shell results range from good to barely better than a g",
+   "text": "The chapter as written in my thesis describes these results more generously than the figure supports. The honest reading is that the architecture is not the bottleneck: the same model does well on ALFABET and the experimental IP sets and poorly on several OS-TCIT targets, which points at those labels or their size. That is the next thing to check, along with spin-aware inputs (multiplicity, radical-site flags) that the current features do not have."
+  },
+  {
+   "key": "EgatOpenShell.054",
+   "where": "h2 · Figures from the thesis",
+   "text": "Figures from the thesis"
+  },
+  {
+   "key": "EgatOpenShell.055",
+   "where": "figcaption · Figures from the thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · Closed-shell thermochemistry on the TCIT dataset."
+  },
+  {
+   "key": "EgatOpenShell.056",
+   "where": "figcaption · Figures from the thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · Open-shell properties against their mean-predictor baselines (dashed lines)."
+  },
+  {
+   "key": "EgatOpenShell.057",
+   "where": "figcaption · Figures from the thesis",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Error by molecule size, and parity for ΔH<sub>f</sub> and C<sub>v</sub>."
+  },
+  {
+   "key": "EgatOpenShell.058",
+   "where": "p · Figures from the thesis",
+   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+  },
+  {
+   "key": "EgatOpenShell.059",
+   "where": "a · Figures from the thesis",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "EgatOpenShell.060",
+   "where": "p · Figures from the thesis",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "EgatOpenShell.061",
+   "where": "div · Figures from the thesis",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "EgatOpenShell.062",
+   "where": "div · Figures from the thesis",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}
