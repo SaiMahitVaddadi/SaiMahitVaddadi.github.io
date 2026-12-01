@@ -26,6 +26,8 @@
     "_about": "What the public site (github.io) leaves out for now. Everything listed here still builds in dev.",
     "posts": false,
     "writing": "overview",
+    "interactiverxn_public": true,
+    "_interactiverxn_public": "false: prod's InteractiveRxn page shows screenshots and 'live demo coming soon'. true: prod links to /interactiverxn/ — then also run scripts/sync_interactiverxn.sh into dist/prod before deploy_prod.py.",
     "hide_route_prefixes": ["/consulting/", "/about/colophon/"],
     "hide_links_to": ["Consulting", "ConsultHub", "ConsultStrategy", "ConsultSchedule", "ConsultProjects", "ConsultNews",
                       "ConsultSkills", "ConsultMcp", "ConsultAgents", "ConsultContact", "ConsultPublic",

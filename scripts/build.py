@@ -180,6 +180,9 @@ def build(target: str, out: Path) -> dict:
                 "u": lambda p: rel(route, p, file_style)}
 
     def prep(markup: str, route: str) -> str:
+        # data-if-app / data-if-noapp: InteractiveRxn app links vs the "coming soon" stand-in
+        markup = strip_marked(markup, "data-if-noapp" if app_avail else "data-if-app")
+        markup = markup.replace(" data-if-app", "").replace(" data-if-noapp", "")
         markup = variant(markup, cfg, target)
         markup = map_dc_links(markup, cfg["links"], target)
         markup = fill_placeholders(markup, site)
@@ -191,6 +194,8 @@ def build(target: str, out: Path) -> dict:
         return d.get(target) or d.get("prod") if isinstance(d, dict) else d
 
     app_on = target == "dev" and dev_only.get("interactiverxn_app")
+    # prod links to a hosted copy of the app only once site.json says it is public (prod.interactiverxn_public)
+    app_avail = bool(app_on or (target == "prod" and cfg.get("prod", {}).get("interactiverxn_public")))
     posts = load_posts(target, dev_only, cfg)
     all_slugs = [p["slug"] for p in load_posts("dev", {"draft_posts": True})]
     n_posts = len(posts) or len(all_slugs)
@@ -216,7 +221,7 @@ def build(target: str, out: Path) -> dict:
         ctx.update(title=page.get("title", d["title"]), description=page.get("description") or (html.unescape(first_p.group(1)).strip()[:180] if first_p else site["description"]),
                    page_style=re.sub(r"body\{margin:0;?", "body{", d["style"]), markup=prep(d["markup"], route), prerender="",
                    props_json=json.dumps(d["props"]).replace("'", "&#39;"),
-                   app_link=rel(route, "/interactiverxn/", file_style) if (app_on and (page.get("app_banner") or route == "/projects/")) else None,
+                   app_link=rel(route, "/interactiverxn/", file_style) if (app_avail and (page.get("app_banner") or route == "/projects/")) else None,
                    scripts=["/assets/dc.js", f"/assets/dc/{jsname}.js"])
         if target == "dev" and route.startswith("/consulting/") and dc == "ConsultPublic":
             ctx["dev_note"] = "this is the page visitors get on every /consulting/ route"

@@ -20,6 +20,11 @@ pip install -r requirements.txt && python -m playwright install chromium
 
 # prod → repo root
 python scripts/build.py --target prod
+# InteractiveRxn is public (site.json prod.interactiverxn_public): host the filtered public copy at /interactiverxn/
+scripts/sync_interactiverxn.sh ~/Documents/GitHub/InteractiveRxn/site/dist dist/prod
+python scripts/irxn_prod_filter.py dist/prod/interactiverxn --rdkit ~/Documents/GitHub/InteractiveRxn/site/dist/rdkit
+#   drops the literature (Jaworski, partly Reaxys-derived) rows, the Rad-6-RE and log-rate examples, gated Data-page
+#   rows and links to individual posts; dev keeps all of it
 python scripts/prerender.py dist/prod                       # static HTML for no-JS readers and search
 python scripts/check.py dist/prod --old-urls scripts/old-urls.txt   # errors, 4xx, overflow at 1280/390 px, links, old URLs
 python scripts/qa_layout.py dist/prod --shots shots/prod        # overlaps and cut-offs at 1440/1280/768/390 px; exits 1 on findings
