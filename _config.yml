@@ -6,6 +6,7 @@ exclude:
   - scripts
   - dist
   - README.md
+  - DESIGN.md
   - requirements.txt
   - .site-generated
   - docs

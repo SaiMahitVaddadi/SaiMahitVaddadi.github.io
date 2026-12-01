@@ -65,6 +65,12 @@ Conventions follow Morphogen (the generator behind the design): tokens in one pl
 
 Edit posts, page copy and site labels in a browser with **Pages CMS** (`.pages.yml`), from the **Design canvas** with `scripts/canvas_sync.py`, or by hand in `src/content/` and `src/posts/`. A push to `main` that touches `src/**` rebuilds prod (repo root) and dev (the `dev` branch) via `.github/workflows/build.yml`. Setup and details: [docs/editing.md](docs/editing.md).
 
+**Visually, with Open Design (or any coding agent):** the agent reads [`DESIGN.md`](DESIGN.md), which covers the tokens, components, where the text lives, the prod/dev rules and what not to touch. Then:
+- `scripts/preview.sh` serves live prod (`:4100`) and dev (`:4200`) and rebuilds on every save under `src/`.
+- `scripts/save_pr.sh "message"` runs the checks, commits only `src/` (plus `DESIGN.md` and `docs/`) to an `edit/<date>-<slug>` branch, and opens a PR.
+
+Setup: [docs/editing.md § 4](docs/editing.md#4-visually-with-open-design).
+
 ## Who this is for
 
 This site is a single resource for three audiences:
