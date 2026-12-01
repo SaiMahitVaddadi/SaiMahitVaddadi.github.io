@@ -46,3 +46,6 @@
 .rxf-rxn-panel.is-wrong .rxf-rxn-head span:first-child{color:#c0392b}
 .rxf-rxn-svg{display:flex;justify-content:center;overflow:hidden}
 @media (prefers-reduced-motion: reduce){.rxf-replay{display:none}}
+
+/* never wider than its panel: scale the drawing down instead of clipping it */
+.rxf-svg>svg,.rxf-body svg:not(.rxf-rxn-svg){max-width:100%;height:auto}

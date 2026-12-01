@@ -15,11 +15,32 @@
     "interactiverxn_app": true,
     "interactiverxn_app_links": true,
     "gated_data_rows": true,
-    "dev_banner": true
+    "dev_banner": true,
+    "all_posts": true,
+    "full_writing_index": true,
+    "consulting": true,
+    "morphogen": true
+  },
+
+  "prod": {
+    "_about": "What the public site (github.io) leaves out for now. Everything listed here still builds in dev.",
+    "posts": false,
+    "writing": "overview",
+    "hide_route_prefixes": ["/consulting/", "/about/colophon/"],
+    "hide_links_to": ["Consulting", "ConsultHub", "ConsultStrategy", "ConsultSchedule", "ConsultProjects", "ConsultNews",
+                      "ConsultSkills", "ConsultMcp", "ConsultAgents", "ConsultContact", "ConsultPublic",
+                      "MorphogenHome", "MorphogenEngine", "MorphogenDemo", "MorphogenCase", "MorphogenPricing", "MorphogenCompany",
+                      "Colophon", "Post"],
+    "remove_text": [
+      [" ?Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>\\.", ""],
+      [", and <a href=\"Colophon.dc.html\">Morphogen</a>, the generator that grew this site\\.", ", a reaction viewer and atom-mapping benchmark (in progress)."],
+      [" Written up as <a href=\"Writing.dc.html\">a \\d+-post series</a>\\.", ""]
+    ],
+    "redirect_hidden": {"/consulting/": "/", "/about/colophon/": "/about/", "/blog/*": "/blog/"}
   },
 
   "pages": [
-    {"route": "/", "dc": "Home", "title": "Mahit Vaddadi", "description": "AI/ML engineer and computational chemist. Projects, papers and a blog series on reaction data."},
+    {"route": "/", "dc": "Home", "title": "Mahit Vaddadi", "description": "AI/ML engineer and computational chemist. Projects, papers and writing on reaction data."},
     {"route": "/projects/", "dc": "Main", "title": "Projects — Mahit Vaddadi", "description": "EGAT, RGD1, Model Gateway and InteractiveRxn."},
     {"route": "/projects/egat/", "dc": "Egat", "title": "EGAT — Mahit Vaddadi"},
     {"route": "/projects/rgd1/", "dc": "Rgd1", "title": "RGD1 reaction dataset — Mahit Vaddadi"},

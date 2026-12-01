@@ -34,7 +34,7 @@ def main():
             p.unlink()
     names = []
     for p in sorted(dist.iterdir()):
-        if p.name in ("findings.json",):
+        if p.name in ("findings.json", "qa.json"):  # check.py / qa_layout.py reports
             continue
         dest = ROOT / p.name
         if p.is_dir():
