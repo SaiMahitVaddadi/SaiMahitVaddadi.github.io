@@ -466,6 +466,77 @@
     </ol>
   </section>
   
+  <section class="w-more" aria-labelledby="series-molecular-fingerprints">
+    <p class="w-eyebrow"><span></span>Writing · a second series</p>
+    <h2 class="w-h2" id="series-molecular-fingerprints">New molecular fingerprints</h2>
+    <p class="w-lede">Chemistry happens at bonds, so I built a Morgan fingerprint rooted at bonds instead of atoms, and a third that hashes both notations into one vector — then benchmarked them against scikit-fingerprints on eight MoleculeNet sets with an equivalence margin fixed in advance. A negative result, carefully: the one apparent win turned out to be vector width.</p>
+    <div class="w-stats" aria-label="This series in numbers">
+      <div><b>6</b><span>posts</span></div>
+      <div><b>35</b><span>minutes to read all</span></div>
+    </div>
+    <ul class="w-threads">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span><b>Molecular fingerprints.</b> Rooting a fingerprint at bonds instead of atoms, and what a margin fixed in advance says about it.</span></li>
+      
+    </ul>
+    <ol class="w-list">
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#1C5D99">01</b><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2.2"/><circle cx="12" cy="11" r="2.2"/><path d="M6.9 8.1 10.1 9.9"/><rect x="15.5" y="4.5" width="5" height="5" rx="1"/><rect x="15.5" y="14.5" width="5" height="5" rx="1"/><path d="M18 9.5v5"/><path d="M13.2 12.8 15.8 15.6"/></svg></span>
+        <div>
+          <h3><a href="a-fingerprint-rooted-at-bonds/index.html">Chemistry happens at bonds. So root the fingerprint there</a></h3>
+          <p>ECFP roots every feature at an atom, but the thing that changes in a reaction is a bond. Turning a molecule into its line graph gives a bond-rooted Morgan fingerprint, and a third variant that hashes both notations into one namespaced vector.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#1C5D99"></i>Molecular fingerprints</span><span>6 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#1C5D99">02</b><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h15"/><path d="M4 12h8"/><path d="M4 18h11"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg></span>
+        <div>
+          <h3><a href="bonds-alone-are-worse/index.html">Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help</a></h3>
+          <p>The bond-rooted Morgan fingerprint lands about 1.6–1.9 margin units below the atom-rooted one in both models, and concatenating the two notations is still below atoms alone. The information bonds add is information the atoms already carried.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#1C5D99"></i>Molecular fingerprints</span><span>6 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#1C5D99">03</b><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M5 8h11"/><path d="M5 6.5v3"/><path d="M16 6.5v3"/><path d="M8 16h11"/><path d="M8 14.5v3"/><path d="M19 14.5v3"/></svg></span>
+        <div>
+          <h3><a href="against-ecfp4/index.html">My atom-rooted control ties ECFP4. That&#39;s the only good news</a></h3>
+          <p>Against the ECFP4 count reference, my own atom-rooted implementation ties — which validates the pipeline. The atom+bond fingerprint lands below it, and at 4096 bits the random forest&#39;s interval spans six margin units.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#1C5D99"></i>Molecular fingerprints</span><span>6 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#1C5D99">04</b><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="6" height="9" rx="1"/><rect x="12.5" y="4.5" width="8" height="15" rx="1"/><path d="M10 12h2"/></svg></span>
+        <div>
+          <h3><a href="the-win-was-width/index.html">The win was vector width, not bonds</a></h3>
+          <p>Concatenating a radius-1 bond fingerprint onto ECFP2 beats ECFP4 by about +1.1 margin units. Give ECFP4 the same 4096 bits the concatenation implicitly has, and the advantage falls to within noise.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#1C5D99"></i>Molecular fingerprints</span><span>5 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#1C5D99">05</b><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="15.6" cy="17" r="3"/><circle cx="18.4" cy="17" r="3"/></svg></span>
+        <div>
+          <h3><a href="uniqueness-proves-nothing/index.html">Every fingerprint is unique on 99.9% of molecules, which tells you nothing</a></h3>
+          <p>Across 6,000 HIV molecules every fingerprint tested gives a distinct vector to at least 99.88% of them, so uniqueness cannot rank representations. Feature-level collisions do separate them — and the union pays double.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#1C5D99"></i>Molecular fingerprints</span><span>5 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#1C5D99">06</b><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M4 15.5v5"/><path d="M20 15.5v5"/><path d="M9 7.5a3 3 0 1 1 3 3v2"/><circle cx="12" cy="14.6" r="0.6"/></svg></span>
+        <div>
+          <h3><a href="every-verdict-is-inconclusive/index.html">Every verdict in this series is &#34;inconclusive&#34;, and I&#39;m keeping it that way</a></h3>
+          <p>The protocol behind the series: an equivalence margin fixed in advance, corrected per-dataset variance, a hierarchical comparison across datasets, and a decision threshold nothing reaches. Eight datasets cannot decide a one-margin-unit effect.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#1C5D99"></i>Molecular fingerprints</span><span>7 min read</span></p>
+        </div>
+      </li>
+    
+    </ol>
+  </section>
+  
 </main>
 <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">

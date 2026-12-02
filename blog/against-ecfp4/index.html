@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My atom-rooted control ties ECFP4. That&#39;s the only good news — Mahit Vaddadi</title>
+<meta name="description" content="Against the ECFP4 count reference, my own atom-rooted implementation lands at +0.15 and +0.11 margin units — a tie, which validates the pipeline. The atom+bond fingerprint lands at −0.77 and −0.60, and at 4096 bits the random forest&#39;s interval spans six margin units, which is what an underpowered benchmark looks like.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="My atom-rooted control ties ECFP4. That&#39;s the only good news — Mahit Vaddadi">
+<meta property="og:description" content="Against the ECFP4 count reference, my own atom-rooted implementation lands at +0.15 and +0.11 margin units — a tie, which validates the pipeline. The atom+bond fingerprint lands at −0.77 and −0.60, and at 4096 bits the random forest&#39;s interval spans six margin units, which is what an underpowered benchmark looks like.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/against-ecfp4/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M5 8h11"/><path d="M5 6.5v3"/><path d="M16 6.5v3"/><path d="M8 16h11"/><path d="M8 14.5v3"/><path d="M19 14.5v3"/></svg><a href="../index.html">New molecular fingerprints</a> · 03 of 6 · Molecular fingerprints · 2026-12-01 · 6 min read</p>
+    <h1 class="v3-h1 m-rise">My atom-rooted control ties ECFP4. That&#39;s the only good news</h1>
+    <p class="v3-dek">Against the ECFP4 count reference, my own atom-rooted implementation lands at +0.15 and +0.11 margin units — a tie, which validates the pipeline. The atom+bond fingerprint lands at −0.77 and −0.60, and at 4096 bits the random forest's interval spans six margin units, which is what an underpowered benchmark looks like.</p>
+    <div class="v3-body">
+<p>Post 39 compared my fingerprints with each other. That is the cleanest comparison available, and also the one a reviewer should trust least, because every arm of it shares my code. The reference that matters is the one in everyone's pipeline: the ECFP4 count fingerprint, out of scikit-fingerprints, which the <a href="https://arxiv.org/abs/2508.06199">representation benchmarks</a> keep finding that neural embeddings fail to beat.</p>
+<table>
+<thead><tr><th>vs ECFP4 counts</th><th>random forest</th><th>linear</th></tr></thead>
+<tbody>
+<tr><td><b>AM2</b> — atoms only</td><td>+0.15 (−0.73 to +1.05)</td><td>+0.11 (−0.57 to +0.81)</td></tr>
+<tr><td><b>AB2</b> — atoms + bonds</td><td>−0.77 (−1.43 to −0.05)</td><td>−0.60 (−1.33 to +0.16)</td></tr>
+<tr><td><b>AB2 at 4096 bits</b>, vs ECFP4 at 4096</td><td>−0.42 (−3.63 to +2.75)</td><td>−0.62 (−1.04 to −0.21)</td></tr>
+</tbody>
+</table>
+<p><em>Posterior mean difference from the ECFP4 count fingerprint in margin units, with the 89% highest-density interval in brackets. One margin unit is 0.01 AUROC or 2% relative RMSE. Positive is better than ECFP4. The 4096-bit random forest arm covers five datasets rather than eight.</em></p>
+<h2>The control that earns the rest</h2>
+<p>My atom-rooted fingerprint, AM2, is an ECFP-like fingerprint written from scratch: my invariants, my hashing, my fold. Against RDKit's ECFP4 counts it lands at <b>+0.15</b> margin units under the random forest (−0.73 to +1.05) and <b>+0.11</b> under the linear model (−0.57 to +0.81). Both intervals are centred almost exactly on zero.</p>
+<p>That is the result I most wanted, and it is worth more than it looks. It says the feature extraction, the hashing, the fold, the splits, the models and the scoring are all behaving: a re-implementation of a known-good fingerprint scores like the known-good fingerprint. Had AM2 come out a unit ahead, I would be reading this series as a bug hunt rather than a benchmark. Every negative result that follows rests on this tie.</p>
+<h2>Atoms plus bonds, against the thing people actually use</h2>
+<p>The atom+bond fingerprint lands at <b>−0.77</b> under the random forest (−1.43 to −0.05) and <b>−0.60</b> under the linear model (−1.33 to +0.16). So: roughly equal to ECFP4, or slightly worse, with the random forest's interval just clear of zero and the linear model's just touching it.</p>
+<p>Put next to post 39's internal comparison, the picture is consistent. Atoms alone reproduce ECFP4. Bonds alone are much worse. Atoms plus bonds sit between them, closer to atoms. Nothing about adding a bond notation moves the benchmark in the direction a new fingerprint needs to move.</p>
+<h2>The wide-vector row, and what it teaches</h2>
+<p>At 4096 bits — AB2 against ECFP4 at the same width — the two models disagree in an instructive way. The linear model gives <b>−0.62</b> with a tight interval (−1.04 to −0.21). The random forest gives <b>−0.42</b> with an interval from <b>−3.63 to +2.75</b>: six margin units wide, consistent with a large win and a large loss at once.</p>
+<p>That spread is not a property of the fingerprint. It is the benchmark running out of evidence. The random forest arm at that width covers five datasets instead of eight, the trees were cut down on the three largest sets to fit the compute I had, and a hierarchical model given five noisy dataset means with heavy tails returns exactly this: a posterior that declines to commit. The useful reading is "this comparison was not measured", not "the result is −0.42".</p>
+<p>I report it because leaving it out would make the series look tidier than the evidence is. An interval that wide is a cost line, and the honest response is to say which comparisons the design could actually resolve. Post 43 does that properly.</p>
+<h2>The surviving candidate</h2>
+<p>One configuration in the whole grid does beat ECFP4 with an interval clear of zero: a radius-1 ECFP concatenated with a radius-1 bond fingerprint, <b>+1.10</b> units under the random forest and <b>+1.09</b> under the linear model. That is the Godin-style construction — concatenate a bond-centred fingerprint onto a circular one — and for an afternoon it looked like the series had a positive result after all.</p>
+<p>It has one obvious confound. Next post.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../bonds-alone-are-worse/index.html"><small>← 02</small><b>Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help</b></a>
+      <a class="next" href="../the-win-was-width/index.html"><small>04 →</small><b>The win was vector width, not bonds</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 6 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2.2"/><circle cx="12" cy="11" r="2.2"/><path d="M6.9 8.1 10.1 9.9"/><rect x="15.5" y="4.5" width="5" height="5" rx="1"/><rect x="15.5" y="14.5" width="5" height="5" rx="1"/><path d="M18 9.5v5"/><path d="M13.2 12.8 15.8 15.6"/></svg><a href="../a-fingerprint-rooted-at-bonds/index.html">Chemistry happens at bonds. So root the fingerprint there</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h15"/><path d="M4 12h8"/><path d="M4 18h11"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg><a href="../bonds-alone-are-worse/index.html">Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help</a></li>
+    <li class="cur"><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M5 8h11"/><path d="M5 6.5v3"/><path d="M16 6.5v3"/><path d="M8 16h11"/><path d="M8 14.5v3"/><path d="M19 14.5v3"/></svg><b>My atom-rooted control ties ECFP4. That&#39;s the only good news</b></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="6" height="9" rx="1"/><rect x="12.5" y="4.5" width="8" height="15" rx="1"/><path d="M10 12h2"/></svg><a href="../the-win-was-width/index.html">The win was vector width, not bonds</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="15.6" cy="17" r="3"/><circle cx="18.4" cy="17" r="3"/></svg><a href="../uniqueness-proves-nothing/index.html">Every fingerprint is unique on 99.9% of molecules, which tells you nothing</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M4 15.5v5"/><path d="M20 15.5v5"/><path d="M9 7.5a3 3 0 1 1 3 3v2"/><circle cx="12" cy="14.6" r="0.6"/></svg><a href="../every-verdict-is-inconclusive/index.html">Every verdict in this series is &#34;inconclusive&#34;, and I&#39;m keeping it that way</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

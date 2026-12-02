@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every fingerprint is unique on 99.9% of molecules, which tells you nothing — Mahit Vaddadi</title>
+<meta name="description" content="Across 6,000 unique HIV molecules every fingerprint tested gives a distinct vector to at least 99.88% of them, folded or unfolded — so uniqueness cannot rank representations. Feature-level collisions do separate them: 1.1% for atoms, 2.4% when both notations share one 2048-slot fold.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Every fingerprint is unique on 99.9% of molecules, which tells you nothing — Mahit Vaddadi">
+<meta property="og:description" content="Across 6,000 unique HIV molecules every fingerprint tested gives a distinct vector to at least 99.88% of them, folded or unfolded — so uniqueness cannot rank representations. Feature-level collisions do separate them: 1.1% for atoms, 2.4% when both notations share one 2048-slot fold.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/uniqueness-proves-nothing/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="15.6" cy="17" r="3"/><circle cx="18.4" cy="17" r="3"/></svg><a href="../index.html">New molecular fingerprints</a> · 05 of 6 · Molecular fingerprints · 2026-12-01 · 5 min read</p>
+    <h1 class="v3-h1 m-rise">Every fingerprint is unique on 99.9% of molecules, which tells you nothing</h1>
+    <p class="v3-dek">Across 6,000 unique HIV molecules every fingerprint tested gives a distinct vector to at least 99.88% of them, folded or unfolded — so uniqueness cannot rank representations. Feature-level collisions do separate them: 1.1% for atoms, 2.4% when both notations share one 2048-slot fold.</p>
+    <div class="v3-body">
+<p>Benchmark scores are expensive: eight datasets, five splits, two model families, a few hundred fits. Representation diagnostics are cheap — featurize a set of molecules once and count things. So it is tempting to use the cheap numbers to pre-screen the expensive ones. I tried, on 6,000 unique molecules from the HIV set, and one of the two diagnostics turned out to be useless.</p>
+<h2>Uniqueness is saturated</h2>
+<p>The first diagnostic is the fraction of molecules that get a vector no other molecule gets. If two distinct molecules collide into identical fingerprints, no model can ever tell them apart, so a representation that collides a lot should be worse.</p>
+<p>Every fingerprint I tested — atom-rooted, bond-rooted, the union, every radius, both invariant sets, folded to 2048 bits and unfolded — gives a distinct vector to at least <b>99.88%</b> of the 6,000 molecules. The spread across fingerprints is a few molecules out of six thousand.</p>
+<p>There is no ranking to extract from that. The metric is saturated: drug-like molecules in a curated dataset are far enough apart that almost any circular fingerprint separates them, and the handful of exceptions are mostly stereoisomer pairs under the invariant set that ignores chirality. Which is worth knowing, because "our representation is nearly injective on this dataset" is a claim you see made as if it were evidence of quality, and here it is true of a fingerprint that loses by two margin units.</p>
+<h2>Collisions do separate them, and the union pays double</h2>
+<p>The second diagnostic counts collisions at the feature level rather than the molecule level: of all the distinct features generated, what share land on a slot some other feature already occupies?</p>
+<figure class="rxf" data-rxfig="fig/p42_collisions.json"><figcaption>Figure 1. Share of features colliding in the fold, over 6,000 unique HIV molecules. The atom+bond union carries two feature sets in one 2048-slot vector and collides about twice as often; doubling the width removes most of it.</figcaption></figure>
+<p>Here the fingerprints differ. The atom-rooted fingerprint collides on <b>1.1%</b> of its features and ECFP4 on <b>1.3%</b>, which is the same regime. Bond-rooted is also <b>1.3%</b>. The union is <b>2.4%</b> — roughly double — and drops back to <b>1.2%</b> when given 4096 slots.</p>
+<p>That is the mechanism behind two earlier results, stated in one number. Concatenating notations at fixed width crowds the fold (post 39's dilution cost), and widening the vector un-crowds it (post 41's width effect, from the other direction). The diagnostic doesn't predict the benchmark ranking on its own, but it does explain why the union's loss and the concatenation's gain are the same phenomenon with opposite signs.</p>
+<h2>What a cheap diagnostic can and can't do</h2>
+<p>The lesson I'd keep: diagnostics that measure <em>capacity</em> are worth computing, and diagnostics that measure <em>injectivity</em> are not, at least not on datasets this size. Capacity numbers — collision rates, features per molecule, how much of the vector is ever occupied — tell you how much of your representation is being wasted, which is actionable before you spend any compute. Injectivity bottoms out: it will tell you that your fingerprint can distinguish molecules that are already easy to distinguish, and stay silent about everything that matters.</p>
+<p>Neither kind substitutes for the benchmark. Both of these diagnostics were computed from a single pass over 6,000 molecules and neither would have predicted that the bond-rooted fingerprint loses by 1.6 to 1.9 margin units. The cheap numbers explain results; they don't replace them.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../the-win-was-width/index.html"><small>← 04</small><b>The win was vector width, not bonds</b></a>
+      <a class="next" href="../every-verdict-is-inconclusive/index.html"><small>06 →</small><b>Every verdict in this series is &#34;inconclusive&#34;, and I&#39;m keeping it that way</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 6 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2.2"/><circle cx="12" cy="11" r="2.2"/><path d="M6.9 8.1 10.1 9.9"/><rect x="15.5" y="4.5" width="5" height="5" rx="1"/><rect x="15.5" y="14.5" width="5" height="5" rx="1"/><path d="M18 9.5v5"/><path d="M13.2 12.8 15.8 15.6"/></svg><a href="../a-fingerprint-rooted-at-bonds/index.html">Chemistry happens at bonds. So root the fingerprint there</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h15"/><path d="M4 12h8"/><path d="M4 18h11"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg><a href="../bonds-alone-are-worse/index.html">Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M5 8h11"/><path d="M5 6.5v3"/><path d="M16 6.5v3"/><path d="M8 16h11"/><path d="M8 14.5v3"/><path d="M19 14.5v3"/></svg><a href="../against-ecfp4/index.html">My atom-rooted control ties ECFP4. That&#39;s the only good news</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="6" height="9" rx="1"/><rect x="12.5" y="4.5" width="8" height="15" rx="1"/><path d="M10 12h2"/></svg><a href="../the-win-was-width/index.html">The win was vector width, not bonds</a></li>
+    <li class="cur"><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="15.6" cy="17" r="3"/><circle cx="18.4" cy="17" r="3"/></svg><b>Every fingerprint is unique on 99.9% of molecules, which tells you nothing</b></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M4 15.5v5"/><path d="M20 15.5v5"/><path d="M9 7.5a3 3 0 1 1 3 3v2"/><circle cx="12" cy="14.6" r="0.6"/></svg><a href="../every-verdict-is-inconclusive/index.html">Every verdict in this series is &#34;inconclusive&#34;, and I&#39;m keeping it that way</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

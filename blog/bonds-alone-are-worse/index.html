@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help — Mahit Vaddadi</title>
+<meta name="description" content="The bond-rooted Morgan fingerprint lands about 1.6–1.9 margin units below the atom-rooted one in both model families, with the credible interval clear of zero; concatenating the two notations is still 0.7–1.1 units below atoms alone. The information bonds add is information the atoms already carried.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help — Mahit Vaddadi">
+<meta property="og:description" content="The bond-rooted Morgan fingerprint lands about 1.6–1.9 margin units below the atom-rooted one in both model families, with the credible interval clear of zero; concatenating the two notations is still 0.7–1.1 units below atoms alone. The information bonds add is information the atoms already carried.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/bonds-alone-are-worse/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h15"/><path d="M4 12h8"/><path d="M4 18h11"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg><a href="../index.html">New molecular fingerprints</a> · 02 of 6 · Molecular fingerprints · 2026-12-01 · 6 min read</p>
+    <h1 class="v3-h1 m-rise">Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help</h1>
+    <p class="v3-dek">The bond-rooted Morgan fingerprint lands about 1.6–1.9 margin units below the atom-rooted one in both model families, with the credible interval clear of zero; concatenating the two notations is still 0.7–1.1 units below atoms alone. The information bonds add is information the atoms already carried.</p>
+    <div class="v3-body">
+<p>The first comparison is the internal one, and it needs no baseline library at all: same feature extractor, same hash, same fold, same datasets, same splits, same models. The only thing that differs is what the features are rooted at. If rooting at bonds helps, it should show here.</p>
+<figure class="rxf" data-rxfig="fig/p39_vs_atom.json"><figcaption>Figure 1. Posterior mean shortfall against the atom-rooted fingerprint (AM2), in margin units — longer is worse. One margin unit is 0.01 AUROC for classification or 2% relative RMSE for regression, the region of practical equivalence fixed before the runs. Hover a bar for its 89% highest-density interval; all four exclude zero. Eight MoleculeNet datasets, scaffold splits.</figcaption></figure>
+<h2>Bonds alone: clearly worse</h2>
+<p>BM2 sits <b>1.87 margin units</b> below AM2 under the random forest (89% HDI −2.51 to −1.28) and <b>1.62</b> below it under the linear model (−2.58 to −0.58). Both intervals exclude zero, and the direction is the same in two model families that fail in different ways. In units you can feel, that is roughly 0.02 AUROC or 3–4% relative RMSE of lost performance.</p>
+<p>The gap is widest on the regression sets, FreeSolv worst of all. That is the opposite of what the construction predicts. If bonds were the right unit for describing a molecule's hydration free energy, this is the set where a polarity-carrying bond description should pay.</p>
+<h2>Why the line graph loses</h2>
+<p>Three explanations, in decreasing order of how much I believe them.</p>
+<p><b>The atom-rooted features already contain the bonds.</b> An ECFP feature at radius 2 is a hash of a subgraph, and a subgraph is atoms <em>and</em> their bonds. Walking out from an atom, you traverse bond orders, aromaticity and ring closures on the way. Rooting at bonds does not add a channel; it re-describes the same subgraph from a different centre. The only genuinely new information is the bond-specific invariants from post 38 — stereo, conjugation — which are a handful of bits in a vector of thousands.</p>
+<p><b>A line graph is a coarser carrier of locality.</b> Radius 2 from an atom reaches a fixed, chemically familiar neighbourhood. Radius 2 through shared atoms spreads differently: a quaternary carbon joins six bond pairs at once, so one crowded atom collapses a large neighbourhood into a single step, while a linear chain stretches it out. The notion of "local environment" gets less uniform across a dataset, and a tree-based model that splits on individual features suffers for it.</p>
+<p><b>Bond counts are larger and flatter.</b> There are more bonds than heavy atoms in any ring system, so a bond-rooted fingerprint spends more of its vector on features that discriminate less. Post 42 has the collision numbers; they are real, but too small to explain a gap this size on their own.</p>
+<h2>Atoms plus bonds: still worse than atoms</h2>
+<p>The obvious rescue is not to choose. Tag each hash with its notation, merge, fold into one vector, and let the model decide which features matter. The union can't lose information relative to either part.</p>
+<p>It loses performance anyway: AB2 is <b>1.05</b> units below AM2 under the random forest (−1.56 to −0.53) and <b>0.69</b> below it under the linear model (−1.26 to −0.14). Adding features to a fingerprint made it worse, in both models, with intervals clear of zero.</p>
+<p>That sounds paradoxical and isn't. Concatenating a weak representation onto a strong one at <em>fixed total width</em> is not free:</p>
+<ul>
+<li><b>The fold gets crowded.</b> Two feature sets now share 2048 slots, so collisions roughly double — 2.4% of AB2's features collide against 1.1% for the atom-rooted fingerprint.</li>
+<li><b>The useful features get diluted.</b> A random forest sampling √p features per split now draws from a pool where a growing share are bond features that carry less signal. Dilution is a real cost in a model that samples, and ridge pays it too, through the shared penalty.</li>
+</ul>
+<p>So there is a width confound sitting inside the union, and it has to be controlled rather than argued about. Post 41 controls it, and that control is where the series' only apparent win dies.</p>
+<h2>What this does not say</h2>
+<p>Every verdict here is formally <em>inconclusive</em>: no comparison reaches the 0.95 probability threshold the test demands, because eight datasets is not much evidence. The intervals above are the honest summary — directional, consistent across models, not decisive. Post 43 is about why that distinction matters and why I'm reporting it rather than rounding it up.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../a-fingerprint-rooted-at-bonds/index.html"><small>← 01</small><b>Chemistry happens at bonds. So root the fingerprint there</b></a>
+      <a class="next" href="../against-ecfp4/index.html"><small>03 →</small><b>My atom-rooted control ties ECFP4. That&#39;s the only good news</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 6 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2.2"/><circle cx="12" cy="11" r="2.2"/><path d="M6.9 8.1 10.1 9.9"/><rect x="15.5" y="4.5" width="5" height="5" rx="1"/><rect x="15.5" y="14.5" width="5" height="5" rx="1"/><path d="M18 9.5v5"/><path d="M13.2 12.8 15.8 15.6"/></svg><a href="../a-fingerprint-rooted-at-bonds/index.html">Chemistry happens at bonds. So root the fingerprint there</a></li>
+    <li class="cur"><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h15"/><path d="M4 12h8"/><path d="M4 18h11"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg><b>Bonds alone are worse than atoms alone, and adding them to atoms doesn&#39;t help</b></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M5 8h11"/><path d="M5 6.5v3"/><path d="M16 6.5v3"/><path d="M8 16h11"/><path d="M8 14.5v3"/><path d="M19 14.5v3"/></svg><a href="../against-ecfp4/index.html">My atom-rooted control ties ECFP4. That&#39;s the only good news</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="6" height="9" rx="1"/><rect x="12.5" y="4.5" width="8" height="15" rx="1"/><path d="M10 12h2"/></svg><a href="../the-win-was-width/index.html">The win was vector width, not bonds</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="15.6" cy="17" r="3"/><circle cx="18.4" cy="17" r="3"/></svg><a href="../uniqueness-proves-nothing/index.html">Every fingerprint is unique on 99.9% of molecules, which tells you nothing</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#1C5D99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M4 15.5v5"/><path d="M20 15.5v5"/><path d="M9 7.5a3 3 0 1 1 3 3v2"/><circle cx="12" cy="14.6" r="0.6"/></svg><a href="../every-verdict-is-inconclusive/index.html">Every verdict in this series is &#34;inconclusive&#34;, and I&#39;m keeping it that way</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>
