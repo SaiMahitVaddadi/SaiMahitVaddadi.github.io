@@ -10,7 +10,7 @@
   {
    "key": "Rgd1.002",
    "where": "p",
-   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2021–2023"
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Research 2021–2023 · co-author, Savoie group, Purdue"
   },
   {
    "key": "Rgd1.003",
@@ -20,76 +20,296 @@
   {
    "key": "Rgd1.004",
    "where": "p · RGD1 reaction dataset",
-   "text": "A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs."
+   "text": "Start from molecular graphs, enumerate every reaction they allow, and compute the transition states: 176,992 organic reactions, the largest and most diverse transition-state set when it was published."
   },
   {
    "key": "Rgd1.005",
    "where": "p · RGD1 reaction dataset",
-   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">complete</span> · datasets · reactions · quantum chemistry"
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">published</span> · <em>Scientific Data</em> 10, 145 (2023) · datasets · quantum chemistry"
   },
   {
    "key": "Rgd1.006",
    "where": "div · RGD1 reaction dataset",
-   "text": "\n          <a href=\"https://doi.org/10.1038/s41597-023-02043-z\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Paper (Scientific Data)</a>\n          <a href=\"Egat.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">See EGAT, trained on it</a>\n        "
+   "text": "\n          <a href=\"https://doi.org/10.1038/s41597-023-02043-z\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Paper (Scientific Data)</a>\n          <a href=\"https://github.com/zhaoqy1996/RGD1\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">Data and code</a>\n          <a href=\"Egat.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px\">See EGAT, trained on it</a>\n        "
   },
   {
    "key": "Rgd1.007",
-   "where": "figcaption · RGD1 reaction dataset",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · RGD1 as a field of reactions. Each tile is a reactant with its reacting bonds dashed; solid tiles stand for the DFT-level set, fading ones for the larger xTB-level search behind it. Motifs are illustrative, not drawn from the data."
+   "where": "p · RGD1 reaction dataset",
+   "text": "176,992"
   },
   {
    "key": "Rgd1.008",
    "where": "p · RGD1 reaction dataset",
-   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Notes"
+   "text": "Reactions of C, H, N and O molecules with up to ten heavy atoms, each with at least one validated DFT transition state"
   },
   {
    "key": "Rgd1.009",
    "where": "p · RGD1 reaction dataset",
-   "text": "Reaction models are only as good as the reactions they learn from, and most public reaction data is either small or skewed toward chemistry people already ran. RGD1 takes the other route: start from molecular graphs, enumerate the reactions they allow, and compute the transition states."
+   "text": "11"
   },
   {
    "key": "Rgd1.010",
    "where": "p · RGD1 reaction dataset",
-   "text": "I was a co-author on the <em>Scientific Data</em> paper led by Qiyuan Zhao in Brett Savoie’s group. The dataset became the training ground for my own barrier-prediction work on <a href=\"Egat.dc.html\">EGAT</a>, and later for testing atom-mapping tools on reactions outside their training data in <a href=\"InteractiveRxn.dc.html\">InteractiveRxn</a>."
+   "text": "Distinct bond-change types (b1f1 to b6f6), although the enumeration only asked for “break two, form two”"
   },
   {
    "key": "Rgd1.011",
+   "where": "p · RGD1 reaction dataset",
+   "text": "81"
+  },
+  {
+   "key": "Rgd1.012",
+   "where": "p · RGD1 reaction dataset",
+   "text": "Citations so far (OpenAlex, December 2026), from 10 in 2023 to 31 in 2026"
+  },
+  {
+   "key": "Rgd1.013",
+   "where": "p · RGD1 reaction dataset",
+   "text": "One architecture, four projects"
+  },
+  {
+   "key": "Rgd1.014",
+   "where": "div · RGD1 reaction dataset",
+   "text": "\n        <a href=\"Egat.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for reactions</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Published 2024</span></a><a href=\"EgatMolecules.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for molecules</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Manuscript</span></a><a href=\"EgatOpenShell.dc.html\" style=\"display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">EGAT for open-shell</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F\">Thesis chapter</span></a><span style=\"display: block; padding: 12px 16px; border-radius: 6px; background: #122323; color: #EEF8F8\"><span style=\"display: block; font: 700 16px 'Bricolage Grotesque', sans-serif\">RGD1 dataset</span><span style=\"display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #C5D5D5\">Published 2023 · you are here</span></span>\n      "
+  },
+  {
+   "key": "Rgd1.015",
+   "where": "p · RGD1 reaction dataset",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
+  },
+  {
+   "key": "Rgd1.016",
+   "where": "h2 · Data first, chemistry later",
+   "text": "Data first, chemistry later"
+  },
+  {
+   "key": "Rgd1.017",
+   "where": "p · Data first, chemistry later",
+   "text": "Machine-learning models for barriers and mechanisms were starved of data. The best public transition-state set before RGD1 had about 12,000 reactions, limited to seven heavy atoms, and most reaction data elsewhere is skewed toward chemistry people already chose to run. That makes it hard to tell whether a model has learned reactivity or memorised a narrow slice of it."
+  },
+  {
+   "key": "Rgd1.018",
+   "where": "p · Data first, chemistry later",
+   "text": "RGD1 took the opposite route: no reaction templates and no chemist’s intuition about what should happen. Take every small organic molecule in PubChem, apply a purely graphical rule for an elementary step, and let the transition-state searches decide what is real."
+  },
+  {
+   "key": "Rgd1.019",
+   "where": "p · Data first, chemistry later",
+   "text": "The dataset was led by Qiyuan Zhao in Brett Savoie’s group; I was a co-author. It became the training ground for my own barrier-prediction work in <a href=\"Egat.dc.html\">EGAT for reactions</a>, and it is the template I now use to compare every other public reaction dataset in <a href=\"InteractiveRxn.dc.html\">InteractiveRxn</a>."
+  },
+  {
+   "key": "Rgd1.020",
+   "where": "p · Data first, chemistry later",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
+  },
+  {
+   "key": "Rgd1.021",
+   "where": "h2 · Five steps from PubChem to transition states",
+   "text": "Five steps from PubChem to transition states"
+  },
+  {
+   "key": "Rgd1.022",
+   "where": "li · Five steps from PubChem to transition states",
+   "text": "<b>Curate reactants.</b> 413,519 neutral, closed-shell C/H/N/O molecules with at most ten heavy atoms, taken from PubChem (September 2021), canonicalised and de-duplicated by InChIKey."
+  },
+  {
+   "key": "Rgd1.023",
+   "where": "li · Five steps from PubChem to transition states",
+   "text": "<b>Enumerate reactions.</b> Apply one elementary reaction step to every molecule: break two bonds and form two (b2f2), over every pair of bonds and both ways of re-pairing the atoms. It is the simplest rule that gives non-trivial products for closed-shell molecules, and it uses no chemical heuristics."
+  },
+  {
+   "key": "Rgd1.024",
+   "where": "li · Five steps from PubChem to transition states",
+   "text": "<b>Shrink to model reactions.</b> Each reaction is cut down to its reacting atoms plus their immediate neighbours (graph depth 1), then capped with hydrogens so the reacting atoms keep their hybridisation. Many reactions of different molecules collapse to the same model reaction, so the space saturates: the first ten reactants gave 1,224 new model reactions, the last ten gave none. In total: 707,762 unique model reactions."
+  },
+  {
+   "key": "Rgd1.025",
+   "where": "li · Five steps from PubChem to transition states",
+   "text": "<b>Find transition states.</b> CREST conformers and a joint optimisation make aligned reactant–product pairs; a random-forest classifier keeps up to three per reaction that are likely to find the intended transition state (1.34 million conformations for 589,394 reactions). YARP then runs a growing-string search and Berny optimisation at GFN2-xTB, checks the endpoints with an IRC, and refines the 407,125 survivors at B3LYP-D3/TZVP."
+  },
+  {
+   "key": "Rgd1.026",
+   "where": "li · Five steps from PubChem to transition states",
+   "text": "<b>Verify and compute properties.</b> A DFT-level IRC for every transition state would be too expensive, so an XGBoost classifier on geometry and the imaginary mode decides whether each saddle point belongs to the labelled reaction (precision 0.96 on a test set); low-confidence cases are dropped. Reactant and product molecules are re-optimised individually (Auto3D, then DFT), radicals and ions are removed for consistency, and activation energies and reaction enthalpies are computed with harmonic corrections."
+  },
+  {
+   "key": "Rgd1.027",
+   "where": "p · Five steps from PubChem to transition states",
+   "text": "The release has Gaussian outputs for every transition state, an atom-mapped SMILES table with barriers and enthalpies, and an HDF5 file of geometries. More than 33,000 reactions have several conformationally distinct transition states, so conformer error can be measured directly, and a subset was recomputed at CCSD(T)-F12 and ωB97X-D2 to estimate level-of-theory error."
+  },
+  {
+   "key": "Rgd1.028",
+   "where": "h2 · How it was built",
+   "text": "How it was built"
+  },
+  {
+   "key": "Rgd1.029",
+   "where": "figcaption · How it was built",
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 1</b> · Model reactions. (a) Truncating a reaction to its reacting atoms and neighbours. (b) The space saturates as reactants are added. (c) Six reactions of γ-ketohydroperoxide and their model reactions. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0."
+  },
+  {
+   "key": "Rgd1.030",
+   "where": "p · How it was built",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
+  },
+  {
+   "key": "Rgd1.031",
+   "where": "h2 · What is in the dataset",
+   "text": "What is in the dataset"
+  },
+  {
+   "key": "Rgd1.032",
+   "where": "h3 · Far more chemistry than was asked for",
+   "text": "Far more chemistry than was asked for"
+  },
+  {
+   "key": "Rgd1.033",
+   "where": "p · Far more chemistry than was asked for",
+   "text": "Only b2f2 reactions were enumerated, but the IRC checks turned up saddle points for other reactions, and keeping the valid ones made the dataset much more varied. Of 227,115 intended reaction conformations, 118,712 were the enumerated b2f2 reactions and 108,403 were reactions found along the way. The final set covers 11 elementary-step types: b2f2 is 74% and b3f3 18%, and even five- and six-bond rearrangements appear."
+  },
+  {
+   "key": "Rgd1.034",
+   "where": "h3 · Bigger and more varied molecules",
+   "text": "Bigger and more varied molecules"
+  },
+  {
+   "key": "Rgd1.035",
+   "where": "p · Bigger and more varied molecules",
+   "text": "Reactions span three to ten heavy atoms, and 57.8% have more than seven, the size limit of the previous largest set. That matters because conformational effects on barriers grow with size. Carbon makes up 58% of reacting atoms; the most common bond changes are C–C, C–N, C–O and C–H."
+  },
+  {
+   "key": "Rgd1.036",
+   "where": "h3 · A wide, honest spread of barriers",
+   "text": "A wide, honest spread of barriers"
+  },
+  {
+   "key": "Rgd1.037",
+   "where": "p · A wide, honest spread of barriers",
+   "text": "Activation energies run up to 188 kcal/mol and reaction enthalpies up to 150 kcal/mol, so the set holds unfavourable reactions as well as favourable ones, which a model needs to learn what does <em>not</em> happen. The Bell–Evans–Polanyi correlation between barrier and enthalpy is extremely weak across the whole set: the most common shortcut for skipping a transition-state search does not hold over this much chemistry. There are also 5,756 reactions whose product is identical to the reactant but with real bond changes (group exchanges, hydrogen shuffles), which most reaction fingerprints cannot even tell apart from doing nothing."
+  },
+  {
+   "key": "Rgd1.038",
+   "where": "h3 · What the numbers say about how it was made",
+   "text": "What the numbers say about how it was made"
+  },
+  {
+   "key": "Rgd1.039",
+   "where": "p · What the numbers say about how it was made",
+   "text": "Barriers do not rise with the number of bonds broken: b2 reactions have the highest, b1 the lowest, and b3–b5 sit in between. That is a fingerprint of the method. The non-b2f2 reactions were only found when they were favourable enough to intercept a search aimed at something else, so they are biased toward low barriers. It is a useful reminder that a dataset’s statistics describe its generation process as much as its chemistry."
+  },
+  {
+   "key": "Rgd1.040",
    "where": "h2 · Figures from the paper",
    "text": "Figures from the paper"
   },
   {
-   "key": "Rgd1.012",
+   "key": "Rgd1.041",
    "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · What RGD1 contains: reactions by type and size, the atoms and bonds that change, and example reactions with their barriers. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1)."
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 2</b> · What RGD1 contains: reaction types and sizes, the atoms and bonds that change, and example reactions. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0."
   },
   {
-   "key": "Rgd1.013",
+   "key": "Rgd1.042",
    "where": "figcaption · Figures from the paper",
-   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Forward and reverse activation energies (ΔE‡max, ΔE‡min) by number of bonds broken. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1)."
+   "text": "<b style=\"font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px\">Fig. 3</b> · Barriers and enthalpies: (a) a very weak BEP trend; (b) barriers by bonds broken; (c) reactions that return to the same molecule. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0."
   },
   {
-   "key": "Rgd1.014",
+   "key": "Rgd1.043",
    "where": "p · Figures from the paper",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Impact"
+  },
+  {
+   "key": "Rgd1.044",
+   "where": "h2 · How the field has used it",
+   "text": "How the field has used it"
+  },
+  {
+   "key": "Rgd1.045",
+   "where": "p · How the field has used it",
+   "text": "RGD1 has 81 citations: 10 in 2023, 15 in 2024, 25 in 2025 and 31 so far in 2026, so its use is still accelerating. Counts are from <a href=\"https://openalex.org/\">OpenAlex</a> on 1 December 2026; Google Scholar usually shows somewhat higher numbers."
+  },
+  {
+   "key": "Rgd1.046",
+   "where": "p · How the field has used it",
+   "text": "It is cited mostly as training and test data for the newest generation of reaction models, especially generative models that propose transition-state geometries, and by the reviews and software that define the field. The most-cited citing papers:"
+  },
+  {
+   "key": "Rgd1.047",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2023</span><span><span style=\"display: block\">Chemprop: a machine learning package for chemical property prediction</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>J. Chem. Inf. Model.</em> · the standard reaction and molecule property package</span></span>"
+  },
+  {
+   "key": "Rgd1.048",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2024</span><span><span style=\"display: block\">Data generation for machine learning interatomic potentials and beyond</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Chemical Reviews</em></span></span>"
+  },
+  {
+   "key": "Rgd1.049",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2023</span><span><span style=\"display: block\">Accurate transition state generation with an object-aware equivariant elementary reaction diffusion model</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Nature Computational Science</em></span></span>"
+  },
+  {
+   "key": "Rgd1.050",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2024</span><span><span style=\"display: block\">Diffusion-based generative AI for exploring transition states from 2D molecular graphs</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Nature Communications</em></span></span>"
+  },
+  {
+   "key": "Rgd1.051",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2024</span><span><span style=\"display: block\">Machine learning of reactive potentials</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Annual Review of Physical Chemistry</em></span></span>"
+  },
+  {
+   "key": "Rgd1.052",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2025</span><span><span style=\"display: block\">Optimal transport for generating transition states in chemical reactions</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Nature Machine Intelligence</em></span></span>"
+  },
+  {
+   "key": "Rgd1.053",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2024</span><span><span style=\"display: block\">Reproducing reaction mechanisms with machine-learning models trained on a large-scale mechanistic dataset</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Angewandte Chemie</em></span></span>"
+  },
+  {
+   "key": "Rgd1.054",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2023</span><span><span style=\"display: block\">Deep reaction network exploration of glucose pyrolysis</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>PNAS</em></span></span>"
+  },
+  {
+   "key": "Rgd1.055",
+   "where": "li · How the field has used it",
+   "text": "<span style=\"font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F\">2026</span><span><span style=\"display: block\">AIMNet2-rxn: a machine-learned potential for generalized reaction modeling</span><span style=\"display: block; font-size: 14.5px; color: #4D5F5F\"><em>Science Advances</em></span></span>"
+  },
+  {
+   "key": "Rgd1.056",
+   "where": "h3 · What came next",
+   "text": "What came next"
+  },
+  {
+   "key": "Rgd1.057",
+   "where": "p · What came next",
+   "text": "Two things learned from using RGD1 shaped my later work. In the <a href=\"Egat.dc.html\">EGAT reaction paper</a> we found that most of the worst-predicted reactions were unintended transition states and under-sampled conformers, which puts a floor of about 4 kcal/mol under any model trained on it. And because the data generation leaves its own fingerprints, the “RGD1-style” analysis (bond-change types, reaction-centre depth, barrier spreads) is now what <a href=\"InteractiveRxn.dc.html\">InteractiveRxn</a> applies to every other public reaction dataset, to see how much of reaction space each one really covers."
+  },
+  {
+   "key": "Rgd1.058",
+   "where": "p · What came next",
    "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
   },
   {
-   "key": "Rgd1.015",
-   "where": "a · Figures from the paper",
+   "key": "Rgd1.059",
+   "where": "a · What came next",
    "text": "Mahit Vaddadi"
   },
   {
-   "key": "Rgd1.016",
-   "where": "p · Figures from the paper",
+   "key": "Rgd1.060",
+   "where": "p · What came next",
    "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
   },
   {
-   "key": "Rgd1.017",
-   "where": "div · Figures from the paper",
+   "key": "Rgd1.061",
+   "where": "div · What came next",
    "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
   },
   {
-   "key": "Rgd1.018",
-   "where": "div · Figures from the paper",
+   "key": "Rgd1.062",
+   "where": "div · What came next",
    "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
   }
  ]

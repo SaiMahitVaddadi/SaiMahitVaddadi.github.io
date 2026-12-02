@@ -1,0 +1,271 @@
+{
+ "page": "LillyProp",
+ "route": "/projects/lillyprop/",
+ "blocks": [
+  {
+   "key": "LillyProp.001",
+   "where": "div",
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: none\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+  },
+  {
+   "key": "LillyProp.002",
+   "where": "p",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Industry 2024–present · client work at Eli Lilly"
+  },
+  {
+   "key": "LillyProp.003",
+   "where": "h1 · LillyPROP",
+   "text": "LillyPROP"
+  },
+  {
+   "key": "LillyProp.004",
+   "where": "p · LillyPROP",
+   "text": "A registry-driven property-prediction framework spanning six molecular modalities, with the validation machinery that decides whether a prediction should be trusted."
+  },
+  {
+   "key": "LillyProp.005",
+   "where": "p · LillyPROP",
+   "text": "<span style=\"border: 1px solid #4D5F5F; padding: 1px 6px\">in development</span> · manuscript in preparation · GNNs · language models · uncertainty"
+  },
+  {
+   "key": "LillyProp.006",
+   "where": "div · LillyPROP",
+   "text": "\n          <a href=\"ModelGateway.dc.html\" style=\"font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px\">Related: Model Gateway</a>\n        "
+  },
+  {
+   "key": "LillyProp.007",
+   "where": "p · LillyPROP",
+   "text": "Dev only · not published"
+  },
+  {
+   "key": "LillyProp.008",
+   "where": "p · LillyPROP",
+   "text": "This page describes current, unpublished client work. The manuscript is in preparation for an ACS journal, and an open release as <b>openPROP</b> is planned with OpenADMET. Until both are out, this page stays in the dev build and off github.io. Anything here beyond what eventually appears in the paper belongs to the client."
+  },
+  {
+   "key": "LillyProp.009",
+   "where": "p · LillyPROP",
+   "text": "6"
+  },
+  {
+   "key": "LillyProp.010",
+   "where": "p · LillyPROP",
+   "text": "Modalities under one registry: small molecules, peptides, proteins, antibodies, nucleic acids and conjugates"
+  },
+  {
+   "key": "LillyProp.011",
+   "where": "p · LillyPROP",
+   "text": "70%"
+  },
+  {
+   "key": "LillyProp.012",
+   "where": "p · LillyPROP",
+   "text": "Reduction in model development time after training was automated into one pipeline and CLI"
+  },
+  {
+   "key": "LillyProp.013",
+   "where": "p · LillyPROP",
+   "text": "Top 10"
+  },
+  {
+   "key": "LillyProp.014",
+   "where": "p · LillyPROP",
+   "text": "Placement on Therapeutics Data Commons tasks"
+  },
+  {
+   "key": "LillyProp.015",
+   "where": "p · LillyPROP",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>The project"
+  },
+  {
+   "key": "LillyProp.016",
+   "where": "h2 · One framework, many modalities",
+   "text": "One framework, many modalities"
+  },
+  {
+   "key": "LillyProp.017",
+   "where": "p · One framework, many modalities",
+   "text": "Property prediction in a large pharma company is not one problem. Small molecules, peptides, proteins, antibodies, nucleic acids and conjugates each have their own representations, their own assays and, historically, their own one-off models built by whoever needed them. That makes results hard to compare, hard to reproduce and hard to trust."
+  },
+  {
+   "key": "LillyProp.018",
+   "where": "p · One framework, many modalities",
+   "text": "LillyPROP is the framework that pulls those together: a registry of graph neural network and language-model predictors, trained through a shared pipeline, validated by a shared set of checks, and served through <a href=\"ModelGateway.dc.html\">Model Gateway</a> to the scientists and design tools that actually use them."
+  },
+  {
+   "key": "LillyProp.019",
+   "where": "p · One framework, many modalities",
+   "text": "<b>My part.</b> I develop the framework, set technical direction and make build-versus-buy calls for it. Concretely: the multi-task and multi-objective training setup, the temporal and leakage-aware splitting, the uncertainty and validation layer, the automated training pipeline and CLI, and the collaboration with Lilly’s TuneLab on multi-task learning, splitting, influence analysis and conformal uncertainty."
+  },
+  {
+   "key": "LillyProp.020",
+   "where": "p · One framework, many modalities",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Methods"
+  },
+  {
+   "key": "LillyProp.021",
+   "where": "h2 · How it is built",
+   "text": "How it is built"
+  },
+  {
+   "key": "LillyProp.022",
+   "where": "h3 · Registry-driven models",
+   "text": "Registry-driven models"
+  },
+  {
+   "key": "LillyProp.023",
+   "where": "p · Registry-driven models",
+   "text": "Every model is a registry entry rather than a script: its modality, architecture, data version, split and evaluation are declared once, so a model can be rebuilt, compared against its predecessors, and re-run automatically when its data, code or dependencies change. Architectures span graph neural networks and language models, including protein and antibody language models."
+  },
+  {
+   "key": "LillyProp.024",
+   "where": "h3 · Training",
+   "text": "Training"
+  },
+  {
+   "key": "LillyProp.025",
+   "where": "li · Training",
+   "text": "<b>Multi-task learning</b> across assays that share underlying chemistry, so sparse endpoints borrow strength from dense ones."
+  },
+  {
+   "key": "LillyProp.026",
+   "where": "li · Training",
+   "text": "<b>Temporal and leakage-aware splits.</b> Random splits flatter a model that will be used on next quarter’s compounds. Split dates are chosen by multi-objective optimisation, taking a point on the Pareto front between how much training data a split leaves and how honest the resulting estimate is."
+  },
+  {
+   "key": "LillyProp.027",
+   "where": "li · Training",
+   "text": "<b>One pipeline for everything.</b> Hyperparameter search (Ray, Optuna), ensemble and K-fold training and evaluation inference were consolidated into a single automated pipeline and CLI on PyTorch Lightning, with distributed training; most datasets now finish inside a day."
+  },
+  {
+   "key": "LillyProp.028",
+   "where": "li · Training",
+   "text": "<b>Scheduled retraining.</b> Triggers re-run a model when its data, code or version changes, with CI and staged releases."
+  },
+  {
+   "key": "LillyProp.029",
+   "where": "h3 · Validation, which is the point",
+   "text": "Validation, which is the point"
+  },
+  {
+   "key": "LillyProp.030",
+   "where": "p · Validation, which is the point",
+   "text": "A property model that is confidently wrong on the compounds a chemist cares about is worse than no model. Every LillyPROP model carries:"
+  },
+  {
+   "key": "LillyProp.031",
+   "where": "li · Validation, which is the point",
+   "text": "<b>Out-of-distribution detection</b>, voting across several methods so a flag does not depend on one detector’s quirks."
+  },
+  {
+   "key": "LillyProp.032",
+   "where": "li · Validation, which is the point",
+   "text": "<b>Conformal prediction</b> for calibrated intervals rather than bare point estimates."
+  },
+  {
+   "key": "LillyProp.033",
+   "where": "li · Validation, which is the point",
+   "text": "<b>Influence analysis</b>, to see which training examples a given prediction leans on."
+  },
+  {
+   "key": "LillyProp.034",
+   "where": "li · Validation, which is the point",
+   "text": "<b>Domain-of-applicability</b> checks, and input sanity checks such as whether a submitted antibody sequence is a variable region or a full antibody."
+  },
+  {
+   "key": "LillyProp.035",
+   "where": "p · Validation, which is the point",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>Results"
+  },
+  {
+   "key": "LillyProp.036",
+   "where": "h2 · What it has shown",
+   "text": "What it has shown"
+  },
+  {
+   "key": "LillyProp.037",
+   "where": "h3 · Accuracy",
+   "text": "Accuracy"
+  },
+  {
+   "key": "LillyProp.038",
+   "where": "p · Accuracy",
+   "text": "The framework reaches top-10 placement on Therapeutics Data Commons tasks, which is the public benchmark closest to what it is actually used for."
+  },
+  {
+   "key": "LillyProp.039",
+   "where": "h3 · Validation catches real problems",
+   "text": "Validation catches real problems"
+  },
+  {
+   "key": "LillyProp.040",
+   "where": "p · Validation catches real problems",
+   "text": "The validation layer earns its place by finding things that accuracy metrics hide. On a recent release, a handful of the highest-value assay results were out-of-distribution but <em>not</em> flagged as uncertain by the models themselves: exactly the failure mode that matters in hit-finding, where the valuable results are rare outliers rather than the bulk of the distribution. Separately, the pipeline’s own checks caught models whose cross-validation folds had collapsed; that release was rolled back and re-run rather than shipped."
+  },
+  {
+   "key": "LillyProp.041",
+   "where": "h3 · Throughput",
+   "text": "Throughput"
+  },
+  {
+   "key": "LillyProp.042",
+   "where": "p · Throughput",
+   "text": "Automating training cut model development time by about 70% and manual run time several-fold. A full retraining of eleven models ran across more than a hundred GPUs over a single weekend. On-premises deployment through BioNova, with the software engineering team, sped environment setup roughly tenfold using mamba and uv."
+  },
+  {
+   "key": "LillyProp.043",
+   "where": "h3 · Reach",
+   "text": "Reach"
+  },
+  {
+   "key": "LillyProp.044",
+   "where": "p · Reach",
+   "text": "Models from the framework are served to thousands of scientists through <a href=\"ModelGateway.dc.html\">Model Gateway</a>, feeding virtual-screening and generative-design pipelines, molecular design suites and LLM agents."
+  },
+  {
+   "key": "LillyProp.045",
+   "where": "p · Reach",
+   "text": "<span style=\"display: inline-block; width: 18px; height: 3px; background: #F6B84D\"></span>What comes next"
+  },
+  {
+   "key": "LillyProp.046",
+   "where": "h2 · openPROP",
+   "text": "openPROP"
+  },
+  {
+   "key": "LillyProp.047",
+   "where": "p · openPROP",
+   "text": "The framework is slated for an ACS journal, and the plan is an open release as <b>openPROP</b>, hosted in collaboration with OpenADMET. That matters more than the paper: the validation machinery here (leakage-aware splits, voted out-of-distribution detection, conformal intervals, influence analysis) is the part the wider field most often leaves out, and it is the part that generalises beyond any one company’s assays."
+  },
+  {
+   "key": "LillyProp.048",
+   "where": "p · openPROP",
+   "text": "It is also the industrial counterpart of a thread that runs through my academic work. The <a href=\"Egat.dc.html\">reaction paper</a> found that a model can hit a dataset’s error floor and still fail on anything outside its training distribution; the <a href=\"EgatMolecules.dc.html\">molecules work</a> found that error and uncertainty track local data density. LillyPROP is what it looks like to take those findings seriously in a setting where someone acts on the prediction."
+  },
+  {
+   "key": "LillyProp.049",
+   "where": "p · openPROP",
+   "text": "<a href=\"Main.dc.html\" style=\"font-size: 16px\">← All projects</a>"
+  },
+  {
+   "key": "LillyProp.050",
+   "where": "a · openPROP",
+   "text": "Mahit Vaddadi"
+  },
+  {
+   "key": "LillyProp.051",
+   "where": "p · openPROP",
+   "text": "Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href=\"Colophon.dc.html\">Morphogen</a>."
+  },
+  {
+   "key": "LillyProp.052",
+   "where": "div · openPROP",
+   "text": "\n        <a href=\"Home.dc.html\">Home</a><a href=\"Main.dc.html\">Projects</a><a href=\"Papers.dc.html\">Papers and talks</a><a href=\"Writing.dc.html\">Writing</a><a href=\"Cv.dc.html\">CV</a><a href=\"About.dc.html\">About</a><a href=\"Consulting.dc.html\">Consulting</a><a href=\"MorphogenHome.dc.html\">Morphogen</a><a href=\"About.dc.html#contact\">Contact</a><a href=\"https://github.com/SaiMahitVaddadi\">GitHub</a>\n      "
+  },
+  {
+   "key": "LillyProp.053",
+   "where": "div · openPROP",
+   "text": "\n      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>\n    "
+  }
+ ]
+}

@@ -300,7 +300,8 @@ def build(target: str, out: Path) -> dict:
         if f.is_file():
             shutil.copy(f, out / f.name)
 
-    # -- sitemap, llms.txt, manifest (prod lists only public routes)
+    # -- sitemap, llms.txt, manifest (on prod these list only public routes: hidden ones are
+    #    redirect stubs, and naming them here would publish the names of unreleased work)
     public = [r for r in built if target == "dev" or r not in redirects]
     if target == "prod":
         (out / "sitemap-0.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -314,7 +315,7 @@ def build(target: str, out: Path) -> dict:
         (out / "llms.txt").write_text("\n".join(lines) + "\n")
     else:
         (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
-    manifest = {"target": target, "routes": sorted(built), "posts": [p["slug"] for p in posts], "external_origins": [],
+    manifest = {"target": target, "routes": sorted(public), "built": len(built), "posts": [p["slug"] for p in posts], "external_origins": [],
                 "dev_only_rules": dev_only, "file_style_links": file_style}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     return manifest
@@ -327,7 +328,7 @@ def main():
     a = ap.parse_args()
     out = a.out or ROOT / "dist" / a.target
     m = build(a.target, out)
-    print(f"{a.target}: {len(m['routes'])} pages, {len(m['posts'])} posts -> {out}")
+    print(f"{a.target}: {m['built']} pages ({len(m['routes'])} public), {len(m['posts'])} posts -> {out}")
 
 
 if __name__ == "__main__":
