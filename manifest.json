@@ -25,7 +25,9 @@
   "/blog/same-reaction-different-numbers/",
   "/blog/searching-a-reaction-network-on-a-budget/",
   "/blog/the-bug-in-my-metric/",
+  "/blog/the-reverse-barrier-is-free/",
   "/blog/the-spread-ranks-errors/",
+  "/blog/when-a-balancer-cant-balance/",
   "/blog/which-map-keeps-its-neighbours/",
   "/blog/which-reaction-split-is-hard/",
   "/blog/who-owns-reaction-data/",
@@ -52,7 +54,7 @@
   "/projects/rgd1/",
   "/resume/"
  ],
- "built": 50,
+ "built": 52,
  "posts": [
   "same-reaction-different-numbers",
   "eight-atom-mappers",
@@ -77,7 +79,9 @@
   "rgd1-style-cards-for-every-dataset",
   "how-big-is-reaction-space",
   "datasets-are-a-handful-of-centres",
-  "is-a-barrier-the-sum-of-its-parts"
+  "is-a-barrier-the-sum-of-its-parts",
+  "when-a-balancer-cant-balance",
+  "the-reverse-barrier-is-free"
  ],
  "external_origins": [],
  "dev_only_rules": {
