@@ -35,4 +35,4 @@
 </ul>
 <p>So there is a width confound sitting inside the union, and it has to be controlled rather than argued about. Post 41 controls it, and that control is where the series' only apparent win dies.</p>
 <h2>What this does not say</h2>
-<p>Every verdict here is formally <em>inconclusive</em>: no comparison reaches the 0.95 probability threshold the test demands, because eight datasets is not much evidence. The intervals above are the honest summary — directional, consistent across models, not decisive. Post 43 is about why that distinction matters and why I'm reporting it rather than rounding it up.</p>
+<p>Every verdict here is formally <em>inconclusive</em>: no comparison reaches the 0.95 probability threshold the test demands, because eight datasets is not much evidence. The intervals above are the honest summary — directional, consistent across models, not decisive. Post 44 is about why that distinction matters and why I'm reporting it rather than rounding it up.</p>
