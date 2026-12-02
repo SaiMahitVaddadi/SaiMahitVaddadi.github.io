@@ -39,16 +39,16 @@ python scripts/prerender.py dist/dev && python scripts/check.py dist/dev && pyth
 
 ### Adding a post
 
-1. Drop `src/posts/NN-slug.md`: JSON front matter between `---` lines (`title`, `slug`, `order`, `date`, `read_minutes`, `thread` — one of `data`, `maps`, `kinetics`, `space` — `icon`, `hero` (first figure, e.g. `fig/p21_x.json`), `status` (`published` or `draft`), `series`, `description`, `dek_html`, `blurb`), then the body as HTML (Markdown-style headings are fine as HTML; figures are `<figure class="rxf" data-rxfig="fig/x.json"><figcaption>…</figcaption></figure>`).
+1. Drop `src/posts/NN-slug.md`: JSON front matter between `---` lines (`title`, `slug`, `order`, `date`, `read_minutes`, `thread` — one of `data`, `maps`, `kinetics`, `space` (the "Reaction data, honestly" series) or `gnn-perf` ("Caching and quantizing Chemprop") — `icon`, `hero` (first figure, e.g. `fig/p21_x.json`), `status` (`published` or `draft`), `series`, `description`, `dek_html`, `blurb`), then the body as HTML (Markdown-style headings are fine as HTML; figures are `<figure class="rxf" data-rxfig="fig/x.json"><figcaption>…</figcaption></figure>`).
 2. Put its figure specs in `src/posts/figures/<slug>/fig/` (rxfig JSON, plus PNG fallbacks if you have them).
 3. Add an icon for the slug to `src/icons.json` (24×24 stroke paths; optional — posts without one show no glyph).
-4. Build both targets. The series list, pager, writing index (cards, previews, counts), sitemap and `llms.txt` update themselves. A `draft` post appears only in dev.
+4. Build both targets. The series list, pager, writing index (cards, previews, counts), sitemap and `llms.txt` update themselves. A `draft` post appears only in dev. A post's series list and pager cover its own series only; add a new series to `src/site.json` → `series` (title, lede, threads) before the first post that names it.
 
 ### Layout
 
-- `src/site.json` — routes, the canvas→route link map, threads, dev-only rules
+- `src/site.json` — routes, the canvas→route link map, series, threads, dev-only rules
 - `src/pages/*.dc.html` — pages exported from the design canvas; `src/assets/dc.js` renders their template language (`{{ holes }}`, `<sc-for>`, `<sc-if>`, `onClick="{{ fn }}"`) in the browser, and `scripts/prerender.py` bakes the first render into the HTML
-- `src/posts/` — the blog series (20 posts) and their figure JSON
+- `src/posts/` — the blog posts (two series, 37 posts) and their figure JSON
 - `src/templates/` — Jinja2 templates for posts, the writing index and the page shell
 - `src/assets/` — `site.css` (v3 tokens), self-hosted fonts (OFL), `writing.js`, `blog/rxfig.js` (interactive figures)
 - `src/design-reference/` — the canvas's Writing and Post artboards the templates were built from

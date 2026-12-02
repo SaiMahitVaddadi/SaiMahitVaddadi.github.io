@@ -37,10 +37,10 @@
       {% endfor %}
     </ul>
   </div>
-  <ol class="w-list">
+  <ol class="w-list w-filter">
   {% for p in posts %}
     <li class="w-item" data-thread="{{ p.thread }}">
-      <span class="w-n"><b style="color:{{ threads[p.thread].colour }}">{{ '%02d' % p.order }}</b><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg></span>
+      <span class="w-n"><b style="color:{{ threads[p.thread].colour }}">{{ '%02d' % p.part }}</b><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg></span>
       <div>
         <h2><a href="{{ u('/blog/' ~ p.slug ~ '/') }}">{{ p.title }}</a></h2>
         <p>{{ p.blurb }}</p>
@@ -50,6 +50,33 @@
     </li>
   {% endfor %}
   </ol>
+  {% for s in extra_series %}
+  <section class="w-more" aria-labelledby="series-{{ s.id }}">
+    <p class="w-eyebrow"><span></span>Writing · a second series</p>
+    <h2 class="w-h2" id="series-{{ s.id }}">{{ s.title }}</h2>
+    <p class="w-lede">{{ s.lede }}</p>
+    <div class="w-stats" aria-label="This series in numbers">
+      <div><b>{{ s.posts | length }}</b><span>posts</span></div>
+      <div><b>{{ s.posts | sum(attribute='read_minutes') }}</b><span>minutes to read all</span></div>
+    </div>
+    <ul class="w-threads">
+      {% for t in s.threads %}<li><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg><span><b>{{ threads[t].label }}.</b> {{ threads[t].blurb }}</span></li>
+      {% endfor %}
+    </ul>
+    <ol class="w-list">
+    {% for p in s.posts %}
+      <li class="w-item">
+        <span class="w-n"><b style="color:{{ threads[p.thread].colour }}">{{ '%02d' % p.part }}</b><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg></span>
+        <div>
+          <h3><a href="{{ u('/blog/' ~ p.slug ~ '/') }}">{{ p.title }}</a></h3>
+          <p>{{ p.blurb }}</p>
+          <p class="w-m"><span class="w-tag"><i style="background:{{ threads[p.thread].colour }}"></i>{{ threads[p.thread].label }}</span><span>{{ p.read_minutes }} min read</span>{% if p.status != 'published' %}<b style="color:#AF7100">draft</b>{% endif %}</p>
+        </div>
+      </li>
+    {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
 </main>
 {{ footer | safe }}
 </div>

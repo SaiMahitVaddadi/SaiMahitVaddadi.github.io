@@ -49,6 +49,7 @@ content:
             - { value: maps, label: Atom maps }
             - { value: kinetics, label: "Kinetics & search" }
             - { value: space, label: Reaction space }
+            - { value: gnn-perf, label: GNN performance }
       - { name: date, label: Date (YYYY-MM-DD), type: string }
       - { name: read_minutes, label: Minutes to read, type: number }
       - { name: description, label: Description (meta / cards), type: text }

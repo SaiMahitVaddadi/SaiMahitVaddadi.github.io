@@ -89,10 +89,24 @@
     "MorphogenCase": "/about/colophon/", "MorphogenPricing": "/about/colophon/", "MorphogenCompany": "/about/colophon/"
   },
 
+  "series": {
+    "_about": "Each writing series: its title (matched against a post's \"series\" field), the lede for its block on /blog/, and the threads its posts use. The first entry is the primary series — the one the /blog/ hero, chips and stats are about, and the one the canvas pages' \"an N-post series\" link counts.",
+    "reaction-data": {
+      "title": "Reaction data, honestly",
+      "threads": ["data", "maps", "kinetics", "space"]
+    },
+    "chemprop-caching": {
+      "title": "Caching and quantizing Chemprop",
+      "lede": "Making a message-passing network cheaper to run, and finding out which of the obvious levers are real: where a molecular featurizer's redundancy actually lives, an exact cache keyed on non-backtracking walk trees, the kernel and quantization numbers, and the architecture ideas that measurement killed.",
+      "threads": ["gnn-perf"]
+    }
+  },
+
   "threads": {
     "data": {"label": "Data", "colour": "#007273", "blurb": "Where reaction numbers come from, and how much they disagree."},
     "maps": {"label": "Atom maps", "colour": "#B33A1A", "blurb": "Which atom becomes which, and what breaks when the map is wrong."},
     "kinetics": {"label": "Kinetics & search", "colour": "#915B00", "blurb": "Rates, optimisers and searching reaction networks on a budget."},
-    "space": {"label": "Reaction space", "colour": "#122323", "blurb": "Fingerprints, maps and splits: what 'similar reaction' means."}
+    "space": {"label": "Reaction space", "colour": "#122323", "blurb": "Fingerprints, maps and splits: what 'similar reaction' means."},
+    "gnn-perf": {"label": "GNN performance", "colour": "#5A3E9B", "blurb": "Caching, kernels and quantization in a message-passing network — and the ideas measurement killed."}
   }
 }
