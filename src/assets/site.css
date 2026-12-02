@@ -132,6 +132,17 @@ img,svg{max-width:100%}
 .w-prev .rxf-head,.w-prev .rxf-stage,.w-prev .rxf-app,.w-prev figcaption,.w-prev .rxf-cap,.w-prev details,.w-prev .rxf-table,.w-prev .rxf-legend,.w-prev noscript{display:none!important}
 .w-prev::after{content:"";position:absolute;inset:0}
 @media (max-width:760px){.w-item{grid-template-columns:44px minmax(0,1fr)}.w-prev{grid-column:2;height:140px}}
+.w-more{flex:1 1 100%;min-width:0;margin:64px 0 0;padding-top:30px;border-top:3px solid var(--ink)}
+.w-more .w-h2{margin:10px 0 16px;font:760 clamp(30px,3.6vw,42px)/1.05 var(--font-display);letter-spacing:-.03em}
+.w-more .w-lede{max-width:760px}
+.w-more .w-stats{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}
+.w-more .w-threads{margin-top:22px;max-width:760px}
+.w-more .w-list{margin-top:26px}
+.w-more .w-item{grid-template-columns:52px minmax(0,1fr)}
+.w-more .w-item h3{margin:0 0 6px;font:700 21px/1.22 var(--font-display)}
+.w-more .w-item h3 a{color:var(--ink);text-decoration:none}
+.w-more .w-item h3 a:hover{color:var(--accent)}
+@media (max-width:760px){.w-more .w-item{grid-template-columns:44px minmax(0,1fr)}}
 
 /* ---------- small pages ---------- */
 .redirect{max-width:640px;margin:80px auto;padding:0 32px;font-size:18px}

@@ -6,11 +6,13 @@
                                                #    drafts, InteractiveRxn app under /interactiverxn/)
 
 Sources (all under src/):
-  site.json            routes, link map, threads, and the dev-only rules (one place)
+  site.json            routes, link map, series, threads, and the dev-only rules (one place)
   pages/*.dc.html      pages exported from the "Site Refresh — v3 design" canvas (template language:
                        {{ holes }}, <sc-for>, <sc-if>, onClick="{{ fn }}"; rendered in the browser by
                        assets/dc.js and pre-rendered to static HTML by scripts/prerender.py)
-  posts/NN-slug.md     the blog series: JSON front matter between --- lines, HTML body
+  posts/NN-slug.md     the blog posts: JSON front matter between --- lines, HTML body. Each post names its
+                       series; site.json's "series" groups them, and a post's page, pager and aside only
+                       ever show its own series (the first series listed is the primary one).
   posts/figures/<slug>/fig/*.json   rxfig figure specs
   templates/           Jinja2 templates for posts, the writing index and the page shell
   assets/              site.css, dc.js, writing.js, fonts, blog/rxfig.*
@@ -160,6 +162,29 @@ def load_posts(target: str, dev_only: dict, cfg: dict | None = None) -> list[dic
     return posts
 
 
+def group_by_series(posts: list[dict], series: dict) -> list[dict]:
+    """One group per series in site.json order: its config plus the posts that name it.
+
+    Numbers each post inside its own series as `part`, so a post page reads "03 of 11" for its
+    own series rather than "29 of 37" for the whole blog. For the primary series part == order,
+    which keeps its 26 pages byte-identical to before this grouping existed.
+    """
+    groups = []
+    for sid, cfg in series.items():
+        if sid.startswith("_"):
+            continue
+        members = [p for p in posts if p.get("series") == cfg["title"]]
+        for i, p in enumerate(members):
+            p["part"] = i + 1
+        groups.append({"id": sid, "title": cfg["title"], "lede": cfg.get("lede", ""),
+                       "threads": cfg.get("threads", []), "posts": members})
+    known = {g["title"] for g in groups}
+    stray = sorted({p.get("series") for p in posts} - known)
+    if stray:
+        raise SystemExit(f"posts name a series that is not in site.json's \"series\": {stray}")
+    return groups
+
+
 # ---------------------------------------------------------------- build
 def build(target: str, out: Path) -> dict:
     cfg = json.loads((SRC / "site.json").read_text())
@@ -209,8 +234,13 @@ def build(target: str, out: Path) -> dict:
     # prod links to a hosted copy of the app only once site.json says it is public (prod.interactiverxn_public)
     app_avail = bool(app_on or (target == "prod" and cfg.get("prod", {}).get("interactiverxn_public")))
     posts = load_posts(target, dev_only, cfg)
-    all_slugs = [p["slug"] for p in load_posts("dev", {"draft_posts": True})]
-    n_posts = len(posts) or len(all_slugs)
+    groups = group_by_series(posts, cfg["series"])
+    primary, extra = groups[0], [g for g in groups[1:] if g["posts"]]
+    all_groups = group_by_series(load_posts("dev", {"draft_posts": True}), cfg["series"])
+    # only the primary series was ever live on prod, so only its URLs need a redirect stub there
+    all_slugs = [p["slug"] for p in all_groups[0]["posts"]]
+    # the canvas pages link to the primary series ("a 26-post series"), so count that one only
+    n_posts = len(primary["posts"]) or len(all_groups[0]["posts"])
 
     # -- design-canvas pages
     (out / "assets" / "dc").mkdir(parents=True, exist_ok=True)
@@ -243,29 +273,32 @@ def build(target: str, out: Path) -> dict:
     header = (partials / "header_writing.html").read_text()
     footer = (partials / "footer.html").read_text()
     theme = "window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};"
-    for i, p in enumerate(posts):
-        route = f"/blog/{p['slug']}/"
-        figsrc = SRC / "posts" / "figures" / p["slug"]
-        if figsrc.exists():
-            shutil.copytree(figsrc, out / route.lstrip("/"), dirs_exist_ok=True)
-        ctx = shell(route)
-        app_base = rel(route, "/interactiverxn/", file_style).replace("index.html", "") if (target == "dev" and dev_only.get("interactiverxn_app_links")) else None
-        ctx.update(title=f"{p['title']} — Mahit Vaddadi", description=p["description"], og_type="article", post=p, total=len(posts),
-                   thread=threads[p["thread"]], icon=icons.get(p["slug"], ""), icons=icons, threads=threads, posts=posts,
-                   prev=posts[i - 1] if i else None, next=posts[i + 1] if i + 1 < len(posts) else None,
-                   body=rewrite_internal(p["body"], route, file_style, site["origin"]),
-                   header=prep(header, route), footer=prep(footer, route),
-                   app_link=None, extra_css=["/blog/assets/rxfig.css"],
-                   extra_head=[f"<script>{theme}window.RXFIG_APP={json.dumps(app_base)};</script>"],
-                   scripts=["/blog/assets/rxfig.mjs"])
-        write(route, env.get_template("post.html").render(**ctx))
+    for g in groups:
+        for i, p in enumerate(g["posts"]):
+            route = f"/blog/{p['slug']}/"
+            figsrc = SRC / "posts" / "figures" / p["slug"]
+            if figsrc.exists():
+                shutil.copytree(figsrc, out / route.lstrip("/"), dirs_exist_ok=True)
+            ctx = shell(route)
+            app_base = rel(route, "/interactiverxn/", file_style).replace("index.html", "") if (target == "dev" and dev_only.get("interactiverxn_app_links")) else None
+            sp = g["posts"]
+            ctx.update(title=f"{p['title']} — Mahit Vaddadi", description=p["description"], og_type="article", post=p, total=len(sp),
+                       thread=threads[p["thread"]], icon=icons.get(p["slug"], ""), icons=icons, threads=threads, posts=sp,
+                       prev=sp[i - 1] if i else None, next=sp[i + 1] if i + 1 < len(sp) else None,
+                       body=rewrite_internal(p["body"], route, file_style, site["origin"]),
+                       header=prep(header, route), footer=prep(footer, route),
+                       app_link=None, extra_css=["/blog/assets/rxfig.css"],
+                       extra_head=[f"<script>{theme}window.RXFIG_APP={json.dumps(app_base)};</script>"],
+                       scripts=["/blog/assets/rxfig.mjs"])
+            write(route, env.get_template("post.html").render(**ctx))
     # writing index (its copy is in src/content/writing.json, editable in the CMS)
     ctx = shell("/blog/")
     ctx["copy"] = json.loads((SRC / "content" / "writing.json").read_text())
+    pp = primary["posts"]
     ctx.update(title="Writing · Reaction data, honestly — Mahit Vaddadi",
-               description=f"A {len(posts)}-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.",
-               posts=posts, total=len(posts), threads=threads, thread_order=list(threads), icons=icons,
-               n_figures=sum(p["n_figs"] for p in posts), total_minutes=sum(p["read_minutes"] for p in posts),
+               description=f"A {len(pp)}-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.",
+               posts=pp, total=len(pp), threads=threads, thread_order=primary["threads"], icons=icons, extra_series=extra,
+               n_figures=sum(p["n_figs"] for p in pp), total_minutes=sum(p["read_minutes"] for p in pp),
                header=prep(header, "/blog/"), footer=prep(footer, "/blog/"), extra_css=["/blog/assets/rxfig.css"],
                extra_head=[f"<script>{theme}window.RXFIG_APP=null;</script>"], scripts=["/blog/assets/rxfig.mjs", "/assets/writing.js"])
     if target == "prod" and cfg.get("prod", {}).get("writing") == "overview":
@@ -308,9 +341,11 @@ def build(target: str, out: Path) -> dict:
                                            + "".join(f"<url><loc>{site['origin']}{r}</loc></url>" for r in public) + "</urlset>\n")
         (out / "sitemap-index.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{site["origin"]}/sitemap-0.xml</loc></sitemap></sitemapindex>\n')
         lines = [f"# {site['name']}", "", f"> {site['description']}", ""]
-        if posts:
-            lines += ["## Writing: Reaction data, honestly", ""]
-            lines += [f"- [{p['title']}]({site['origin']}/blog/{p['slug']}/): {p['blurb']}" for p in posts]
+        for g in groups:
+            if g["posts"]:
+                lines += [f"## Writing: {g['title']}", ""]
+                lines += [f"- [{p['title']}]({site['origin']}/blog/{p['slug']}/): {p['blurb']}" for p in g["posts"]]
+                lines += [""]
         lines += ["", "## Pages", ""] + [f"- {site['origin']}{r}" for r in public if not r.startswith("/blog/")]
         (out / "llms.txt").write_text("\n".join(lines) + "\n")
     else:
