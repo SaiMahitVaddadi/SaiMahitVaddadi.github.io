@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AbGym — Mahit Vaddadi</title>
+<meta name="description" content="A zero-shot benchmark for antibody developability across protein language model families.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="AbGym — Mahit Vaddadi">
+<meta property="og:description" content="A zero-shot benchmark for antibody developability across protein language model families.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/projects/abgym/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+body{background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div id="main-content"></div>
+
+<div id="dc-root" data-props='{}'><!--dc:pre--><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"></path></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../../blog/index.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+      <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="Glyph: an antibody Y shape beside a ranked set of scores" style="flex: none">
+        <g fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round"><path d="M30 78V54"></path><path d="M30 54 16 30"></path><path d="M30 54 44 30"></path></g>
+        <g fill="#EEF8F8" stroke="#122323" stroke-width="1.4"><circle cx="16" cy="28" r="4"></circle><circle cx="44" cy="28" r="4"></circle></g>
+        <g class="m-pulse"><rect x="62" y="30" width="42" height="7" rx="3.5" fill="#007273"></rect><rect x="62" y="44" width="32" height="7" rx="3.5" fill="#3568B2"></rect><rect x="62" y="58" width="22" height="7" rx="3.5" fill="#AF7100"></rect><rect x="62" y="72" width="12" height="7" rx="3.5" fill="#BD4238"></rect></g>
+        <path d="M58 24v62" stroke="#9BB0AF" stroke-width="1.2"></path>
+      </svg>
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Research 2025–present · client work at Eli Lilly</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">AbGym</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">A zero-shot benchmark for antibodies: can a protein language model rank developability before it is fine-tuned on a single assay point?</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">in preparation</span> · ML conference paper · protein language models · benchmarks</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="../lillyprop/index.html" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">Related: LillyPROP</a>
+        </div>
+      </div>
+    </div>
+
+    <aside style="margin-top: 48px; border: 1px dashed #AF7100; border-radius: 6px; background: #FBEFD6; padding: 18px 22px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #915B00">Dev only · not published</p>
+      <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55">This page describes current, unpublished client work; the conference paper is in preparation. It stays in the dev build and off github.io until that is out, and the numbers here are internal.</p>
+    </aside>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">0</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Assay points a model sees before it is scored: that is the whole premise</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">4 <span style="font-size: 20px">families</span></p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Encoders, decoders, T5-style models and structure-based models, scored on the same tasks</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">~40%</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Spearman improvement from a trained prediction head over zero-shot scoring on internal data</p></div>
+    </div>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The project</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Scoring antibodies before you have data</h2>
+        <p style="margin: 0 0 16px">Antibody programmes generate assay data slowly and expensively, and the decisions that matter most come early, when there is least data. Protein language models are supposed to help here: having learned the statistics of natural sequences, they should already encode something about whether a sequence will express, stay soluble, or aggregate — before anyone fine-tunes them.</p>
+        <p style="margin: 0 0 16px">Whether they actually do is an empirical question that the literature answers inconsistently, partly because every paper scores a different model on a different set of properties with a different definition of "zero-shot". AbGym is the benchmark that makes those comparable: the same antibody developability tasks, the same scoring protocol, across model families that are rarely evaluated side by side.</p>
+        <p style="margin: 0 0 16px"><b>My part.</b> I built the zero-shot scoring workflow and the evaluation harness, and ran the comparison.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the benchmark works</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What is being scored</h3>
+        <p style="margin: 0 0 16px">Antibody developability properties — the behaviours that decide whether a candidate survives to manufacturing — framed as regression tasks so that models are judged on how well they <em>rank</em> candidates, not on a classification threshold someone picked.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What is being compared</h3>
+        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Encoder models</b>, scored by pseudo-likelihood over the sequence.</li><li style="margin: 0 0 10px"><b>Decoder models</b>, scored by sequence likelihood.</li><li style="margin: 0 0 10px"><b>T5-style encoder-decoder models.</b></li><li style="margin: 0 0 10px"><b>Structure-based models</b> such as ProteinMPNN, which score a sequence against a fold rather than against sequence statistics alone.</li></ul>
+        <p style="margin: 0 0 16px">Putting these in one harness is most of the work: each family has its own natural notion of "how likely is this sequence", and a benchmark is only meaningful if those are normalised into something comparable.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">The fine-tuned reference point</h3>
+        <p style="margin: 0 0 16px">Zero-shot scores are only interesting relative to what the same backbone achieves once it has seen data. For that, AbGym is run alongside <b>abllama</b>, a LLaMA-backbone model that takes both sequence and structure inputs, fine-tuned through the LillyPROP workflow with Weights &amp; Biases tracking, and evaluated on both zero-shot and fine-tuned regression and classification.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we are finding</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Fine-tuning still wins, by a knowable margin</h3>
+        <p style="margin: 0 0 16px">On internal data, abllama’s trained prediction head improves Spearman correlation by roughly 40% over zero-shot scoring of the same backbone. That number is the useful output of the comparison: it is the price of having no assay data, and it tells a programme how much a first batch of measurements is worth.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Parameter-efficient fine-tuning did not help</h3>
+        <p style="margin: 0 0 16px">Tested against full fine-tuning on these tasks, parameter-efficient methods gave no real gain, so the production path uses full fine-tuning. A negative result, but one worth publishing — the assumption usually runs the other way.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Related: folding models</h3>
+        <p style="margin: 0 0 16px">Running alongside this is a benchmark of folding models for antibody-antigen binding, which asks a neighbouring question: how far can a predicted structure be trusted when the decision depends on an interface.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>What comes next</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Publication</h2>
+        <p style="margin: 0 0 16px">AbGym is headed for an ML conference, with the paper in preparation. The benchmark is the deliverable: a zero-shot evaluation that other groups can run against their own models and their own antibody data, so that "the language model already knows" stops being an assertion and becomes a measurement.</p>
+        <p style="margin: 0 0 16px">The framing is the same one behind my <a href="../egat/index.html">reaction work</a> and <a href="../egat-molecules/index.html">molecule work</a>: the interesting number is rarely the headline accuracy, it is what the model does when it is outside what it was trained on.</p>
+      </div>
+    </section>
+
+    <p style="margin: 64px 0 0"><a href="../index.html" style="font-size: 16px">← All projects</a></p>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../../blog/index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div><!--/dc:pre--></div>
+<template id="dc-tpl"><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../../blog/index.html" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+      <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="Glyph: an antibody Y shape beside a ranked set of scores" style="flex: none">
+        <g fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round"><path d="M30 78V54"/><path d="M30 54 16 30"/><path d="M30 54 44 30"/></g>
+        <g fill="#EEF8F8" stroke="#122323" stroke-width="1.4"><circle cx="16" cy="28" r="4"/><circle cx="44" cy="28" r="4"/></g>
+        <g class="m-pulse"><rect x="62" y="30" width="42" height="7" rx="3.5" fill="#007273"/><rect x="62" y="44" width="32" height="7" rx="3.5" fill="#3568B2"/><rect x="62" y="58" width="22" height="7" rx="3.5" fill="#AF7100"/><rect x="62" y="72" width="12" height="7" rx="3.5" fill="#BD4238"/></g>
+        <path d="M58 24v62" stroke="#9BB0AF" stroke-width="1.2"/>
+      </svg>
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Research 2025–present · client work at Eli Lilly</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">AbGym</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">A zero-shot benchmark for antibodies: can a protein language model rank developability before it is fine-tuned on a single assay point?</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">in preparation</span> · ML conference paper · protein language models · benchmarks</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="../lillyprop/index.html" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">Related: LillyPROP</a>
+        </div>
+      </div>
+    </div>
+
+    <aside style="margin-top: 48px; border: 1px dashed #AF7100; border-radius: 6px; background: #FBEFD6; padding: 18px 22px">
+      <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #915B00">Dev only · not published</p>
+      <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55">This page describes current, unpublished client work; the conference paper is in preparation. It stays in the dev build and off github.io until that is out, and the numbers here are internal.</p>
+    </aside>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">0</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Assay points a model sees before it is scored: that is the whole premise</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">4 <span style="font-size: 20px">families</span></p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Encoders, decoders, T5-style models and structure-based models, scored on the same tasks</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">~40%</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Spearman improvement from a trained prediction head over zero-shot scoring on internal data</p></div>
+    </div>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The project</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Scoring antibodies before you have data</h2>
+        <p style="margin: 0 0 16px">Antibody programmes generate assay data slowly and expensively, and the decisions that matter most come early, when there is least data. Protein language models are supposed to help here: having learned the statistics of natural sequences, they should already encode something about whether a sequence will express, stay soluble, or aggregate — before anyone fine-tunes them.</p>
+        <p style="margin: 0 0 16px">Whether they actually do is an empirical question that the literature answers inconsistently, partly because every paper scores a different model on a different set of properties with a different definition of "zero-shot". AbGym is the benchmark that makes those comparable: the same antibody developability tasks, the same scoring protocol, across model families that are rarely evaluated side by side.</p>
+        <p style="margin: 0 0 16px"><b>My part.</b> I built the zero-shot scoring workflow and the evaluation harness, and ran the comparison.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the benchmark works</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What is being scored</h3>
+        <p style="margin: 0 0 16px">Antibody developability properties — the behaviours that decide whether a candidate survives to manufacturing — framed as regression tasks so that models are judged on how well they <em>rank</em> candidates, not on a classification threshold someone picked.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What is being compared</h3>
+        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Encoder models</b>, scored by pseudo-likelihood over the sequence.</li><li style="margin: 0 0 10px"><b>Decoder models</b>, scored by sequence likelihood.</li><li style="margin: 0 0 10px"><b>T5-style encoder-decoder models.</b></li><li style="margin: 0 0 10px"><b>Structure-based models</b> such as ProteinMPNN, which score a sequence against a fold rather than against sequence statistics alone.</li></ul>
+        <p style="margin: 0 0 16px">Putting these in one harness is most of the work: each family has its own natural notion of "how likely is this sequence", and a benchmark is only meaningful if those are normalised into something comparable.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">The fine-tuned reference point</h3>
+        <p style="margin: 0 0 16px">Zero-shot scores are only interesting relative to what the same backbone achieves once it has seen data. For that, AbGym is run alongside <b>abllama</b>, a LLaMA-backbone model that takes both sequence and structure inputs, fine-tuned through the LillyPROP workflow with Weights & Biases tracking, and evaluated on both zero-shot and fine-tuned regression and classification.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we are finding</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Fine-tuning still wins, by a knowable margin</h3>
+        <p style="margin: 0 0 16px">On internal data, abllama’s trained prediction head improves Spearman correlation by roughly 40% over zero-shot scoring of the same backbone. That number is the useful output of the comparison: it is the price of having no assay data, and it tells a programme how much a first batch of measurements is worth.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Parameter-efficient fine-tuning did not help</h3>
+        <p style="margin: 0 0 16px">Tested against full fine-tuning on these tasks, parameter-efficient methods gave no real gain, so the production path uses full fine-tuning. A negative result, but one worth publishing — the assumption usually runs the other way.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Related: folding models</h3>
+        <p style="margin: 0 0 16px">Running alongside this is a benchmark of folding models for antibody-antigen binding, which asks a neighbouring question: how far can a predicted structure be trusted when the decision depends on an interface.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>What comes next</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Publication</h2>
+        <p style="margin: 0 0 16px">AbGym is headed for an ML conference, with the paper in preparation. The benchmark is the deliverable: a zero-shot evaluation that other groups can run against their own models and their own antibody data, so that "the language model already knows" stops being an assertion and becomes a measurement.</p>
+        <p style="margin: 0 0 16px">The framing is the same one behind my <a href="../egat/index.html">reaction work</a> and <a href="../egat-molecules/index.html">molecule work</a>: the interesting number is rarely the headline accuracy, it is what the model does when it is outside what it was trained on.</p>
+      </div>
+    </section>
+
+    <p style="margin: 64px 0 0"><a href="../index.html" style="font-size: 16px">← All projects</a></p>
+  </main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../../blog/index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div></template>
+
+<script src="../../assets/dc.js"></script>
+<script src="../../assets/dc/AbGym--projects-abgym.js"></script>
+</body>
+</html>

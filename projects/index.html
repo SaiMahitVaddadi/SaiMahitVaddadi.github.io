@@ -64,7 +64,7 @@ a{color:#007273}a:hover{color:#122323}
   <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px">
     <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Projects</p>
     <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 64px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 620px">Things I’ve built and measured</h1>
-    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px">Six projects, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px"><span>Eight projects</span>, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly<span> and the framework and benchmarks behind them</span>, and a viewer that’s still being built.</p>
 
     <fieldset style="border: 0; padding: 0; margin: 44px 0 0">
       <legend style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 10px">Show</legend>
@@ -171,6 +171,38 @@ a{color:#007273}a:hover{color:#122323}
 
       
       <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a model registry serving six modality tokens" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linejoin="round"><rect x="34" y="40" width="52" height="30" rx="4"></rect><path d="M34 50h52M34 60h52"></path></g>
+          <g class="m-pulse" fill="#F6B84D"><circle cx="18" cy="26" r="4"></circle><circle cx="42" cy="18" r="4"></circle><circle cx="66" cy="18" r="4"></circle><circle cx="90" cy="26" r="4"></circle><circle cx="30" cy="86" r="4"></circle><circle cx="90" cy="86" r="4"></circle></g>
+          <g fill="none" stroke="#9BB0AF" stroke-width="1.2"><path d="M20 30 40 40M44 22 52 40M66 22 70 40M88 30 80 40M34 82 48 70M88 82 74 70"></path></g>
+          <text x="60" y="56" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#122323">registry</text>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="lillyprop/index.html" style="color: #122323; text-decoration: none">LillyPROP</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Industry · 2024–present · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">in development</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A registry-driven property-prediction framework across six molecular modalities, with the leakage-aware splits, conformal intervals and out-of-distribution checks that decide whether a prediction is trustworthy. Open release as openPROP planned.</p>
+        </div>
+      </article>
+      
+
+      
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: an antibody Y shape beside a ranked set of scores" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round"><path d="M30 78V54"></path><path d="M30 54 16 30"></path><path d="M30 54 44 30"></path></g>
+          <g fill="#EEF8F8" stroke="#122323" stroke-width="1.4"><circle cx="16" cy="28" r="4"></circle><circle cx="44" cy="28" r="4"></circle></g>
+          <g class="m-pulse"><rect x="62" y="30" width="42" height="7" rx="3.5" fill="#007273"></rect><rect x="62" y="44" width="32" height="7" rx="3.5" fill="#3568B2"></rect><rect x="62" y="58" width="22" height="7" rx="3.5" fill="#AF7100"></rect><rect x="62" y="72" width="12" height="7" rx="3.5" fill="#BD4238"></rect></g>
+          <path d="M58 24v62" stroke="#9BB0AF" stroke-width="1.2"></path>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="abgym/index.html" style="color: #122323; text-decoration: none">AbGym</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2025–present · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">in preparation</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A zero-shot benchmark for antibody developability: encoders, decoders, T5 and structure-based models scored on the same tasks, with a fine-tuned reference point for what the data is worth.</p>
+        </div>
+      </article>
+      
+
+      
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
         <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a five-membered ring with alkyl chains" style="flex: none">
           <g fill="none" stroke="#122323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 54 22 45l14 7"></path>
@@ -224,7 +256,7 @@ a{color:#007273}a:hover{color:#122323}
   <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px">
     <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Projects</p>
     <h1 class="m-rise" style="margin: 10px 0 18px; font: 760 clamp(40px, 5vw, 64px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; max-width: 620px">Things I’ve built and measured</h1>
-    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px">Six projects, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly, and a viewer that’s still being built.</p>
+    <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px"><span>Eight projects</span>, each with a paper, a thesis chapter or code you can check. A reaction dataset, the graph network I trained on it and then took to molecules and open-shell species, the platform that serves models at Lilly<span> and the framework and benchmarks behind them</span>, and a viewer that’s still being built.</p>
 
     <fieldset style="border: 0; padding: 0; margin: 44px 0 0">
       <legend style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; margin-bottom: 10px">Show</legend>
@@ -325,6 +357,38 @@ a{color:#007273}a:hover{color:#122323}
           <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="model-gateway/index.html" style="color: #122323; text-decoration: none">Model Gateway</a></h2>
           <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Industry · 2025–present · <span style="border: 1px solid #007273; color: #007273; padding: 1px 6px">active</span></p>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.5">The Kubernetes platform that serves Lilly’s models to scientists, pipelines and LLM agents. I built the path from a local training run to a registered, served model. <em>Drug Discovery Today</em>, 2026.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showIndustry }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: a model registry serving six modality tokens" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linejoin="round"><rect x="34" y="40" width="52" height="30" rx="4"/><path d="M34 50h52M34 60h52"/></g>
+          <g class="m-pulse" fill="#F6B84D"><circle cx="18" cy="26" r="4"/><circle cx="42" cy="18" r="4"/><circle cx="66" cy="18" r="4"/><circle cx="90" cy="26" r="4"/><circle cx="30" cy="86" r="4"/><circle cx="90" cy="86" r="4"/></g>
+          <g fill="none" stroke="#9BB0AF" stroke-width="1.2"><path d="M20 30 40 40M44 22 52 40M66 22 70 40M88 30 80 40M34 82 48 70M88 82 74 70"/></g>
+          <text x="60" y="56" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#122323">registry</text>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="lillyprop/index.html" style="color: #122323; text-decoration: none">LillyPROP</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Industry · 2024–present · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">in development</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A registry-driven property-prediction framework across six molecular modalities, with the leakage-aware splits, conformal intervals and out-of-distribution checks that decide whether a prediction is trustworthy. Open release as openPROP planned.</p>
+        </div>
+      </article>
+      </sc-if>
+
+      <sc-if value="{{ showIndustry }}" hint-placeholder-val="{{ true }}">
+      <article style="display: flex; gap: 28px; padding: 32px 0; border-top: 1px solid #C5D5D5">
+        <svg class="m-bob" width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Glyph: an antibody Y shape beside a ranked set of scores" style="flex: none">
+          <g fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round"><path d="M30 78V54"/><path d="M30 54 16 30"/><path d="M30 54 44 30"/></g>
+          <g fill="#EEF8F8" stroke="#122323" stroke-width="1.4"><circle cx="16" cy="28" r="4"/><circle cx="44" cy="28" r="4"/></g>
+          <g class="m-pulse"><rect x="62" y="30" width="42" height="7" rx="3.5" fill="#007273"/><rect x="62" y="44" width="32" height="7" rx="3.5" fill="#3568B2"/><rect x="62" y="58" width="22" height="7" rx="3.5" fill="#AF7100"/><rect x="62" y="72" width="12" height="7" rx="3.5" fill="#BD4238"/></g>
+          <path d="M58 24v62" stroke="#9BB0AF" stroke-width="1.2"/>
+        </svg>
+        <div style="min-width: 0">
+          <h2 style="margin: 0; font: 720 26px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em"><a href="abgym/index.html" style="color: #122323; text-decoration: none">AbGym</a></h2>
+          <p style="margin: 8px 0 10px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Research · 2025–present · <span style="border: 1px solid #4D5F5F; padding: 1px 6px">in preparation</span></p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.5">A zero-shot benchmark for antibody developability: encoders, decoders, T5 and structure-based models scored on the same tasks, with a fine-tuned reference point for what the data is worth.</p>
         </div>
       </article>
       </sc-if>
