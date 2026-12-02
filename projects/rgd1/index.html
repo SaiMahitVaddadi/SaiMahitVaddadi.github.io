@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RGD1 reaction dataset — Mahit Vaddadi</title>
-<meta name="description" content="A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs.">
+<meta name="description" content="Start from molecular graphs, enumerate every reaction they allow, and compute the transition states: 176,992 organic reactions, the largest and most diverse transition-state set wh">
 <meta name="author" content="Mahit Vaddadi">
 <link rel="canonical" href="https://saimahitvaddadi.github.io/projects/rgd1/">
 <meta property="og:title" content="RGD1 reaction dataset — Mahit Vaddadi">
-<meta property="og:description" content="A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs.">
+<meta property="og:description" content="Start from molecular graphs, enumerate every reaction they allow, and compute the transition states: 176,992 organic reactions, the largest and most diverse transition-state set wh">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saimahitvaddadi.github.io/projects/rgd1/">
 <meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
@@ -60,7 +60,7 @@ a{color:#007273}a:hover{color:#122323}
     </nav>
   </header>
 
-  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
     <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
       <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="RGD1 glyph: stacked transition states, a four-membered ring opening into two alkenes" style="flex: none">
         <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -71,83 +71,108 @@ a{color:#007273}a:hover{color:#122323}
         <text x="44" y="33" font-family="STIX Two Text" font-size="15" fill="#AF7100">‡</text>
       </svg>
       <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
-        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Research 2021–2023</p>
-        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(44px, 6vw, 72px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">RGD1 reaction dataset</h1>
-        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs.</p>
-        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">complete</span> · datasets · reactions · quantum chemistry</p>
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Research 2021–2023 · co-author, Savoie group, Purdue</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">RGD1 reaction dataset</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">Start from molecular graphs, enumerate every reaction they allow, and compute the transition states: 176,992 organic reactions, the largest and most diverse transition-state set when it was published.</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">published</span> · <em>Scientific Data</em> 10, 145 (2023) · datasets · quantum chemistry</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
           <a href="https://doi.org/10.1038/s41597-023-02043-z" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">Paper (Scientific Data)</a>
+          <a href="https://github.com/zhaoqy1996/RGD1" style="font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px">Data and code</a>
           <a href="../egat/" style="font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px">See EGAT, trained on it</a>
         </div>
       </div>
     </div>
 
-    <figure style="margin: 64px 0 0">
-      <div style="background: #DFEDED; border-radius: 8px; padding: 32px; box-sizing: border-box">
-        <svg width="100%" viewBox="0 0 1060 470" role="img" aria-label="A field of reaction tiles, each a reactant fragment with breaking and forming bonds dashed, thinning out from DFT-level reactions to the larger xTB-level set; below, the pipeline from molecular graphs to transition states">
-          <defs>
-            <g id="r1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 8h34v34H8" stroke="#122323"></path><path d="M8 8v34" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"></path><path d="M42 8v34" stroke="#AF7100" stroke-dasharray="1 0" opacity="0"></path></g>
-            <g id="r2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M25 4 42 14v20L25 44 8 34V14z" stroke="#122323"></path><path d="M8 14 25 4M42 34 25 44" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"></path></g>
-            <g id="r3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 36 18 18l14 18 14-18" stroke="#122323"></path><path d="M18 18 32 36" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"></path><circle cx="46" cy="18" r="3" fill="#BD4238" stroke="none"></circle></g>
-            <g id="r4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 40 25 10l17 30z" stroke="#122323"></path><path d="M8 40h34" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"></path></g>
-            <g id="r5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 30h14l10-14 10 14h10" stroke="#122323"></path><path d="M18 30c6 12 14 12 20 0" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"></path><circle cx="28" cy="16" r="3" fill="#3568B2" stroke="none"></circle></g>
-            <g id="r6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 12l16 10v18M22 22l20-10" stroke="#122323"></path><path d="M6 12l36 0" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"></path><circle cx="22" cy="40" r="3" fill="#BD4238" stroke="none"></circle></g>
-          </defs>
-          <g>
-            <use href="#r1" x="0" y="0"></use><use href="#r2" x="70" y="0"></use><use href="#r3" x="140" y="0"></use><use href="#r4" x="210" y="0"></use><use href="#r5" x="280" y="0"></use><use href="#r6" x="350" y="0"></use>
-            <use href="#r5" x="0" y="66"></use><use href="#r1" x="70" y="66"></use><use href="#r6" x="140" y="66"></use><use href="#r2" x="210" y="66"></use><use href="#r4" x="280" y="66"></use><use href="#r3" x="350" y="66"></use>
-            <use href="#r3" x="0" y="132"></use><use href="#r4" x="70" y="132"></use><use href="#r1" x="140" y="132"></use><use href="#r5" x="210" y="132"></use><use href="#r6" x="280" y="132"></use><use href="#r2" x="350" y="132"></use>
-          </g>
-          <g opacity=".45" class="m-pulse">
-            <use href="#r2" x="440" y="0"></use><use href="#r6" x="510" y="0"></use><use href="#r4" x="580" y="0"></use><use href="#r1" x="650" y="0"></use>
-            <use href="#r4" x="440" y="66"></use><use href="#r3" x="510" y="66"></use><use href="#r5" x="580" y="66"></use><use href="#r2" x="650" y="66"></use>
-            <use href="#r1" x="440" y="132"></use><use href="#r5" x="510" y="132"></use><use href="#r2" x="580" y="132"></use><use href="#r6" x="650" y="132"></use>
-          </g>
-          <g opacity=".2" class="m-pulse" style="animation-delay: 1.1s">
-            <use href="#r3" x="720" y="0"></use><use href="#r1" x="790" y="0"></use><use href="#r5" x="860" y="0"></use><use href="#r2" x="930" y="0"></use><use href="#r4" x="1000" y="0"></use>
-            <use href="#r6" x="720" y="66"></use><use href="#r4" x="790" y="66"></use><use href="#r2" x="860" y="66"></use><use href="#r1" x="930" y="66"></use><use href="#r3" x="1000" y="66"></use>
-            <use href="#r2" x="720" y="132"></use><use href="#r3" x="790" y="132"></use><use href="#r6" x="860" y="132"></use><use href="#r5" x="930" y="132"></use><use href="#r1" x="1000" y="132"></use>
-          </g>
-          <path d="M0 214h400" stroke="#122323" stroke-width="2"></path><path d="M0 222h1050" stroke="#4D5F5F" stroke-width="1" stroke-dasharray="3 4"></path>
-          <text x="0" y="246" font-family="IBM Plex Mono" font-size="14" fill="#122323">DFT transition states · 176K reactions</text>
-          <text x="1050" y="246" text-anchor="end" font-family="IBM Plex Mono" font-size="14" fill="#4D5F5F">xTB level · ~700K reactions</text>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">176,992</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Reactions of C, H, N and O molecules with up to ten heavy atoms, each with at least one validated DFT transition state</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">11</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Distinct bond-change types (b1f1 to b6f6), although the enumeration only asked for “break two, form two”</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">81</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Citations so far (OpenAlex, December 2026), from 10 in 2023 to 31 in 2026</p></div>
+    </div>
 
-          <g font-family="Bricolage Grotesque" font-weight="700" font-size="20" fill="#122323">
-            <text x="0" y="330">Molecular graphs</text><text x="285" y="330">Enumerated reactions</text><text x="590" y="330">xTB transition states</text><text x="870" y="330">DFT refinement</text>
-          </g>
-          <g font-family="STIX Two Text" font-size="15" fill="#4D5F5F">
-            <text x="0" y="356">Small reactants, written as graphs</text>
-            <text x="285" y="356">Bonds broken and formed by rule</text>
-            <text x="590" y="356">Cheap searches for every pathway</text>
-            <text x="870" y="356">The pathways that hold up</text>
-          </g>
-          <g stroke="#122323" stroke-width="2" fill="none" stroke-linecap="round"><path d="M210 324h50m-8-7 8 7-8 7"></path><path d="M515 324h50m-8-7 8 7-8 7"></path><path d="M800 324h50m-8-7 8 7-8 7"></path></g>
-          <path d="M0 290h1050" stroke="#C5D5D5"></path>
-          <g font-family="IBM Plex Mono" font-size="12" fill="#915B00"><text x="0" y="400">‡ dashed ochre = bonds breaking or forming</text></g>
-        </svg>
+    <nav aria-label="The EGAT projects" style="margin-top: 40px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">One architecture, four projects</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+        <a href="../egat/" style="display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">EGAT for reactions</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Published 2024</span></a><a href="../egat-molecules/" style="display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">EGAT for molecules</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Manuscript</span></a><a href="../egat-open-shell/" style="display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">EGAT for open-shell</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Thesis chapter</span></a><span style="display: block; padding: 12px 16px; border-radius: 6px; background: #122323; color: #EEF8F8"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">RGD1 dataset</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #C5D5D5">Published 2023 · you are here</span></span>
       </div>
-      <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · RGD1 as a field of reactions. Each tile is a reactant with its reacting bonds dashed; solid tiles stand for the DFT-level set, fading ones for the larger xTB-level search behind it. Motifs are illustrative, not drawn from the data.</figcaption>
-    </figure>
+    </nav>
 
     <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Notes</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.6">
-        <p style="margin: 0 0 16px">Reaction models are only as good as the reactions they learn from, and most public reaction data is either small or skewed toward chemistry people already ran. RGD1 takes the other route: start from molecular graphs, enumerate the reactions they allow, and compute the transition states.</p>
-        <p style="margin: 0">I was a co-author on the <em>Scientific Data</em> paper led by Qiyuan Zhao in Brett Savoie’s group. The dataset became the training ground for my own barrier-prediction work on <a href="../egat/">EGAT</a>, and later for testing atom-mapping tools on reactions outside their training data in <a href="../interactiverxn/">InteractiveRxn</a>.</p>
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The project</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Data first, chemistry later</h2>
+        <p style="margin: 0 0 16px">Machine-learning models for barriers and mechanisms were starved of data. The best public transition-state set before RGD1 had about 12,000 reactions, limited to seven heavy atoms, and most reaction data elsewhere is skewed toward chemistry people already chose to run. That makes it hard to tell whether a model has learned reactivity or memorised a narrow slice of it.</p>
+        <p style="margin: 0 0 16px">RGD1 took the opposite route: no reaction templates and no chemist’s intuition about what should happen. Take every small organic molecule in PubChem, apply a purely graphical rule for an elementary step, and let the transition-state searches decide what is real.</p>
+        <p style="margin: 0 0 16px">The dataset was led by Qiyuan Zhao in Brett Savoie’s group; I was a co-author. It became the training ground for my own barrier-prediction work in <a href="../egat/">EGAT for reactions</a>, and it is the template I now use to compare every other public reaction dataset in <a href="../interactiverxn/">InteractiveRxn</a>.</p>
       </div>
     </section>
 
-    <section style="margin-top: 64px">
-      <h2 style="margin: 0 0 24px; font: 720 30px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Figures from the paper</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 40px">
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Five steps from PubChem to transition states</h2>
+        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Curate reactants.</b> 413,519 neutral, closed-shell C/H/N/O molecules with at most ten heavy atoms, taken from PubChem (September 2021), canonicalised and de-duplicated by InChIKey.</li><li style="margin: 0 0 10px"><b>Enumerate reactions.</b> Apply one elementary reaction step to every molecule: break two bonds and form two (b2f2), over every pair of bonds and both ways of re-pairing the atoms. It is the simplest rule that gives non-trivial products for closed-shell molecules, and it uses no chemical heuristics.</li><li style="margin: 0 0 10px"><b>Shrink to model reactions.</b> Each reaction is cut down to its reacting atoms plus their immediate neighbours (graph depth 1), then capped with hydrogens so the reacting atoms keep their hybridisation. Many reactions of different molecules collapse to the same model reaction, so the space saturates: the first ten reactants gave 1,224 new model reactions, the last ten gave none. In total: 707,762 unique model reactions.</li><li style="margin: 0 0 10px"><b>Find transition states.</b> CREST conformers and a joint optimisation make aligned reactant–product pairs; a random-forest classifier keeps up to three per reaction that are likely to find the intended transition state (1.34 million conformations for 589,394 reactions). YARP then runs a growing-string search and Berny optimisation at GFN2-xTB, checks the endpoints with an IRC, and refines the 407,125 survivors at B3LYP-D3/TZVP.</li><li style="margin: 0 0 10px"><b>Verify and compute properties.</b> A DFT-level IRC for every transition state would be too expensive, so an XGBoost classifier on geometry and the imaginary mode decides whether each saddle point belongs to the labelled reaction (precision 0.96 on a test set); low-confidence cases are dropped. Reactant and product molecules are re-optimised individually (Auto3D, then DFT), radicals and ions are removed for consistency, and activation energies and reaction enthalpies are computed with harmonic corrections.</li></ul>
+        <p style="margin: 0 0 16px">The release has Gaussian outputs for every transition state, an atom-mapped SMILES table with barriers and enthalpies, and an HDF5 file of geometries. More than 33,000 reactions have several conformationally distinct transition states, so conformer error can be measured directly, and a subset was recomputed at CCSD(T)-F12 and ωB97X-D2 to estimate level-of-theory error.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 56px">
+      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">How it was built</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
+        <figure style="margin: 0; grid-column: 1 / -1">
+          <img src="../../assets/img/rgd1_workflow_720.webp" srcset="/assets/img/rgd1_workflow_720.webp 720w, /assets/img/rgd1_workflow.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="774" loading="lazy" alt="Panel a: a model reaction cut out of a larger molecule, keeping reacting atoms and neighbours. Panel b: total model reactions climbing and new ones per batch falling to zero as PubChem reactants are processed. Panel c: six reactions of one ketohydroperoxide and their model reactions with barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
+          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Model reactions. (a) Truncating a reaction to its reacting atoms and neighbours. (b) The space saturates as reactants are added. (c) Six reactions of γ-ketohydroperoxide and their model reactions. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What is in the dataset</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Far more chemistry than was asked for</h3>
+        <p style="margin: 0 0 16px">Only b2f2 reactions were enumerated, but the IRC checks turned up saddle points for other reactions, and keeping the valid ones made the dataset much more varied. Of 227,115 intended reaction conformations, 118,712 were the enumerated b2f2 reactions and 108,403 were reactions found along the way. The final set covers 11 elementary-step types: b2f2 is 74% and b3f3 18%, and even five- and six-bond rearrangements appear.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Bigger and more varied molecules</h3>
+        <p style="margin: 0 0 16px">Reactions span three to ten heavy atoms, and 57.8% have more than seven, the size limit of the previous largest set. That matters because conformational effects on barriers grow with size. Carbon makes up 58% of reacting atoms; the most common bond changes are C–C, C–N, C–O and C–H.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">A wide, honest spread of barriers</h3>
+        <p style="margin: 0 0 16px">Activation energies run up to 188 kcal/mol and reaction enthalpies up to 150 kcal/mol, so the set holds unfavourable reactions as well as favourable ones, which a model needs to learn what does <em>not</em> happen. The Bell–Evans–Polanyi correlation between barrier and enthalpy is extremely weak across the whole set: the most common shortcut for skipping a transition-state search does not hold over this much chemistry. There are also 5,756 reactions whose product is identical to the reactant but with real bond changes (group exchanges, hydrogen shuffles), which most reaction fingerprints cannot even tell apart from doing nothing.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What the numbers say about how it was made</h3>
+        <p style="margin: 0 0 16px">Barriers do not rise with the number of bonds broken: b2 reactions have the highest, b1 the lowest, and b3–b5 sit in between. That is a fingerprint of the method. The non-b2f2 reactions were only found when they were favourable enough to intercept a search aimed at something else, so they are biased toward low barriers. It is a useful reminder that a dataset’s statistics describe its generation process as much as its chemistry.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 56px">
+      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the paper</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
         <figure style="margin: 0">
-          <img src="../../assets/img/rgd1_stats_720.webp" srcset="/assets/img/rgd1_stats_720.webp 720w, /assets/img/rgd1_stats.webp 1600w" sizes="(max-width: 720px) 100vw, 560px" width="1600" height="963" loading="lazy" alt="RGD1 statistics: reactions by type (b2f2 most common at 131,341), by number of heavy atoms (peak at 8), reactive, nearest and next-nearest atoms by element, bond-change types (C–C most common), and eight example reactions with their barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · What RGD1 contains: reactions by type and size, the atoms and bonds that change, and example reactions with their barriers. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1).</figcaption>
+          <img src="../../assets/img/rgd1_stats_720.webp" srcset="/assets/img/rgd1_stats_720.webp 720w, /assets/img/rgd1_stats.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="963" loading="lazy" alt="RGD1 statistics: reactions by type (b2f2 most common), by number of heavy atoms, reactive, nearest and next-nearest atoms by element, bond-change types (C–C most common), and eight example reactions." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
+          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · What RGD1 contains: reaction types and sizes, the atoms and bonds that change, and example reactions. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0.</figcaption>
         </figure>
         <figure style="margin: 0">
-          <img src="../../assets/img/rgd1_violin_720.webp" srcset="/assets/img/rgd1_violin_720.webp 720w, /assets/img/rgd1_violin.webp 1200w" sizes="(max-width: 720px) 100vw, 560px" width="1200" height="819" loading="lazy" alt="Violin plots of the higher and lower activation energy of each reaction pair, in kcal/mol, for one to five bonds broken (b1 to b5); b2 has the highest barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Forward and reverse activation energies (ΔE‡max, ΔE‡min) by number of bonds broken. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1).</figcaption>
+          <img src="../../assets/img/rgd1_dedh_720.webp" srcset="/assets/img/rgd1_dedh_720.webp 720w, /assets/img/rgd1_dedh.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1070" loading="lazy" alt="Panel a: density of activation energy against reaction enthalpy, with a vertical stripe at zero enthalpy and only a weak diagonal trend. Panel b: violin plots of larger and smaller barriers by bonds broken, b2 highest. Panel c: six reactions whose product equals the reactant, with barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
+          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Barriers and enthalpies: (a) a very weak BEP trend; (b) barriers by bonds broken; (c) reactions that return to the same molecule. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Impact</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the field has used it</h2>
+        <p style="margin: 0 0 16px">RGD1 has 81 citations: 10 in 2023, 15 in 2024, 25 in 2025 and 31 so far in 2026, so its use is still accelerating. Counts are from <a href="https://openalex.org/">OpenAlex</a> on 1 December 2026; Google Scholar usually shows somewhat higher numbers.</p>
+        <p style="margin: 0 0 16px">It is cited mostly as training and test data for the newest generation of reaction models, especially generative models that propose transition-state geometries, and by the reviews and software that define the field. The most-cited citing papers:</p>
+        <ul style="list-style: none; margin: 0 0 16px; padding: 0">
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2023</span><span><span style="display: block">Chemprop: a machine learning package for chemical property prediction</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>J. Chem. Inf. Model.</em> · the standard reaction and molecule property package</span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Data generation for machine learning interatomic potentials and beyond</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Chemical Reviews</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2023</span><span><span style="display: block">Accurate transition state generation with an object-aware equivariant elementary reaction diffusion model</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Nature Computational Science</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Diffusion-based generative AI for exploring transition states from 2D molecular graphs</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Nature Communications</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Machine learning of reactive potentials</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Annual Review of Physical Chemistry</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2025</span><span><span style="display: block">Optimal transport for generating transition states in chemical reactions</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Nature Machine Intelligence</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Reproducing reaction mechanisms with machine-learning models trained on a large-scale mechanistic dataset</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Angewandte Chemie</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2023</span><span><span style="display: block">Deep reaction network exploration of glucose pyrolysis</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>PNAS</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2026</span><span><span style="display: block">AIMNet2-rxn: a machine-learned potential for generalized reaction modeling</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Science Advances</em></span></span></li>
+        </ul>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What came next</h3>
+        <p style="margin: 0 0 16px">Two things learned from using RGD1 shaped my later work. In the <a href="../egat/">EGAT reaction paper</a> we found that most of the worst-predicted reactions were unintended transition states and under-sampled conformers, which puts a floor of about 4 kcal/mol under any model trained on it. And because the data generation leaves its own fingerprints, the “RGD1-style” analysis (bond-change types, reaction-centre depth, barrier spreads) is now what <a href="../interactiverxn/">InteractiveRxn</a> applies to every other public reaction dataset, to see how much of reaction space each one really covers.</p>
       </div>
     </section>
 
@@ -186,7 +211,7 @@ a{color:#007273}a:hover{color:#122323}
     </nav>
   </header>
 
-  <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px">
     <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
       <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="RGD1 glyph: stacked transition states, a four-membered ring opening into two alkenes" style="flex: none">
         <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -197,83 +222,108 @@ a{color:#007273}a:hover{color:#122323}
         <text x="44" y="33" font-family="STIX Two Text" font-size="15" fill="#AF7100">‡</text>
       </svg>
       <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
-        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Research 2021–2023</p>
-        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(44px, 6vw, 72px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">RGD1 reaction dataset</h1>
-        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">A large dataset of computed reactions and transition states, enumerated systematically from molecular graphs.</p>
-        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">complete</span> · datasets · reactions · quantum chemistry</p>
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Research 2021–2023 · co-author, Savoie group, Purdue</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">RGD1 reaction dataset</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">Start from molecular graphs, enumerate every reaction they allow, and compute the transition states: 176,992 organic reactions, the largest and most diverse transition-state set when it was published.</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F"><span style="border: 1px solid #4D5F5F; padding: 1px 6px">published</span> · <em>Scientific Data</em> 10, 145 (2023) · datasets · quantum chemistry</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
           <a href="https://doi.org/10.1038/s41597-023-02043-z" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">Paper (Scientific Data)</a>
+          <a href="https://github.com/zhaoqy1996/RGD1" style="font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px">Data and code</a>
           <a href="../egat/" style="font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px">See EGAT, trained on it</a>
         </div>
       </div>
     </div>
 
-    <figure style="margin: 64px 0 0">
-      <div style="background: #DFEDED; border-radius: 8px; padding: 32px; box-sizing: border-box">
-        <svg width="100%" viewBox="0 0 1060 470" role="img" aria-label="A field of reaction tiles, each a reactant fragment with breaking and forming bonds dashed, thinning out from DFT-level reactions to the larger xTB-level set; below, the pipeline from molecular graphs to transition states">
-          <defs>
-            <g id="r1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 8h34v34H8" stroke="#122323"/><path d="M8 8v34" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"/><path d="M42 8v34" stroke="#AF7100" stroke-dasharray="1 0" opacity="0"/></g>
-            <g id="r2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M25 4 42 14v20L25 44 8 34V14z" stroke="#122323"/><path d="M8 14 25 4M42 34 25 44" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"/></g>
-            <g id="r3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 36 18 18l14 18 14-18" stroke="#122323"/><path d="M18 18 32 36" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"/><circle cx="46" cy="18" r="3" fill="#BD4238" stroke="none"/></g>
-            <g id="r4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 40 25 10l17 30z" stroke="#122323"/><path d="M8 40h34" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"/></g>
-            <g id="r5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 30h14l10-14 10 14h10" stroke="#122323"/><path d="M18 30c6 12 14 12 20 0" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"/><circle cx="28" cy="16" r="3" fill="#3568B2" stroke="none"/></g>
-            <g id="r6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 12l16 10v18M22 22l20-10" stroke="#122323"/><path d="M6 12l36 0" class="m-flow" stroke="#AF7100" stroke-dasharray="4 4"/><circle cx="22" cy="40" r="3" fill="#BD4238" stroke="none"/></g>
-          </defs>
-          <g>
-            <use href="#r1" x="0" y="0"/><use href="#r2" x="70" y="0"/><use href="#r3" x="140" y="0"/><use href="#r4" x="210" y="0"/><use href="#r5" x="280" y="0"/><use href="#r6" x="350" y="0"/>
-            <use href="#r5" x="0" y="66"/><use href="#r1" x="70" y="66"/><use href="#r6" x="140" y="66"/><use href="#r2" x="210" y="66"/><use href="#r4" x="280" y="66"/><use href="#r3" x="350" y="66"/>
-            <use href="#r3" x="0" y="132"/><use href="#r4" x="70" y="132"/><use href="#r1" x="140" y="132"/><use href="#r5" x="210" y="132"/><use href="#r6" x="280" y="132"/><use href="#r2" x="350" y="132"/>
-          </g>
-          <g opacity=".45" class="m-pulse">
-            <use href="#r2" x="440" y="0"/><use href="#r6" x="510" y="0"/><use href="#r4" x="580" y="0"/><use href="#r1" x="650" y="0"/>
-            <use href="#r4" x="440" y="66"/><use href="#r3" x="510" y="66"/><use href="#r5" x="580" y="66"/><use href="#r2" x="650" y="66"/>
-            <use href="#r1" x="440" y="132"/><use href="#r5" x="510" y="132"/><use href="#r2" x="580" y="132"/><use href="#r6" x="650" y="132"/>
-          </g>
-          <g opacity=".2" class="m-pulse" style="animation-delay: 1.1s">
-            <use href="#r3" x="720" y="0"/><use href="#r1" x="790" y="0"/><use href="#r5" x="860" y="0"/><use href="#r2" x="930" y="0"/><use href="#r4" x="1000" y="0"/>
-            <use href="#r6" x="720" y="66"/><use href="#r4" x="790" y="66"/><use href="#r2" x="860" y="66"/><use href="#r1" x="930" y="66"/><use href="#r3" x="1000" y="66"/>
-            <use href="#r2" x="720" y="132"/><use href="#r3" x="790" y="132"/><use href="#r6" x="860" y="132"/><use href="#r5" x="930" y="132"/><use href="#r1" x="1000" y="132"/>
-          </g>
-          <path d="M0 214h400" stroke="#122323" stroke-width="2"/><path d="M0 222h1050" stroke="#4D5F5F" stroke-width="1" stroke-dasharray="3 4"/>
-          <text x="0" y="246" font-family="IBM Plex Mono" font-size="14" fill="#122323">DFT transition states · 176K reactions</text>
-          <text x="1050" y="246" text-anchor="end" font-family="IBM Plex Mono" font-size="14" fill="#4D5F5F">xTB level · ~700K reactions</text>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">176,992</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Reactions of C, H, N and O molecules with up to ten heavy atoms, each with at least one validated DFT transition state</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">11</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Distinct bond-change types (b1f1 to b6f6), although the enumeration only asked for “break two, form two”</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">81</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">Citations so far (OpenAlex, December 2026), from 10 in 2023 to 31 in 2026</p></div>
+    </div>
 
-          <g font-family="Bricolage Grotesque" font-weight="700" font-size="20" fill="#122323">
-            <text x="0" y="330">Molecular graphs</text><text x="285" y="330">Enumerated reactions</text><text x="590" y="330">xTB transition states</text><text x="870" y="330">DFT refinement</text>
-          </g>
-          <g font-family="STIX Two Text" font-size="15" fill="#4D5F5F">
-            <text x="0" y="356">Small reactants, written as graphs</text>
-            <text x="285" y="356">Bonds broken and formed by rule</text>
-            <text x="590" y="356">Cheap searches for every pathway</text>
-            <text x="870" y="356">The pathways that hold up</text>
-          </g>
-          <g stroke="#122323" stroke-width="2" fill="none" stroke-linecap="round"><path d="M210 324h50m-8-7 8 7-8 7"/><path d="M515 324h50m-8-7 8 7-8 7"/><path d="M800 324h50m-8-7 8 7-8 7"/></g>
-          <path d="M0 290h1050" stroke="#C5D5D5"/>
-          <g font-family="IBM Plex Mono" font-size="12" fill="#915B00"><text x="0" y="400">‡ dashed ochre = bonds breaking or forming</text></g>
-        </svg>
+    <nav aria-label="The EGAT projects" style="margin-top: 40px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">One architecture, four projects</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+        <a href="../egat/" style="display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">EGAT for reactions</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Published 2024</span></a><a href="../egat-molecules/" style="display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">EGAT for molecules</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Manuscript</span></a><a href="../egat-open-shell/" style="display: block; padding: 12px 16px; border-radius: 6px; border: 1px solid #C5D5D5; background: #FFFFFF; color: #122323; text-decoration: none"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">EGAT for open-shell</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">Thesis chapter</span></a><span style="display: block; padding: 12px 16px; border-radius: 6px; background: #122323; color: #EEF8F8"><span style="display: block; font: 700 16px 'Bricolage Grotesque', sans-serif">RGD1 dataset</span><span style="display: block; font: 400 12.5px 'IBM Plex Mono', monospace; color: #C5D5D5">Published 2023 · you are here</span></span>
       </div>
-      <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · RGD1 as a field of reactions. Each tile is a reactant with its reacting bonds dashed; solid tiles stand for the DFT-level set, fading ones for the larger xTB-level search behind it. Motifs are illustrative, not drawn from the data.</figcaption>
-    </figure>
+    </nav>
 
     <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Notes</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.6">
-        <p style="margin: 0 0 16px">Reaction models are only as good as the reactions they learn from, and most public reaction data is either small or skewed toward chemistry people already ran. RGD1 takes the other route: start from molecular graphs, enumerate the reactions they allow, and compute the transition states.</p>
-        <p style="margin: 0">I was a co-author on the <em>Scientific Data</em> paper led by Qiyuan Zhao in Brett Savoie’s group. The dataset became the training ground for my own barrier-prediction work on <a href="../egat/">EGAT</a>, and later for testing atom-mapping tools on reactions outside their training data in <a href="../interactiverxn/">InteractiveRxn</a>.</p>
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The project</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Data first, chemistry later</h2>
+        <p style="margin: 0 0 16px">Machine-learning models for barriers and mechanisms were starved of data. The best public transition-state set before RGD1 had about 12,000 reactions, limited to seven heavy atoms, and most reaction data elsewhere is skewed toward chemistry people already chose to run. That makes it hard to tell whether a model has learned reactivity or memorised a narrow slice of it.</p>
+        <p style="margin: 0 0 16px">RGD1 took the opposite route: no reaction templates and no chemist’s intuition about what should happen. Take every small organic molecule in PubChem, apply a purely graphical rule for an elementary step, and let the transition-state searches decide what is real.</p>
+        <p style="margin: 0 0 16px">The dataset was led by Qiyuan Zhao in Brett Savoie’s group; I was a co-author. It became the training ground for my own barrier-prediction work in <a href="../egat/">EGAT for reactions</a>, and it is the template I now use to compare every other public reaction dataset in <a href="../interactiverxn/">InteractiveRxn</a>.</p>
       </div>
     </section>
 
-    <section style="margin-top: 64px">
-      <h2 style="margin: 0 0 24px; font: 720 30px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Figures from the paper</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 40px">
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Five steps from PubChem to transition states</h2>
+        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Curate reactants.</b> 413,519 neutral, closed-shell C/H/N/O molecules with at most ten heavy atoms, taken from PubChem (September 2021), canonicalised and de-duplicated by InChIKey.</li><li style="margin: 0 0 10px"><b>Enumerate reactions.</b> Apply one elementary reaction step to every molecule: break two bonds and form two (b2f2), over every pair of bonds and both ways of re-pairing the atoms. It is the simplest rule that gives non-trivial products for closed-shell molecules, and it uses no chemical heuristics.</li><li style="margin: 0 0 10px"><b>Shrink to model reactions.</b> Each reaction is cut down to its reacting atoms plus their immediate neighbours (graph depth 1), then capped with hydrogens so the reacting atoms keep their hybridisation. Many reactions of different molecules collapse to the same model reaction, so the space saturates: the first ten reactants gave 1,224 new model reactions, the last ten gave none. In total: 707,762 unique model reactions.</li><li style="margin: 0 0 10px"><b>Find transition states.</b> CREST conformers and a joint optimisation make aligned reactant–product pairs; a random-forest classifier keeps up to three per reaction that are likely to find the intended transition state (1.34 million conformations for 589,394 reactions). YARP then runs a growing-string search and Berny optimisation at GFN2-xTB, checks the endpoints with an IRC, and refines the 407,125 survivors at B3LYP-D3/TZVP.</li><li style="margin: 0 0 10px"><b>Verify and compute properties.</b> A DFT-level IRC for every transition state would be too expensive, so an XGBoost classifier on geometry and the imaginary mode decides whether each saddle point belongs to the labelled reaction (precision 0.96 on a test set); low-confidence cases are dropped. Reactant and product molecules are re-optimised individually (Auto3D, then DFT), radicals and ions are removed for consistency, and activation energies and reaction enthalpies are computed with harmonic corrections.</li></ul>
+        <p style="margin: 0 0 16px">The release has Gaussian outputs for every transition state, an atom-mapped SMILES table with barriers and enthalpies, and an HDF5 file of geometries. More than 33,000 reactions have several conformationally distinct transition states, so conformer error can be measured directly, and a subset was recomputed at CCSD(T)-F12 and ωB97X-D2 to estimate level-of-theory error.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 56px">
+      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">How it was built</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
+        <figure style="margin: 0; grid-column: 1 / -1">
+          <img src="../../assets/img/rgd1_workflow_720.webp" srcset="/assets/img/rgd1_workflow_720.webp 720w, /assets/img/rgd1_workflow.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="774" loading="lazy" alt="Panel a: a model reaction cut out of a larger molecule, keeping reacting atoms and neighbours. Panel b: total model reactions climbing and new ones per batch falling to zero as PubChem reactants are processed. Panel c: six reactions of one ketohydroperoxide and their model reactions with barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
+          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Model reactions. (a) Truncating a reaction to its reacting atoms and neighbours. (b) The space saturates as reactants are added. (c) Six reactions of γ-ketohydroperoxide and their model reactions. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What is in the dataset</h2>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Far more chemistry than was asked for</h3>
+        <p style="margin: 0 0 16px">Only b2f2 reactions were enumerated, but the IRC checks turned up saddle points for other reactions, and keeping the valid ones made the dataset much more varied. Of 227,115 intended reaction conformations, 118,712 were the enumerated b2f2 reactions and 108,403 were reactions found along the way. The final set covers 11 elementary-step types: b2f2 is 74% and b3f3 18%, and even five- and six-bond rearrangements appear.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Bigger and more varied molecules</h3>
+        <p style="margin: 0 0 16px">Reactions span three to ten heavy atoms, and 57.8% have more than seven, the size limit of the previous largest set. That matters because conformational effects on barriers grow with size. Carbon makes up 58% of reacting atoms; the most common bond changes are C–C, C–N, C–O and C–H.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">A wide, honest spread of barriers</h3>
+        <p style="margin: 0 0 16px">Activation energies run up to 188 kcal/mol and reaction enthalpies up to 150 kcal/mol, so the set holds unfavourable reactions as well as favourable ones, which a model needs to learn what does <em>not</em> happen. The Bell–Evans–Polanyi correlation between barrier and enthalpy is extremely weak across the whole set: the most common shortcut for skipping a transition-state search does not hold over this much chemistry. There are also 5,756 reactions whose product is identical to the reactant but with real bond changes (group exchanges, hydrogen shuffles), which most reaction fingerprints cannot even tell apart from doing nothing.</p>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What the numbers say about how it was made</h3>
+        <p style="margin: 0 0 16px">Barriers do not rise with the number of bonds broken: b2 reactions have the highest, b1 the lowest, and b3–b5 sit in between. That is a fingerprint of the method. The non-b2f2 reactions were only found when they were favourable enough to intercept a search aimed at something else, so they are biased toward low barriers. It is a useful reminder that a dataset’s statistics describe its generation process as much as its chemistry.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 56px">
+      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the paper</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
         <figure style="margin: 0">
-          <img src="../../assets/img/rgd1_stats_720.webp" srcset="/assets/img/rgd1_stats_720.webp 720w, /assets/img/rgd1_stats.webp 1600w" sizes="(max-width: 720px) 100vw, 560px" width="1600" height="963" loading="lazy" alt="RGD1 statistics: reactions by type (b2f2 most common at 131,341), by number of heavy atoms (peak at 8), reactive, nearest and next-nearest atoms by element, bond-change types (C–C most common), and eight example reactions with their barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · What RGD1 contains: reactions by type and size, the atoms and bonds that change, and example reactions with their barriers. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1).</figcaption>
+          <img src="../../assets/img/rgd1_stats_720.webp" srcset="/assets/img/rgd1_stats_720.webp 720w, /assets/img/rgd1_stats.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="963" loading="lazy" alt="RGD1 statistics: reactions by type (b2f2 most common), by number of heavy atoms, reactive, nearest and next-nearest atoms by element, bond-change types (C–C most common), and eight example reactions." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
+          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · What RGD1 contains: reaction types and sizes, the atoms and bonds that change, and example reactions. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0.</figcaption>
         </figure>
         <figure style="margin: 0">
-          <img src="../../assets/img/rgd1_violin_720.webp" srcset="/assets/img/rgd1_violin_720.webp 720w, /assets/img/rgd1_violin.webp 1200w" sizes="(max-width: 720px) 100vw, 560px" width="1200" height="819" loading="lazy" alt="Violin plots of the higher and lower activation energy of each reaction pair, in kcal/mol, for one to five bonds broken (b1 to b5); b2 has the highest barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Forward and reverse activation energies (ΔE‡max, ΔE‡min) by number of bonds broken. Zhao et al., <i>Sci. Data</i> <b>10</b>, 145 (2023), CC BY 4.0; figure file from the authors’ repository (github.com/zhaoqy1996/RGD1).</figcaption>
+          <img src="../../assets/img/rgd1_dedh_720.webp" srcset="/assets/img/rgd1_dedh_720.webp 720w, /assets/img/rgd1_dedh.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1070" loading="lazy" alt="Panel a: density of activation energy against reaction enthalpy, with a vertical stripe at zero enthalpy and only a weak diagonal trend. Panel b: violin plots of larger and smaller barriers by bonds broken, b2 highest. Panel c: six reactions whose product equals the reactant, with barriers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
+          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Barriers and enthalpies: (a) a very weak BEP trend; (b) barriers by bonds broken; (c) reactions that return to the same molecule. Zhao et al., <em>Sci. Data</em> 10, 145 (2023), CC BY 4.0.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Impact</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the field has used it</h2>
+        <p style="margin: 0 0 16px">RGD1 has 81 citations: 10 in 2023, 15 in 2024, 25 in 2025 and 31 so far in 2026, so its use is still accelerating. Counts are from <a href="https://openalex.org/">OpenAlex</a> on 1 December 2026; Google Scholar usually shows somewhat higher numbers.</p>
+        <p style="margin: 0 0 16px">It is cited mostly as training and test data for the newest generation of reaction models, especially generative models that propose transition-state geometries, and by the reviews and software that define the field. The most-cited citing papers:</p>
+        <ul style="list-style: none; margin: 0 0 16px; padding: 0">
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2023</span><span><span style="display: block">Chemprop: a machine learning package for chemical property prediction</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>J. Chem. Inf. Model.</em> · the standard reaction and molecule property package</span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Data generation for machine learning interatomic potentials and beyond</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Chemical Reviews</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2023</span><span><span style="display: block">Accurate transition state generation with an object-aware equivariant elementary reaction diffusion model</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Nature Computational Science</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Diffusion-based generative AI for exploring transition states from 2D molecular graphs</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Nature Communications</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Machine learning of reactive potentials</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Annual Review of Physical Chemistry</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2025</span><span><span style="display: block">Optimal transport for generating transition states in chemical reactions</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Nature Machine Intelligence</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2024</span><span><span style="display: block">Reproducing reaction mechanisms with machine-learning models trained on a large-scale mechanistic dataset</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Angewandte Chemie</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2023</span><span><span style="display: block">Deep reaction network exploration of glucose pyrolysis</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>PNAS</em></span></span></li>
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #C5D5D5"><span style="font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">2026</span><span><span style="display: block">AIMNet2-rxn: a machine-learned potential for generalized reaction modeling</span><span style="display: block; font-size: 14.5px; color: #4D5F5F"><em>Science Advances</em></span></span></li>
+        </ul>
+        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">What came next</h3>
+        <p style="margin: 0 0 16px">Two things learned from using RGD1 shaped my later work. In the <a href="../egat/">EGAT reaction paper</a> we found that most of the worst-predicted reactions were unintended transition states and under-sampled conformers, which puts a floor of about 4 kcal/mol under any model trained on it. And because the data generation leaves its own fingerprints, the “RGD1-style” analysis (bond-change types, reaction-centre depth, barrier spreads) is now what <a href="../interactiverxn/">InteractiveRxn</a> applies to every other public reaction dataset, to see how much of reaction space each one really covers.</p>
       </div>
     </section>
 
