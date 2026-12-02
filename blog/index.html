@@ -86,7 +86,7 @@
       
     </ul>
   </div>
-  <ol class="w-list">
+  <ol class="w-list w-filter">
   
     <li class="w-item" data-thread="data">
       <span class="w-n"><b style="color:#007273">01</b><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M4 7h16"/><path d="M4 7l-2.5 6h5z"/><path d="M20 7l-2.5 7h5z"/></svg></span>
@@ -349,6 +349,123 @@
     </li>
   
   </ol>
+  
+  <section class="w-more" aria-labelledby="series-chemprop-caching">
+    <p class="w-eyebrow"><span></span>Writing · a second series</p>
+    <h2 class="w-h2" id="series-chemprop-caching">Caching and quantizing Chemprop</h2>
+    <p class="w-lede">Making a message-passing network cheaper to run, and finding out which of the obvious levers are real: where a molecular featurizer&#39;s redundancy actually lives, an exact cache keyed on non-backtracking walk trees, the kernel and quantization numbers, and the architecture ideas that measurement killed.</p>
+    <div class="w-stats" aria-label="This series in numbers">
+      <div><b>11</b><span>posts</span></div>
+      <div><b>91</b><span>minutes to read all</span></div>
+    </div>
+    <ul class="w-threads">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="8" r="1.6"/><circle cx="5" cy="17" r="1.6"/><circle cx="11.5" cy="12.5" r="1.6"/><path d="M6.4 9 10.1 11.5M6.4 16 10.1 14"/><path d="M18 3.5l-3.5 8h3.5l-2.5 9 6-11h-4z"/></svg><span><b>GNN performance.</b> Caching, kernels and quantization in a message-passing network — and the ideas measurement killed.</span></li>
+      
+    </ul>
+    <ol class="w-list">
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">01</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg></span>
+        <div>
+          <h3><a href="featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></h3>
+          <p>I was looking for somewhere to put a cache in Chemprop, and started by asking a question that seemed too simple to be interesting: across a real dataset, how many distinct atom feature vectors are there?</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>5 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">02</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg></span>
+        <div>
+          <h3><a href="exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></h3>
+          <p>The previous post found that a molecular featurizer recomputes the same 102 atom vectors tens of thousands of times, and that eliminating all of it buys only 1.5× because the duplicated work was never the bottleneck. This post is about the message-passing loop, where the redundancy is both larger and exactly exploitable.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>13 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">03</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg></span>
+        <div>
+          <h3><a href="kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></h3>
+          <p>When I started this, my mental model was &#34;a GNN forward pass is like an LLM forward pass, so I should be able to do something KV-cache-shaped.&#34; That intuition is wrong in a specific and instructive way, and working out exactly how it fails turned out to be more useful than the cache I eventually built.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>9 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">04</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg></span>
+        <div>
+          <h3><a href="kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></h3>
+          <p>Everything so far in this series has been about avoiding work. This post is about doing the same work faster, and it is the shortest path to a real speedup in Chemprop today: about twenty lines across three files, plus one runtime flag.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>8 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">05</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg></span>
+        <div>
+          <h3><a href="quantization-asymmetry/index.html">The cache tolerates 4 bits. The weights don&#39;t.</a></h3>
+          <p>Having built a cache for a D-MPNN&#39;s hidden states, the obvious next question is how small you can make it. Memory is what limits how many environments stay resident, and resident environments are what drive the hit rate.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>7 min read</span><b style="color:#AF7100">draft</b></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">06</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg></span>
+        <div>
+          <h3><a href="depth-experiment/index.html">The depth experiment that didn&#39;t work</a></h3>
+          <p>Earlier in this series I built an exact cache for a D-MPNN&#39;s hidden states. The depth-t hidden state of a directed bond is a pure function of its non-backtracking walk tree of depth t, so a Weisfeiler-Lehman hash over that tree is a sound cache key — two edges with the same key provably have the same hidden state, verified to float32 roundoff.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>10 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">07</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg></span>
+        <div>
+          <h3><a href="hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></h3>
+          <p>Part 2 established that a D-MPNN&#39;s message excludes the reverse edge, so its hidden states are functions of non-backtracking walk trees. That observation has a name in spectral graph theory, and once you attach it, a kernel optimization falls out that no GNN kernel paper proposes — for a reason that turns out to be about molecules specifically.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>8 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">08</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg></span>
+        <div>
+          <h3><a href="rwse-radius/index.html">The one feature that attacks radius</a></h3>
+          <p>This series has circled one tension for seven posts. The cache from Part 2 is governed by receptive-field radius: 87.9% hit rate at radius 2, 60.6% at radius 5. Everything that would shrink the radius turned out to cost accuracy (Part 6) or not shrink it at all.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>5 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">09</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg></span>
+        <div>
+          <h3><a href="uncertainty-blind/index.html">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</a></h3>
+          <p>Chemprop has an unusually complete uncertainty stack: 11 estimators, 10 calibrators, 9 evaluators. MVE, deep ensembles, three flavours of evidential regression, MC dropout, quantile regression, two Dirichlet variants. Then you go looking for the thing the literature actually recommends, and it isn&#39;t there — and the reason it isn&#39;t there is architectural rather than an oversight.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>6 min read</span></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">10</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg></span>
+        <div>
+          <h3><a href="scaffold-split/index.html">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</a></h3>
+          <p>Scaffold splitting is the field&#39;s standard answer to &#34;is my model learning chemistry or memorising neighbours.&#34; You group molecules by Bemis-Murcko scaffold, put whole groups on one side of the split, and report the result as a harder, more honest number than a random split.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>5 min read</span><b style="color:#AF7100">draft</b></p>
+        </div>
+      </li>
+    
+      <li class="w-item">
+        <span class="w-n"><b style="color:#5A3E9B">11</b><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg></span>
+        <div>
+          <h3><a href="mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></h3>
+          <p>A frozen CheMeleon embedding is 2048 numbers per molecule. I wanted to know what&#39;s in them, so I fit linear probes from the embedding to 37 RDKit properties. Most of it went as expected — functional groups are trivially decodable, AUROC 0.989 to 1.000 — and then molecular weight came back at R² = 0.679.</p>
+          <p class="w-m"><span class="w-tag"><i style="background:#5A3E9B"></i>GNN performance</span><span>15 min read</span></p>
+        </div>
+      </li>
+    
+    </ol>
+  </section>
+  
 </main>
 <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">

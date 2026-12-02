@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemprop ships eleven uncertainty estimators, and none of them can see a molecule — Mahit Vaddadi</title>
+<meta name="description" content="Chemprop has an unusually complete uncertainty stack: 11 estimators, 10 calibrators, 9 evaluators. MVE, deep ensembles, three flavours of evidential regression, MC dropout, quantile regression, two Dirichlet variants. Then you go looking for the thing the literature actually recommends, and it isn&#39;t there — and the reason it isn&#39;t there is architectural rather than an oversight.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Chemprop ships eleven uncertainty estimators, and none of them can see a molecule — Mahit Vaddadi">
+<meta property="og:description" content="Chemprop has an unusually complete uncertainty stack: 11 estimators, 10 calibrators, 9 evaluators. MVE, deep ensembles, three flavours of evidential regression, MC dropout, quantile regression, two Dirichlet variants. Then you go looking for the thing the literature actually recommends, and it isn&#39;t there — and the reason it isn&#39;t there is architectural rather than an oversight.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/uncertainty-blind/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><a href="../index.html">Caching and quantizing Chemprop</a> · 09 of 11 · GNN performance · 2026-11-08 · 6 min read</p>
+    <h1 class="v3-h1 m-rise">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</h1>
+    <p class="v3-dek">Chemprop has an unusually complete uncertainty stack: 11 estimators, 10 calibrators, 9 evaluators. MVE, deep ensembles, three flavours of evidential regression, MC dropout, quantile regression, two Dirichlet variants. Then you go looking for the thing the literature actually recommends, and it isn&#x27;t there — and the reason it isn&#x27;t there is architectural rather than an oversight.</p>
+    <div class="v3-body">
+<p>Chemprop has an unusually complete uncertainty stack: <b>11 estimators, 10 calibrators, 9 evaluators.</b> MVE, deep ensembles, three flavours of evidential regression, MC dropout, quantile regression, two Dirichlet variants. You can calibrate with z-scaling, Zelikman intervals, MVE-weighting, conformal regression, Platt scaling or isotonic regression, then evaluate with NLL, miscalibration area, ENCE, Spearman or conformal coverage.</p>
+<p>Then you go looking for the thing the literature actually recommends, and it isn't there — and the reason it isn't there is architectural rather than an oversight.</p>
+<h2>The interface</h2>
+<p>Every calibrator in <code>chemprop/uncertainty/calibrator.py</code> has one of two signatures:</p>
+<pre><code>def fit(self, preds: Tensor, uncs: Tensor, targets: Tensor, mask: Tensor) -&gt; Self
+def fit(self, uncs: Tensor, targets: Tensor, mask: Tensor) -&gt; Self
+def apply(self, uncs: Tensor) -&gt; Tensor</code></pre>
+<p>Predictions, uncertainties, targets, a mask. <b>No molecule. No dataset. No training set.</b> The evaluators are the same. And it isn't that the chemistry is reached indirectly either:</p>
+<ul>
+<li><code>rdkit</code> is imported <b>nowhere</b> in <code>chemprop/uncertainty/</code></li>
+<li><code>DataStructs</code> — RDKit's fingerprint-similarity module — is imported <b>nowhere in <code>chemprop/</code> at all</b></li>
+</ul>
+<p>So the entire UQ stack is a pure post-processor over numeric columns. It can rescale a variance; it cannot ask <em>how far is this molecule from anything I was trained on.</em></p>
+<p>That matters because of what four independent studies converged on. Hirschfeld et al. found a random forest on MPNN features beat the network's own UQ heads. Tran et al. got the same from a convolution-fed Gaussian process. Wollschläger et al. (ICML 2023) formalised it as a GP on GNN features. Parrondo-Pizarro et al. (JCIM 2026) landed on error models over learned features. Four groups, four methods, one shape: <b>a learned secondary model over the representation beats the uncertainty head.</b> Chemprop ships none of it, and the interface above is why — a secondary model needs the features and the training set, and <code>fit(preds, uncs, targets, mask)</code> has neither.</p>
+<p>There's also no Venn-ABERS calibrator and no CRPS evaluator, ever, in any version.</p>
+<h2>Three things I verified in the source</h2>
+<p><b>1. The <code>spearman</code> evaluator is mathematically invariant to two of the four regression calibrators.</b></p>
+<p><code>ZScalingCalibrator.apply</code> and <code>ZelikmanCalibrator.apply</code> are both, verbatim:</p>
+<pre><code>return uncs * self.scalings**2</code></pre>
+<p>A per-task multiplication by a non-negative scalar. And <code>SpearmanEvaluator</code> computes a <em>rank</em> correlation between uncertainties and absolute errors. Rank correlation is invariant under any strictly increasing transform, so it cannot move. Measured, over four orders of magnitude of scaling:</p>
+<table>
+<thead>
+<tr>
+<th>scalings²</th>
+<th>Spearman</th>
+<th>Δ from uncalibrated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>0.968254630085</td>
+<td>+0.000e+00</td>
+</tr>
+<tr>
+<td>1.00</td>
+<td>0.968254630085</td>
+<td>+0.000e+00</td>
+</tr>
+<tr>
+<td>3.70</td>
+<td>0.968254630085</td>
+<td>+0.000e+00</td>
+</tr>
+<tr>
+<td>10000.00</td>
+<td>0.968254630085</td>
+<td>+0.000e+00</td>
+</tr>
+</tbody>
+</table>
+<p>Identical to twelve decimal places. So <code>--calibration-method zscaling --evaluation-methods spearman</code> is a no-op, silently. It's not a bug — both halves are correct in isolation — but the CLI will happily let you spend a calibration set proving nothing, and nothing warns you.</p>
+<p><b>2. The ENCE evaluator mishandles masked labels, and another evaluator in the same file gets it right.</b></p>
+<p><code>ExpectedNormalizedErrorEvaluator.evaluate</code> begins:</p>
+<pre><code>masked_preds = preds * mask
+masked_targets = targets * mask
+masked_uncs = uncs * mask
+errors = torch.abs(masked_preds - masked_targets)
+sort_idx = torch.argsort(masked_uncs, dim=0)</code></pre>
+<p>Multiplying by a boolean mask <b>zeroes masked entries rather than removing them</b>:</p>
+<pre><code>uncs        = [5. 3. 9. 1.]
+mask        = [T  F  T  F]
+uncs * mask = [5. 0. 9. 0.]      &lt;- masked rows become 0.0
+argsort     = [1 3 0 2]          &lt;- and sort into the lowest bins</code></pre>
+<p>ENCE then chunks the sorted array into 100 bins and computes <code>|RMV − RMSE| / RMV</code> per bin. Every masked row lands in the low-uncertainty bins carrying a fake zero error, so the bottom bins are filled with absent data, <code>RMV → 0</code>, and the normalisation divides by approximately zero.</p>
+<p>For a dense single-task set this never fires. For <b>sparse multi-task data it dominates</b> — Tox21 and SIDER are mostly missing labels, which is the regime ENCE is most useful in. And the <code>SpearmanEvaluator</code> eleven lines away does the masking correctly, with boolean indexing:</p>
+<pre><code>uncs_j = uncs[:, j][mask_j]</code></pre>
+<p>Two evaluators, one file, two different masking conventions, one of them wrong.</p>
+<p><b>3. Ensemble variance is biased low, at five call sites.</b></p>
+<pre><code>vars = torch.var(stacked_preds, dim=0, correction=0)</code></pre>
+<p><code>correction=0</code> is the population variance, dividing by <em>M</em> rather than <em>M − 1</em>. For a 5-model ensemble that understates the variance by 20%; for the 2-model ensembles people actually run under compute pressure, by 50%. Ensemble variance is already known to under-estimate — Kahle &amp; Zipoli measured deep ensembles underestimating uncertainty "by an order of magnitude" far from data, because members "deviate in a very similar fashion, most probably due to common biases" — so a further systematic factor in the same direction is the wrong direction to be sloppy in.</p>
+<h2>What the literature says the heads can't do anyway</h2>
+<p>Even fixed, the architectural problem stands, because the failure modes are not calibration failures.</p>
+<p><b>MVE's real pathology is a training failure, not a scaling one.</b> Seitzer et al.'s "rich get richer" effect: a mean-variance network down-weights high-error points through the variance term, so it stops fitting exactly the regions it is uncertain about. The standard mitigations are β-NLL, a variance floor, or warming up the mean head before the variance head. Chemprop has <b>none of the three</b>. And Hirschfeld's datum is the one to lead with: MPNN MVE's <b>most confident 25% of Lipophilicity predictions had a higher RMSE than the entire test set.</b> The ranking was worse than useless — it was inverted.</p>
+<p><b>The classic OOD scores don't work on molecules.</b> MSP, Energy and ODIN score 45–57 AUROC on BACE/BBBP/HIV while the same backbone reaches 79–97% in-distribution accuracy (SGOOD, CIKM 2024). On BACE all three are <em>below</em> 50 — anti-correlated. There's a theorem for it: ReLU networks produce almost always high-confidence predictions far from the training data (Hein et al., CVPR 2019), and a D-MPNN is a ReLU network.</p>
+<p><b>And conformal prediction doesn't answer the question people ask it.</b> Marginal coverage is explicitly a population-average guarantee. Barber, Candès, Ramdas &amp; Tibshirani (2021) proved exact distribution-free <em>conditional</em> coverage is <b>impossible</b> without distributional assumptions. So "is this particular prediction trustworthy" is not a question marginal conformal answers, and no assumption-free method can. Empirically it shows up exactly as the theory predicts: under temporal shift, Morger et al. measured aggregated conformal prediction at a nominal 0.80 validity delivering <b>0.81 in cross-validation and 0.56 on the temporal holdout</b> — 0.50 on the active class, and 0.47 on liver toxicity with <b>0.00</b> active-class validity. A descriptor-space applicability check would have raised no alarm; their UMAP plots of the two sets "seem to cover a similar area."</p>
+<p>One smaller thing with real blast radius: the uncertainty column's <b>units differ by estimator</b>. Some return variance, some return a half-interval. Nothing validates which you have, and nothing stops you feeding a half-interval to a calibrator expecting variance. It was raised in Discussion #1320 and never answered.</p>
+<h2>What I'd actually build</h2>
+<p>The interface is the fix, not the estimators. <code>fit(preds, uncs, targets, mask)</code> needs to become something that also receives the featurized training set and the model's representation, because every method with a positive track record needs one or both.</p>
+<p>Concretely, and in order of how cheap it is:</p>
+<ol>
+<li><b>An input-space distance baseline.</b> ECFP4 nearest-neighbour Tanimoto to the training set as an uncertainty column. Remarkably, <b>none of the four graph-OOD benchmarks — GOOD-D, UB-GOLD, PGR-MOOD, SGOOD — contains a fingerprint or Tanimoto baseline at all.</b> The obvious control has never been run, and MOOD's authors concluded "the input space distance is a good surrogate for the internal model representation distance," i.e. the latent space adds nothing over it.</li>
+<li><b>A secondary error model</b> over the frozen representation — the thing four papers agree on.</li>
+<li><b>Mondrian (class- or distance-conditional) conformal prediction</b>, since Vovk gave the recipe for conditional validity in 2013 and the stack only implements the marginal version.</li>
+</ol>
+<p>Two honest caveats on my own enthusiasm. "Distance beats learned UQ" is <b>not</b> the field's consensus — Tetko, Sushko, Sheridan and Toplak all find ensemble variance beating distance on diverse data, with distance winning only in the far tail. The consensus is <em>combine them in an error model</em>, which is recommendation 2, not 1. And a distance-based signal <b>cannot</b> flag activity cliffs by construction: a cliff compound is near the training set and still mispredicted, and cliff prevalence runs 7–52% depending on target (van Tilborg et al., JCIM 2022). Any honest evaluation has to split errors into "far from training" versus "near but cliff-like," which nobody appears to have reported.</p>
+<h2>Verification notes</h2>
+<p>The code claims here — 11 estimators, the calibrator signatures, the absent RDKit import, the Spearman invariance to twelve decimals, the ENCE mask multiply, <code>correction=0</code> at five sites — I read and ran against Chemprop 2.3.1 myself. The literature claims are cited above and several come from single papers; the SGOOD table in particular is one table in one CIKM paper, and is cheap to re-run if you want to lean on it.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../rwse-radius/index.html"><small>← 08</small><b>The one feature that attacks radius</b></a>
+      <a class="next" href="../scaffold-split/index.html"><small>10 →</small><b>Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 11 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg><a href="../featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg><a href="../exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg><a href="../kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg><a href="../kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><a href="../quantization-asymmetry/index.html">The cache tolerates 4 bits. The weights don&#39;t.</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><a href="../depth-experiment/index.html">The depth experiment that didn&#39;t work</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg><a href="../hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><a href="../rwse-radius/index.html">The one feature that attacks radius</a></li>
+    <li class="cur"><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><b>Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</b></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><a href="../scaffold-split/index.html">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg><a href="../mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

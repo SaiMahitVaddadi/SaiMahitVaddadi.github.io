@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The one feature that attacks radius — Mahit Vaddadi</title>
+<meta name="description" content="This series has circled one tension for seven posts. The cache from Part 2 is governed by receptive-field radius: 87.9% hit rate at radius 2, 60.6% at radius 5. Everything that would shrink the radius turned out to cost accuracy (Part 6) or not shrink it at all.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="The one feature that attacks radius — Mahit Vaddadi">
+<meta property="og:description" content="This series has circled one tension for seven posts. The cache from Part 2 is governed by receptive-field radius: 87.9% hit rate at radius 2, 60.6% at radius 5. Everything that would shrink the radius turned out to cost accuracy (Part 6) or not shrink it at all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/rwse-radius/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><a href="../index.html">Caching and quantizing Chemprop</a> · 08 of 11 · GNN performance · 2026-11-08 · 5 min read</p>
+    <h1 class="v3-h1 m-rise">The one feature that attacks radius</h1>
+    <p class="v3-dek">This series has circled one tension for seven posts. The cache from Part 2 is governed by receptive-field radius: 87.9% hit rate at radius 2, 60.6% at radius 5. Everything that would shrink the radius turned out to cost accuracy (Part 6) or not shrink it at all.</p>
+    <div class="v3-body">
+<p>This series has circled one tension for seven posts. The cache from Part 2 is governed by <b>receptive-field radius</b>: 87.9% hit rate at radius 2, 60.6% at radius 5. Everything that would shrink the radius turned out to cost accuracy (Part 6) or not shrink it at all. Ring 2-cells, junction trees and multi-hop-per-layer all cut <em>layer count</em> by making each layer reach further, which buys FLOPs and gradient flow and does nothing for the cache.</p>
+<p>So the question I ended up with was narrow: <b>is there anything that gives a D-MPNN longer-range information without enlarging the radius its hidden states depend on?</b></p>
+<p>There is one, and it isn't an architecture change.</p>
+<h2>Random-walk structural encodings</h2>
+<p>RWSE is a per-atom feature vector whose <em>k</em>-th entry is the return probability of a <em>k</em>-step random walk starting at that atom. It's standard in graph transformers (GraphGPS uses it) and it is cheap — a few matrix powers of the normalised adjacency, computed once in preprocessing.</p>
+<p>Fed into Chemprop as extra atom features via <code>--atom-features-path</code>, with no architecture change at all, on ESOL trained from scratch at depth 3:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RMSE</th>
+<th>seed sd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseline</td>
+<td>1.0609</td>
+<td>—</td>
+</tr>
+<tr>
+<td><b>+ RWSE (K=6)</b></td>
+<td><b>0.9933 (−6.4%)</b></td>
+<td><b>3× lower</b></td>
+</tr>
+</tbody>
+</table>
+<p>The variance reduction is arguably the more interesting half. Lower seed-to-seed spread on a small noisy dataset means the feature is doing work the message passing was previously having to discover unreliably.</p>
+<h2>Why it doesn't break the cache</h2>
+<p>Here is the part that makes it fit this series rather than being a generic "add features" result.</p>
+<p><code>RWSE_k</code> at an atom is an <b>exact function of the radius-⌈k/2⌉ ball around that atom, plus the true degrees of the atoms on that ball's boundary.</b> That's provable and was verified to machine precision — a <em>k</em>-step closed walk cannot stray further than ⌈k/2⌉ hops and still return, and the only thing it needs from outside the ball is how many ways there are to step off and come back, which is the boundary degree.</p>
+<p>So K=6 is a <b>radius-3 local feature</b>. It can be computed from a bounded neighbourhood, cached by the same WL-style key as everything else in Part 2, and it carries information about 6-step walk structure into a model whose hidden states only depend on radius 3.</p>
+<p>That is the only measured thing I found that attacks radius rather than trading against it.</p>
+<p>The cost is real but one-off: adding atom features changes the width of <code>W_i</code>, so a pretrained encoder like CheMeleon would need re-pretraining to use it. For from-scratch Chemprop training it is a command-line flag.</p>
+<h2>While we're here: over-squashing is not Chemprop's problem</h2>
+<p>A large literature — rewiring, expander propagation, graph transformers — exists to fix over-squashing, the exponential compression of a growing receptive field into a fixed-size vector. I spent a while assuming it applied. It doesn't, and the measurement is clean.</p>
+<p>Over-squashing severity is governed by how fast walk multiplicity grows with length. For a <em>d</em>-regular graph that's <code>d^T</code>. For molecules, the relevant quantity is the spectral radius of the non-backtracking operator <code>B</code> from Part 7, and on ESOL:</p>
+<ul>
+<li>median <b>ρ(B) = 1.126</b> — walk multiplicity grows at <b>1.13^t</b>, not <code>d^T</code></li>
+<li><b>26.8% of molecules are acyclic</b>, which makes <code>B</code> <em>nilpotent</em> — non-backtracking walks on a tree terminate, so beyond some length there is literally nothing to squash</li>
+<li><b>18.6% have no non-backtracking walk of length 6 at all</b></li>
+</ul>
+<p>Chemprop's non-backtracking message rule is doing more than removing redundancy. It is keeping the walk count almost flat in depth, which is why a 6-layer D-MPNN on a 20-atom molecule doesn't exhibit the pathology the rewiring literature is designed around.</p>
+<p>What <em>does</em> grow is plain coverage — at radius 6, 69.2% of atom environments are the whole molecule. That is a caching problem, not an over-squashing problem, and it's the one this series actually ran into. It also explains why Part 6's depth result went the way it did: there is no bottleneck to relieve, so deepening neither helps via longer range nor hurts via squashing. It just moves you further from whatever depth you trained at.</p>
+<h2>Where that leaves the ranking</h2>
+<table>
+<thead>
+<tr>
+<th>change</th>
+<th>measured effect</th>
+<th>reduces layers?</th>
+<th>reduces radius?</th>
+<th>cacheable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>RWSE K=6 atom features</b></td>
+<td><b>−6.4% RMSE, 3× lower seed sd</b></td>
+<td>no</td>
+<td><b>effectively yes</b></td>
+<td><b>yes, radius 3</b></td>
+</tr>
+<tr>
+<td>local edge-aware attention in <code>message()</code></td>
+<td>best-supported in a tuned 2025 sweep</td>
+<td>no</td>
+<td>no</td>
+<td>yes, if softmax stays local</td>
+</tr>
+<tr>
+<td>ring/cycle counts as bond features</td>
+<td>free, preprocessing only</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>synthetic distance/angle on bond triplets</td>
+<td>mixed — see below</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>γ on the reverse term</td>
+<td>γ=1 already optimal (Part 3)</td>
+<td>—</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ring 2-cells / junction trees / multi-hop</td>
+<td>cuts layers</td>
+<td><b>yes</b></td>
+<td><b>no</b></td>
+<td>worse</td>
+</tr>
+<tr>
+<td>depth reduction</td>
+<td>unresolved (Part 6)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Two caveats on that table. The synthetic-coordinate approach — the conformer-free half of DimeNet, which adds distance and angle features to bond triplets without needing 3D — has a specific problem for Chemprop: its own results show the line-graph configuration <em>Chemprop is permanently in</em> is where the method backfires, with QM9 U₀ going from 106 to 204 meV. And "reduces radius: effectively yes" for RWSE is a claim about what the model can <em>know</em> at a given radius, not a literal shrinking of the message-passing receptive field.</p>
+<h2>The honest summary of eight posts</h2>
+<p>The cache works, is exact, and is worth a median 2.89× under scaffold shift and 9–11× on congeneric series. The fastest real win is a one-line kernel fix plus a compile flag, at 4.6×. The quantization frontier is 8-bit weights and 4-bit cache. Depth reduction is unresolved rather than dead, and settling it costs a pretraining run.</p>
+<p>And the architecture investigation ended up mostly <em>validating</em> Chemprop rather than improving it: the non-backtracking rule is a sharp optimum worth 14–18%, the operator it implements has a name nobody attached to it, the synchronous schedule is the algorithmically aligned one, and the over-squashing literature is solving a problem these graphs don't have. The one clear addition is a preprocessing feature that costs a flag.</p>
+<p>I started this expecting to find an architectural lever. The levers were in the featurizer, the kernel, and the arithmetic.</p>
+<h2>Reproducing</h2>
+<pre><code>python scripts/depth_rwse.py        # RWSE locality proof + depth grid
+python scripts/train_depth_rwse.py  # the from-scratch RWSE comparison
+python scripts/nb_stats.py          # Ihara spectrum, nilpotency, coverage</code></pre>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../hashimoto/index.html"><small>← 07</small><b>Chemprop is already computing the Hashimoto matrix, in the wrong factorization</b></a>
+      <a class="next" href="../uncertainty-blind/index.html"><small>09 →</small><b>Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 11 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg><a href="../featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg><a href="../exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg><a href="../kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg><a href="../kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><a href="../quantization-asymmetry/index.html">The cache tolerates 4 bits. The weights don&#39;t.</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><a href="../depth-experiment/index.html">The depth experiment that didn&#39;t work</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg><a href="../hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></li>
+    <li class="cur"><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><b>The one feature that attacks radius</b></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><a href="../uncertainty-blind/index.html">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</a></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><a href="../scaffold-split/index.html">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg><a href="../mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

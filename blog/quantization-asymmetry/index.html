@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cache tolerates 4 bits. The weights don&#39;t. — Mahit Vaddadi</title>
+<meta name="description" content="Having built a cache for a D-MPNN&#39;s hidden states, the obvious next question is how small you can make it. Memory is what limits how many environments stay resident, and resident environments are what drive the hit rate.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="The cache tolerates 4 bits. The weights don&#39;t. — Mahit Vaddadi">
+<meta property="og:description" content="Having built a cache for a D-MPNN&#39;s hidden states, the obvious next question is how small you can make it. Memory is what limits how many environments stay resident, and resident environments are what drive the hit rate.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/quantization-asymmetry/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><a href="../index.html">Caching and quantizing Chemprop</a> · 05 of 11 · GNN performance · 2026-11-08 · 7 min read · <b style="color:#AF7100">draft</b></p>
+    <h1 class="v3-h1 m-rise">The cache tolerates 4 bits. The weights don&#39;t.</h1>
+    <p class="v3-dek">Having built a cache for a D-MPNN&#x27;s hidden states, the obvious next question is how small you can make it. Memory is what limits how many environments stay resident, and resident environments are what drive the hit rate.</p>
+    <div class="v3-body">
+<p>Having built a cache for a D-MPNN's hidden states, the obvious next question is how small you can make it. Memory is what limits how many environments stay resident, and resident environments are what drive the hit rate.</p>
+<p>The answer turned out to be lopsided in a useful direction, and getting to it required throwing out most of what I concluded from my first pass.</p>
+<h2>Start with the noise floor</h2>
+<p>My first version of this study used one dataset, one split, and one seed. Every number in it was wrong by enough to matter, and the reason is that <b>molecular property prediction is noisier than the effects you're trying to measure.</b></p>
+<p>Across 5 MoleculeNet regression tasks × 10 splits each (6 random + 4 Bemis-Murcko scaffold), the fp32 baseline's own split-to-split coefficient of variation:</p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>fp32 random-split CV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BACE pIC50</td>
+<td>2.98%</td>
+</tr>
+<tr>
+<td>ESOL logS</td>
+<td>3.97%</td>
+</tr>
+<tr>
+<td>FreeSolv ΔG</td>
+<td>7.10%</td>
+</tr>
+<tr>
+<td>Lipophilicity logD</td>
+<td>7.10%</td>
+</tr>
+<tr>
+<td>QM9 (12 targets)</td>
+<td>12.14%</td>
+</tr>
+</tbody>
+</table>
+<p>Including scaffold splits it runs 8–56%. Median paired-delta standard error is 1.07–2.27% per dataset, which gives the number that makes everything else readable:</p>
+<blockquote><p><b>A paired delta below ~2.3% is not distinguishable from split noise.</b></p></blockquote>
+<p>Pairing deltas per split rather than comparing means buys 3–5× in resolution and is the only reason any of this is measurable at all. For scale: <b>switching from random to scaffold splits roughly doubles fp32 RMSE</b> — a larger effect than any 8-bit quantization scheme in this study.</p>
+<p>Protocol throughout: frozen CheMeleon encoder, mean aggregation, ridge head (λ=100, chosen once on fp32 by mean rank across all 11 datasets) fitted on <b>fp32</b> train embeddings and evaluated on <b>quantized</b> test embeddings. That's the deployment case — you don't get to retrain the head for your quantization scheme.</p>
+<h2>The asymmetry</h2>
+<table>
+<thead>
+<tr>
+<th>bit width</th>
+<th>cache damage</th>
+<th>weight damage</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8-bit int</td>
+<td>+0.00%</td>
+<td>+0.61%</td>
+<td><b>235×</b></td>
+</tr>
+<tr>
+<td>6-bit int</td>
+<td>+0.08%</td>
+<td>+2.25%</td>
+<td><b>37×</b></td>
+</tr>
+<tr>
+<td>4-bit int</td>
+<td><b>+0.25%</b></td>
+<td><b>+46.97%</b></td>
+<td><b>187×</b></td>
+</tr>
+<tr>
+<td>2-bit int</td>
+<td>+13.3%</td>
+<td>+3037%</td>
+<td><b>224×</b></td>
+</tr>
+</tbody>
+</table>
+<p>At matched bit width the cache is one to two orders of magnitude cheaper to compress than the weights. Two reasons, both structural:</p>
+<p><b>Cache error is injected once and then averaged twice.</b> A quantized hidden state enters the neighbour summation, then the mean-aggregation over ~13 atoms. Independent rounding noise averages down. Weight error is <em>systematic</em> — the same perturbed matrix is applied to every edge, at every layer, so errors correlate rather than cancel.</p>
+<p><b>And the cache is the big tensor anyway.</b> The activations are ~6.6× the bytes of <code>W_h</code>. <code>W_h</code> has a reuse factor of 13,600 in a typical batch, so its DRAM traffic is essentially nil and it fits in L2 from an A100 onward. Compressing weights saves memory you weren't short of; compressing the cache buys resident environments, which buys hit rate.</p>
+<p>So: <b>int4 group-32 for the cache</b>, +0.25% mean with a +0.39% worst case, for a 7.5× reduction — 0.008–0.183 GiB instead of 0.06–1.38 GiB across the 11 datasets.</p>
+<h2>The weights, in full</h2>
+<table>
+<thead>
+<tr>
+<th>config</th>
+<th>bits</th>
+<th>mean</th>
+<th>median</th>
+<th>worst</th>
+<th>resolved-worse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bf16 / fp16</td>
+<td>16</td>
+<td>+0.00</td>
+<td>+0.00</td>
+<td>+0.02</td>
+<td>0–1/5</td>
+</tr>
+<tr>
+<td><b>int8 per-channel</b></td>
+<td>8</td>
+<td><b>+0.47</b></td>
+<td>+0.14</td>
+<td>+2.20</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td><b>MXFP8-e4m3</b></td>
+<td>8.25</td>
+<td><b>+0.50</b></td>
+<td>+0.47</td>
+<td>+1.13</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>int8 group-32</td>
+<td>8.25</td>
+<td>+0.61</td>
+<td>+0.25</td>
+<td>+2.29</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>MXFP8-e5m2</td>
+<td>8.25</td>
+<td>+8.65</td>
+<td>+4.91</td>
+<td>+21.95</td>
+<td>4/5</td>
+</tr>
+<tr>
+<td><b>MXFP6-e2m3</b></td>
+<td>6.25</td>
+<td><b>+1.95</b></td>
+<td>+1.24</td>
+<td>+5.86</td>
+<td>3/5</td>
+</tr>
+<tr>
+<td>int6 group-32</td>
+<td>6.25</td>
+<td>+2.25</td>
+<td>+1.25</td>
+<td>+7.26</td>
+<td>2/5</td>
+</tr>
+<tr>
+<td>MXFP6-e3m2</td>
+<td>6.25</td>
+<td>+8.80</td>
+<td>+4.83</td>
+<td>+22.31</td>
+<td>4/5</td>
+</tr>
+<tr>
+<td>int6 per-channel</td>
+<td>6</td>
+<td>+5.18</td>
+<td>+4.43</td>
+<td>+10.41</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>NVFP4</td>
+<td>4.5</td>
+<td>+27.41</td>
+<td>+16.41</td>
+<td>+51.13</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>MXFP4-e2m1</td>
+<td>4.25</td>
+<td>+38.53</td>
+<td>+23.37</td>
+<td>+104.26</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>int4 group-32</td>
+<td>4.25</td>
+<td>+46.97</td>
+<td>+35.10</td>
+<td>+121.66</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>int4 per-channel</td>
+<td>4</td>
+<td>+114.86</td>
+<td>+87.22</td>
+<td>+228.17</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>int3 group-32</td>
+<td>3.25</td>
+<td>+246</td>
+<td>+168</td>
+<td>—</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>ternary group-32</td>
+<td>1.6</td>
+<td>+263</td>
+<td>+281</td>
+<td>—</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>int1 group-32</td>
+<td>1.25</td>
+<td>+1865</td>
+<td>+1135</td>
+<td>—</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>int2 group-32</td>
+<td>2.25</td>
+<td>+3038</td>
+<td>+2631</td>
+<td>—</td>
+<td>5/5</td>
+</tr>
+</tbody>
+</table>
+<p><b>8 bits is free. 4 bits breaks. ≤2 bits is dead</b> — and dead rather than degraded: int1, int2 and ternary give <b>R² ≤ 0 on every dataset</b> (Lipophilicity int2 reaches R² = −1233), meaning worse than predicting the training mean. There is no normalization layer anywhere in the message-passing loop to absorb per-layer bias, which is plausibly why a D-MPNN tolerates this so much worse than a transformer, where LayerNorm rescales after every block.</p>
+<h2>Mantissa bits dominate exponent range</h2>
+<p>The cleanest mechanism in the study falls out of two format pairs at matched bit width:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>3 mantissa bits</th>
+<th>2 mantissa bits</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8-bit</td>
+<td>e4m3: <b>+0.50%</b></td>
+<td>e5m2: +8.65%</td>
+<td>17×</td>
+</tr>
+<tr>
+<td>6-bit</td>
+<td>e2m3: <b>+1.95%</b></td>
+<td>e3m2: +8.80%</td>
+<td>4.5×</td>
+</tr>
+</tbody>
+</table>
+<p>Spending a bit on exponent range instead of mantissa precision costs 4.5–17×. CheMeleon's weights are heavy-tailed (kurtosis 6–12.7) but <em>narrow in dynamic range</em> — so the exponent bits are wasted on range that isn't used, while the mantissa bits are doing all the work.</p>
+<p>That single observation replaces a more complicated recommendation. My earlier recipe was mixed precision: protect <code>W_i</code> at 8 bits, run everything else at MXFP6-e3m2. Adding a fifth dataset broke it (+3.80% mean, +12.06% worst on BACE). <b>Plain uniform MXFP6-e2m3 is both better and simpler.</b></p>
+<h2>Four things I had to retract</h2>
+<ul>
+<li><b>"4-bit is survivable at +20.7%"</b> → +38.5% across five datasets. The single-dataset number was optimistic by nearly 2×.</li>
+<li><b>"MX float beats int for weights"</b> → refuted; int wins <b>5/5</b> at 6 bits. It holds strongly for <em>activations</em>, where int4 at +0.25% beats MXFP4 at +37.27% — a 150× gap. Match the format to the distribution, and weights and activations have different distributions.</li>
+<li><b>"NVFP4 underperforms MXFP4"</b> → refuted; NVFP4 is better on 4/5 for weights and <b>5/5</b> for the cache (+0.74% vs +37.27%). My original was an ESOL artifact.</li>
+<li><b>"<code>W_i</code> is sensitive because <code>H_0</code> is re-injected every layer, so its error amplifies 6×"</b> → the sensitivity is real (<code>W_i</code> is worst on 4/5; +16.19% vs <code>W_h</code>'s +4.26% under MXFP4) but my mechanism was wrong. Measured Jacobian amplification per unit weight error across depths 1–5 is <b>flat</b>: 0.69, 0.58, 0.62, 0.61, 0.66. No growth with depth. <code>W_i</code>'s edge is a constant ~1.6–1.8×, and the real driver is weight tying — one <code>W_h</code> reused across all iterations, so its error compounds in a way a per-layer bound captures and my residual story did not. Protecting <code>W_i</code> buys 2.6×, not the 10× I claimed.</li>
+</ul>
+<p>One more, which I'd call useful rather than embarrassing: I said cosine similarity was a useless diagnostic because int1 weights kept cos = 0.844 while RMSE rose 11×. It is in fact an excellent <em>ranker</em> — Spearman(cos, damage) = <b>−0.941</b> across 76 configurations. What it cannot do is give absolute scale, because the entire usable range compresses into cos ∈ [0.996, 1.000], where 0.9964 means +40.6% and 0.9996 means +3.9%. <b>Rank with it; never threshold on it.</b></p>
+<h2>Independent corroboration</h2>
+<p>Two results from groups with no connection to this work, which is the strongest evidence here since everything else is my own measurement:</p>
+<ul>
+<li><b>J. Cheminformatics 2025</b> measures W4A4 on a GCN with ESOL at <b>+25.4% RMSE</b>. I measured +28% on CheMeleon — different architecture, different group, same conclusion.</li>
+<li><b>Degree-Quant</b>'s ZINC table shows INT8 is free or <em>better</em> on molecular graphs (GIN 0.414 → 0.357), matching the 8-bit verdict.</li>
+</ul>
+<h2>The hardware catch</h2>
+<p>The accuracy table above says MXFP6-e2m3. The hardware says you may not be able to use it.</p>
+<p>All MX formats are <b>block-32 with a UE8M0 shared scale</b>, so <code>d_h=300</code> violates <code>K % 32</code> and is categorically excluded from every hardware MX path. Padding 300 → 384 wastes 28% to buy 2×, which is a wash. MX acceleration is Blackwell and CDNA4 only; Hopper has FP8 per-tensor only and accumulates in FP22. And on Apple Silicon, fp8 measures <b>1.007–1.15× versus fp16</b> — no compute advantage at all; only INT8 gets ~2×, on M5 and later.</p>
+<p>So the portable recommendation is <b>bf16/fp16 activations with fp32 accumulators</b> — free on accuracy, 2× ceiling, works everywhere, no alignment constraints. Treat the MX results as what they are: an accuracy characterisation that becomes actionable when you're on silicon that implements the format and a <code>d_h</code> divisible by 32.</p>
+<p>Related, from the kernel work in Part 4: low precision does nothing for the scatter on MPS, which takes a compare-and-swap path regardless of dtype. <b>Low precision only starts paying once the scatter is gone.</b></p>
+<h2>Recipe</h2>
+<p><b>Weights MXFP6-e2m3 (or bf16 for portability); environment cache int4 group-32.</b> +1.95% and +0.25%. If 8 bits is acceptable, int8 per-channel or MXFP8-e4m3 are free. Avoid e5m2 and e3m2. <b>Do not use 4-bit weights</b> — the cheapest 4-bit configuration tested still costs +13.3%.</p>
+<h2>Not validated</h2>
+<p>Stated plainly because the gaps are substantial:</p>
+<ul>
+<li><b>Every classification verdict is inconclusive.</b> The sweep completed on regression only; BACE, BBBP, ClinTox, SIDER, Tox21 and HIV are encoded but unswept.</li>
+<li>No trained MLP head — ridge only. Encoder-side deltas are head-independent by construction, but the absolute numbers are not.</li>
+<li>Nothing above 2,200 molecules.</li>
+<li>A bug in my own quantizer, found and corrected mid-study: <code>fq()</code> used the generic <code>(2 − 2^−m)·2^emax</code> maximum, giving e4m3 max = 480. The OCP spec reserves the all-ones mantissa at emax for NaN, so the true max is <b>448</b>. It affected ~0.5% of weights and made MXFP8-e4m3 slightly optimistic (+0.50% versus +0.71% spec-correct). Both are reported.</li>
+</ul>
+<h2>Reproducing</h2>
+<pre><code>python scripts/run_sweep.py results_main.jsonl   # the full sweep
+python scripts/hypotheses.py                     # verdict tables + noise floor</code></pre>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../kernel-fixes/index.html"><small>← 04</small><b>Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</b></a>
+      <a class="next" href="../depth-experiment/index.html"><small>06 →</small><b>The depth experiment that didn&#39;t work</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 11 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg><a href="../featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg><a href="../exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg><a href="../kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg><a href="../kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></li>
+    <li class="cur"><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><b>The cache tolerates 4 bits. The weights don&#39;t.</b></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><a href="../depth-experiment/index.html">The depth experiment that didn&#39;t work</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg><a href="../hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><a href="../rwse-radius/index.html">The one feature that attacks radius</a></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><a href="../uncertainty-blind/index.html">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</a></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><a href="../scaffold-split/index.html">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg><a href="../mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

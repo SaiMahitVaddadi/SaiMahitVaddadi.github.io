@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string — Mahit Vaddadi</title>
+<meta name="description" content="Scaffold splitting is the field&#39;s standard answer to &#34;is my model learning chemistry or memorising neighbours.&#34; You group molecules by Bemis-Murcko scaffold, put whole groups on one side of the split, and report the result as a harder, more honest number than a random split.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string — Mahit Vaddadi">
+<meta property="og:description" content="Scaffold splitting is the field&#39;s standard answer to &#34;is my model learning chemistry or memorising neighbours.&#34; You group molecules by Bemis-Murcko scaffold, put whole groups on one side of the split, and report the result as a harder, more honest number than a random split.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/scaffold-split/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><a href="../index.html">Caching and quantizing Chemprop</a> · 10 of 11 · GNN performance · 2026-11-08 · 5 min read · <b style="color:#AF7100">draft</b></p>
+    <h1 class="v3-h1 m-rise">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</h1>
+    <p class="v3-dek">Scaffold splitting is the field&#x27;s standard answer to &quot;is my model learning chemistry or memorising neighbours.&quot; You group molecules by Bemis-Murcko scaffold, put whole groups on one side of the split, and report the result as a harder, more honest number than a random split.</p>
+    <div class="v3-body">
+<p>Scaffold splitting is the field's standard answer to "is my model learning chemistry or memorising neighbours." You group molecules by Bemis-Murcko scaffold, put whole groups on one side of the split, and report the result as a harder, more honest number than a random split.</p>
+<p>I went to measure how much harder. The answer is: much less than advertised, for a reason sitting in plain sight.</p>
+<h2>Every acyclic molecule has the same scaffold, and that scaffold is <code>""</code></h2>
+<p>A Bemis-Murcko scaffold is what remains after you strip side chains, keeping ring systems and the linkers between them. For a molecule with no rings, nothing remains. RDKit returns the empty string.</p>
+<p>So <b>every acyclic molecule in a dataset lands in a single scaffold group.</b> Measured on three standard sets:</p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>molecules</th>
+<th>unique scaffolds</th>
+<th>mol/scaffold</th>
+<th>empty-scaffold group</th>
+<th>largest group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESOL</td>
+<td>1,128</td>
+<td>269</td>
+<td>4.19</td>
+<td><b>317 (28.1%)</b></td>
+<td>317 (28.1%)</td>
+</tr>
+<tr>
+<td>FreeSolv</td>
+<td>642</td>
+<td>63</td>
+<td>10.19</td>
+<td><b>320 (49.8%)</b></td>
+<td>320 (49.8%)</td>
+</tr>
+<tr>
+<td>Lipophilicity</td>
+<td>4,200</td>
+<td>2,408</td>
+<td>1.74</td>
+<td>5 (0.1%)</td>
+<td>76 (1.8%)</td>
+</tr>
+</tbody>
+</table>
+<p><b>Half of FreeSolv is one scaffold group.</b> On ESOL it's 28%, and in both cases the empty-string group is the <em>largest</em> group in the dataset. Scaffold splitters typically assign the largest groups to the training set first, to hit the target ratio — which means on these two datasets every acyclic molecule is structurally guaranteed to be in train and never in test. Your test set is all-cyclic by construction, and your reported generalisation is specifically generalisation to ring-containing chemistry.</p>
+<p>Lipophilicity shows the opposite failure, and it's the more general one.</p>
+<h2>At 1.74 molecules per scaffold, a scaffold split <em>is</em> a random split</h2>
+<p>Lipophilicity has 2,408 scaffolds for 4,200 molecules. Most groups are singletons. Grouping by a key that is nearly unique per item and then partitioning the groups is, to a first approximation, partitioning the items at random.</p>
+<p>That is exactly what the measurement literature finds. Fooladi et al. (JCIM 2025) ran 14 models across 8 datasets and 10 splitting strategies and report median train-test Tanimoto distance of <b>0.577 for random, 0.610 for scaffold, 0.614 for generic scaffold</b> — against <b>0.705–0.714</b> for UMAP or Lo-Hi clustering splits. A scaffold split moves the distance by 0.03; a clustering split moves it by 0.13. Their stated mechanism is the same number I measured: "on average, there are only 1.93 molecules per scaffold... this low scaffold-to-molecule ratio means that most scaffolds contain very few molecules, increasing the probability that structurally similar molecules land on opposite sides of the split."</p>
+<p>The summary statistic is the one to remember: in-distribution and out-of-distribution performance correlate at <b>r ≈ 0.9 under scaffold splitting</b> and <b>r ≈ 0.4 under clustering</b>. A scaffold split tells you almost nothing a random split didn't.</p>
+<p>And leakage survives it directly. Steshin (NeurIPS 2023 D&amp;B) measured the fraction of test molecules with a training neighbour at ECFP4 Tanimoto &gt; 0.4: <b>MoleculeNet HIV, under HIV's own recommended scaffold split, is 56%.</b> TDC's CYP2D6_Veith scaffold split is 78%. QM9 is 0.99, QM8 0.98, MUV 0.96. Zero scaffold sharing and near-total neighbour leakage are perfectly compatible, because scaffold identity is not similarity.</p>
+<h2>The convention isn't the benchmark's recommendation</h2>
+<p>Here's the part that surprised me most. <b>MoleculeNet prescribed <em>random</em> splitting, not scaffold splitting, for ESOL, FreeSolv, Lipophilicity, SIDER, ClinTox and Tox21.</b> Scaffold splitting became the default through convention and through downstream libraries' defaults, not because the benchmark asked for it. So a large fraction of published comparisons are using a split the benchmark didn't specify, which is weaker than it looks, on datasets where a quarter to a half of the molecules can't appear in the test set at all.</p>
+<h2>And "scaffold split" is not one thing</h2>
+<p>This is the part I could not finish verifying, and I'd rather flag it than publish it as settled.</p>
+<p>A companion analysis compared the test sets produced by three implementations — <code>astartes</code> (which Chemprop v2 uses), Chemprop v1's own, and DeepChem's — and reports <b>Jaccard overlap between 0.012 and 0.29</b>. Two implementations of the same documented concept, agreeing on as little as 1% of which molecules are in the test set. It also reports Chemprop v2 with a different seed differing from itself about as much as it differs from DeepChem, and 1.5–6% near-duplicates remaining under all three despite zero scaffold sharing, with no consistent ordering between them.</p>
+<p><b>Those numbers come from re-implementations read out of upstream source, because <code>chemprop</code> and <code>astartes</code> don't import in the environment where they were measured.</b> They are plausible — the implementations differ in whether they use generic scaffolds, how they break ties, whether they sort groups by size, and how they handle the empty-scaffold group — but they are not verified, and I'm not going to assert them until they've been re-derived against real installs of all three libraries plus DeepChem. The empty-scaffold and molecules-per-scaffold numbers in the tables above <em>are</em> mine, measured directly with RDKit.</p>
+<p>If it holds up, the implication is uncomfortable: "we used a scaffold split" does not identify an experiment, and two papers reporting scaffold-split numbers on the same dataset may not be comparable.</p>
+<h2>What to do instead</h2>
+<ul>
+<li><b>Report molecules-per-scaffold and the empty-scaffold fraction</b> alongside any scaffold-split result. They take one line of RDKit and they tell a reader immediately whether your split is a real shift (Lipophilicity: no) or has a structural hole in it (FreeSolv: yes, half the dataset).</li>
+<li><b>Use a clustering split when you want a shift.</b> UMAP or Butina on ECFP4 moves the distance ~4× further and drops the ID/OOD correlation from 0.9 to 0.4. Chemprop exposes <code>KMEANS</code> and <code>KENNARD_STONE</code> splitter keys already.</li>
+<li><b>Name the implementation and the seed</b>, not just "scaffold split."</li>
+<li><b>Quote the leakage number.</b> Fraction of test molecules with a training neighbour above a Tanimoto threshold is one line of RDKit and it's the number that actually describes the difficulty of your split.</li>
+</ul>
+<h2>Why this matters for the rest of this series</h2>
+<p>I have been quoting "median 2.89× cache speedup under scaffold shift" as my conservative number for seven posts. It isn't conservative. It's a mild-shift case, and the genuinely-novel-chemistry number is probably lower. I've corrected Part 2 to say so, and re-measuring hit rates under a clustering split is the obvious follow-up I haven't run.</p>
+<p>The same caution applies to every quantization result in Part 5, where the noise floor was estimated across random and scaffold splits. The floor is real; whether it covers real distribution shift is now an open question rather than an assumption.</p>
+<h2>Reproducing</h2>
+<pre><code>python scripts/split_audit.py     # scaffold statistics; the cross-implementation
+                                  # comparison needs chemprop + astartes + deepchem installed</code></pre>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../uncertainty-blind/index.html"><small>← 09</small><b>Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</b></a>
+      <a class="next" href="../mean-pooling/index.html"><small>11 →</small><b>Mean pooling is why your GNN can&#39;t count atoms</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 11 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg><a href="../featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg><a href="../exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg><a href="../kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg><a href="../kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><a href="../quantization-asymmetry/index.html">The cache tolerates 4 bits. The weights don&#39;t.</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><a href="../depth-experiment/index.html">The depth experiment that didn&#39;t work</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg><a href="../hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><a href="../rwse-radius/index.html">The one feature that attacks radius</a></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><a href="../uncertainty-blind/index.html">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</a></li>
+    <li class="cur"><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><b>Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</b></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg><a href="../mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

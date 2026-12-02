@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The depth experiment that didn&#39;t work — Mahit Vaddadi</title>
+<meta name="description" content="Earlier in this series I built an exact cache for a D-MPNN&#39;s hidden states. The depth-t hidden state of a directed bond is a pure function of its non-backtracking walk tree of depth t, so a Weisfeiler-Lehman hash over that tree is a sound cache key — two edges with the same key provably have the same hidden state, verified to float32 roundoff.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="The depth experiment that didn&#39;t work — Mahit Vaddadi">
+<meta property="og:description" content="Earlier in this series I built an exact cache for a D-MPNN&#39;s hidden states. The depth-t hidden state of a directed bond is a pure function of its non-backtracking walk tree of depth t, so a Weisfeiler-Lehman hash over that tree is a sound cache key — two edges with the same key provably have the same hidden state, verified to float32 roundoff.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/depth-experiment/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><a href="../index.html">Caching and quantizing Chemprop</a> · 06 of 11 · GNN performance · 2026-11-08 · 10 min read</p>
+    <h1 class="v3-h1 m-rise">The depth experiment that didn&#39;t work</h1>
+    <p class="v3-dek">Earlier in this series I built an exact cache for a D-MPNN&#x27;s hidden states. The depth-t hidden state of a directed bond is a pure function of its non-backtracking walk tree of depth t, so a Weisfeiler-Lehman hash over that tree is a sound cache key — two edges with the same key provably have the same hidden state, verified to float32 roundoff.</p>
+    <div class="v3-body">
+<p>Earlier in this series I built an exact cache for a D-MPNN's hidden states. The depth-<em>t</em> hidden state of a directed bond is a pure function of its non-backtracking walk tree of depth <em>t</em>, so a Weisfeiler-Lehman hash over that tree is a sound cache key — two edges with the same key provably have the same hidden state, verified to float32 roundoff.</p>
+<p>The catch is that reuse falls off hard with the radius of that tree. Pooled across 11 MoleculeNet datasets, the maximum achievable hit rate by radius:</p>
+<table>
+<thead>
+<tr>
+<th>radius</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hit rate</td>
+<td>99.9%</td>
+<td>97.2%</td>
+<td>87.9%</td>
+<td>77.1%</td>
+<td>67.9%</td>
+<td><b>60.6%</b></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://doi.org/10.1021/acs.jcim.6c01546">CheMeleon</a>, the pretrained Chemprop foundation encoder, runs at <code>depth=6</code>, which means radius 5, which means the 60.6% column. If it ran at <code>depth=3</code> it would sit at 87.9%.</p>
+<p>So I had what looked like a very good idea. If depth 3 matched depth 6 on accuracy, you would get two compounding wins from one change: roughly <b>half the FLOPs</b>, and a cache moving from the 60% regime into the 88% regime. Nothing else on my list did two things at once.</p>
+<p>The literature was encouraging, too. <a href="https://arxiv.org/abs/2404.11568">Sypetkowski et al. (NeurIPS 2024)</a> ran the largest molecular GNN scaling study to date and found depth is the <em>weakest</em> of the three scaling axes — Spearman correlation with downstream performance of <b>−0.11 to 0.55 for depth</b> against <b>0.69–0.82 for width</b> — with the explanation that molecular properties "can be well predicted only from small local substructures." Chemprop's own hyperparameter search has never looked above <code>depth=6</code>, and its default is 3.</p>
+<p>Then I measured it.</p>
+<h2>The measurement</h2>
+<p>I truncated the pretrained depth-6 checkpoint at each depth, re-ran the standard protocol (frozen encoder, ridge head fitted on fp32 train embeddings, 10 splits per dataset: 6 random plus 4 Bemis-Murcko scaffold), and paired the deltas per split against depth 6.</p>
+<p>Pairing matters here. The fp32 baseline's own split-to-split coefficient of variation is 4–12% on random splits, so the first thing to establish is the noise floor: <b>a paired delta below about 2.3% is not distinguishable from split noise.</b> Without that number none of the rest is readable.</p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>noise CV</th>
+<th>depth 3</th>
+<th>depth 4</th>
+<th>depth 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESOL</td>
+<td>3.97%</td>
+<td><b>+24.4%</b></td>
+<td>+14.9%</td>
+<td>+2.5% <em>(unresolved)</em></td>
+</tr>
+<tr>
+<td>FreeSolv</td>
+<td>7.10%</td>
+<td><b>+23.7%</b></td>
+<td>+20.3%</td>
+<td>+4.6% <em>(unresolved)</em></td>
+</tr>
+<tr>
+<td>Lipophilicity</td>
+<td>7.10%</td>
+<td><b>+15.0%</b></td>
+<td>+8.0%</td>
+<td>+4.3%</td>
+</tr>
+<tr>
+<td>QM9 (12 targets)</td>
+<td>12.14%</td>
+<td><b>+30.0%</b></td>
+<td>+16.3%</td>
+<td>+7.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Depth 3 costs 2.1 to 6.1 noise widths, on 4 of 4 datasets. That is not a marginal call. Accuracy keeps accruing all the way to depth 6, with the largest single increment between depth 4 and 5.</p>
+<p>Depth 5 is the only near-free truncation — and it is nearly worthless for the cache, because it moves the pooled hit rate from 60.6% to 67.9%. The regime change I wanted lives at depth 3 specifically, and depth 3 is exactly where the accuracy goes.</p>
+<h2>The obvious objection, and why it needed an instrument</h2>
+<p>There is a real confound in that table. <code>W_o</code>, the readout matrix, was trained to consume depth-5 edge states. Feeding it depth-2 states is a <em>readout mismatch</em> stacked on top of whatever genuine information loss there is. My protocol refits only the ridge head downstream of <code>W_o</code>, so some unknown fraction of that +15–30% could be the readout being pointed at the wrong thing.</p>
+<p>If refitting <code>W_o</code> closed most of the gap, the information would largely be present at depth 3 and a retrain would be clearly worth running. If it closed little, the information genuinely accrues and depth reduction is dead.</p>
+<p>Testing that turned out to be harder than the original experiment, and the failures are the most useful thing I learned.</p>
+<p><b>Attempt 1: fit a fresh linear readout from the truncated pre-readout states to the labels.</b> Catastrophic overfitting. The giveaway was that it came out <em>worse than the frozen readout at depth 6</em> — FreeSolv RMSE 9.35 against 1.56. At depth 6 the information is by construction identical, so a gap there cannot be information loss; it can only be variance. The experiment was measuring its own estimator.</p>
+<p>The arithmetic says why. The readout maps 2120 → 2048 dimensions. ESOL has 902 training molecules and FreeSolv has 511. Fitting roughly 4.3 million parameters from 511 scalar labels is not an experiment.</p>
+<p><b>Attempt 2: distil instead of fit — regress the truncated states onto the depth-6 embedding.</b> Better idea, because the target is label-free and 2048-dimensional rather than scalar, so there is vastly more signal per molecule. Same identifiability problem though: fitted on one dataset's training rows, test reconstruction error was 0.057 on ESOL and 0.313 on FreeSolv. At depth 6 the map <code>Z₆ = W_o A₆ + b_o</code> is <em>exactly linear</em>, so recovery must be perfect, and it wasn't. Still underdetermined.</p>
+<p><b>Attempt 3, which works:</b> the distillation target is label-free, so the fit doesn't need the evaluation dataset at all. Fit the readout on 8,000 molecules pooled from the <em>other</em> eight datasets, with evaluation-set molecules removed — 3.8× overdetermined, no label leakage, no transduction.</p>
+<p>The same depth-6 identity now serves as a sanity check instead of a failure: in-pool reconstruction error 0.0014, test reconstruction 0.004–0.007, and distilled task RMSE matching the true depth-6 model (ESOL 0.7517 vs 0.7508; FreeSolv 1.4735 vs 1.4825). The instrument works.</p>
+<h2>The answer</h2>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>depth</th>
+<th>reconstruction err</th>
+<th>frozen <code>W_o</code></th>
+<th>distilled <code>W_o</code></th>
+<th>gap closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESOL</td>
+<td>6</td>
+<td>0.004</td>
+<td>+0.00%</td>
+<td>+0.10%</td>
+<td><em>(reference)</em></td>
+</tr>
+<tr>
+<td>ESOL</td>
+<td>5</td>
+<td>0.068</td>
+<td>+2.49 ±1.30%</td>
+<td>+4.32 ±0.54%</td>
+<td>−73%</td>
+</tr>
+<tr>
+<td>ESOL</td>
+<td><b>3</b></td>
+<td><b>0.151</b></td>
+<td>+24.39 ±2.85%</td>
+<td><b>+30.41 ±3.20%</b></td>
+<td><b>−25%</b></td>
+</tr>
+<tr>
+<td>FreeSolv</td>
+<td>6</td>
+<td>0.007</td>
+<td>+0.00%</td>
+<td>−0.52%</td>
+<td><em>(reference)</em></td>
+</tr>
+<tr>
+<td>FreeSolv</td>
+<td>5</td>
+<td>0.084</td>
+<td>+4.61 ±2.75%</td>
+<td>+1.49 ±2.28%</td>
+<td>+68%</td>
+</tr>
+<tr>
+<td>FreeSolv</td>
+<td><b>3</b></td>
+<td><b>0.242</b></td>
+<td>+23.72 ±5.82%</td>
+<td><b>+41.79 ±6.81%</b></td>
+<td><b>−76%</b></td>
+</tr>
+</tbody>
+</table>
+<p><b>The refit closes nothing.</b> At depth 5 the depth-6 representation genuinely is largely recoverable by a linear map (reconstruction 0.068–0.084), and on FreeSolv the distilled readout lands within noise of true depth-6 accuracy. At depth 3 it is not recoverable (0.151–0.242), and distilling <em>worsens</em> task RMSE rather than closing the gap — which is interpretable rather than anomalous: forcing an imperfect imitation of an unreachable target is worse than letting the ridge head adapt to whatever the depth-3 embedding actually is.</p>
+<p>So the +15–30% is genuine information loss, not readout mismatch. The cheap explanation is gone.</p>
+<p>Probing the truncated embeddings says <em>what</em> is lost, and it isn't what I'd have guessed. I expected local properties to saturate early and global ones to keep improving. They improve equally: the fraction of the depth-6 probe score already reached at depth 3 is <b>0.762 for local targets and 0.791 for global ones</b>, with gains of +0.163 and +0.154 from depth 3 to 6. The only thing that saturates is functional-group detection, and it saturates at <b>depth 1</b> — 99.6% of its final score, with +0.002 left to gain.</p>
+<p>What depth 4–6 actually buys is ring-system topology and size: bridgehead-atom count <b>+0.318</b> (0.335 → 0.653), max ring size +0.287, spiro-atom count +0.245, heavy-atom count and molecular weight +0.23 each, graph diameter +0.214. So truncating to depth 3 loses <b>ring topology and molecular size, not chemistry</b> — the functional groups are all present after one layer. And size is on that list for a reason that turns out to be the readout's fault rather than the depth's; see Part 11.</p>
+<p>One asymmetry is worth stating carefully, because it is the kind of thing that is easy to overclaim in either direction. These are truncations of a checkpoint <em>trained</em> at depth 6, with the depth-6 embedding as the distillation target. A <em>small</em> gap would have been strong evidence that shallow models are viable. A <em>large</em> gap is only weak evidence against a <b>retrained</b> depth-3 encoder — it shows depth-6 features are not reconstructible from three rounds, not that no good depth-3 representation exists. What it does do is remove the cheap explanation. A full retrain is now the only route, and it is a much more expensive experiment than this one.</p>
+<h2>And then the other direction disagreed</h2>
+<p>Everything above truncates a checkpoint trained at depth 6. The complementary experiment is to <em>train</em> at each depth from scratch and see what you get. On ESOL, <code>d_h=300</code>, scaffold-grouped 5-fold, two seeds:</p>
+<table>
+<thead>
+<tr>
+<th>trained depth</th>
+<th>RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><b>1.0326</b></td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.1031</td>
+</tr>
+</tbody>
+</table>
+<p><b>Trained from scratch, depth 3 beats depth 6</b> — the opposite sign from the truncation result.</p>
+<p>Before reading too much into that: these are small from-scratch models on one 500-molecule dataset, not CheMeleon, and they are not comparable to the frozen-encoder numbers above in absolute terms. But the sign is the point, and there is a second clue pointing the same way. A probe around the trained configuration finds error rising on <em>both</em> sides of it — depth 7 is +9.7% and depth 8 is +15.0% relative to the trained depth. Error that grows in both directions is the signature of <b>distance from the trained configuration</b>, not of information content. Which is precisely what truncation measures and cannot separate.</p>
+<p>So the two tests bracket the question rather than settling it. Truncation says depth-6 <em>features</em> need six rounds to construct. From-scratch training says a depth-3 <em>model</em> can be at least as good as a depth-6 one. Both can be true: a shallow network can learn a different, equally predictive representation rather than a degraded copy of the deep one — which is exactly the scenario the distillation experiment was unable to rule out, because its target was the depth-6 embedding.</p>
+<p>The decisive experiment is to <b>re-pretrain CheMeleon at depth 3 or 4</b> and compare on downstream tasks. That is a far more expensive run than anything in this series, and it is unrun. So the honest status is: <em>depth reduction is not dead, it is unresolved, and the cheap ways of resolving it are exhausted.</em> I had written "dead" here before the from-scratch numbers came in, which was overclaiming from one direction of evidence.</p>
+<h2>The part I got wrong twice</h2>
+<p>Having measured this, I then claimed something worse than the null result: that cache headroom and tolerance for shallowness were <em>in tension</em> — that the datasets with the most to gain from caching were the ones that could least afford a shallower model. I had one comparison in front of me, Lipophilicity against QM9, and I read the direction off it.</p>
+<p>That was backwards. Across all the pairings:</p>
+<table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>atoms/mol</th>
+<th>warm hit rate (r=2)</th>
+<th>truncation cost (depth 3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QM9</td>
+<td>5.5</td>
+<td><b>0.820</b> (lowest)</td>
+<td><b>+30.0%</b> (worst)</td>
+</tr>
+<tr>
+<td>FreeSolv</td>
+<td>8.8</td>
+<td>0.859</td>
+<td>+23.7%</td>
+</tr>
+<tr>
+<td>ESOL</td>
+<td>13.3</td>
+<td>0.887</td>
+<td>+24.4%</td>
+</tr>
+<tr>
+<td>Lipophilicity</td>
+<td>27.1</td>
+<td><b>0.946</b> (highest)</td>
+<td><b>+15.0%</b> (best)</td>
+</tr>
+</tbody>
+</table>
+<p>Spearman <b>−0.800</b>, Pearson −0.97. The correlation is <em>negative</em>: the datasets with the most cache headroom lose the <b>least</b> accuracy when truncated. The two effects align rather than conflict.</p>
+<p>The mechanism is almost certainly molecule size, which is a perfect rank confounder here — <code>atoms_per_mol</code> against hit rate ranks at <b>+1.000</b>. Large drug-like molecules have many repeated local environments (so more reuse) and more additive, local properties (so a smaller receptive field suffices). Small rigid molecules like QM9 at 5.5 heavy atoms have global electronic properties needing the full receptive field, and few repeated environments to cache.</p>
+<p>And this is n=4. A Spearman correlation on four points has p ≥ 0.33 for any |ρ| &lt; 1. It is a consistent sign with a mechanism-plausible confounder, not a measured relationship, and I am reporting it as one.</p>
+<p>So: my original framing was right, my correction to it was wrong, and the corrected version still doesn't rescue depth 3 — because the alignment is real but the accuracy cost is also real.</p>
+<h2>What survives</h2>
+<p>The depth lever is open but unresolved, and resolving it costs a pretraining run. What stands regardless is that the caching result holds on its own at depth 6, with no architectural multiplier: a median <b>2.89× under scaffold shift</b>, 9–11× on congeneric series like BACE, and 1.65× on diverse sets like QM9.</p>
+<p>It is also worth noting what the literature does <em>not</em> offer here. Across the rewiring and expander-graph work (EGP, DRew, GTR, FoSR, SDRF) there is not a single explicit depth-reduction claim with numbers attached. DRew goes to <b>23 layers</b> and its selling point is making depth <em>usable</em>. Exphormer's theory explicitly requires O(log n) layers. Graph transformers use the same or more layers than Chemprop on molecules — GPS uses 10 on ZINC and molhiv, Graphormer 12 — against Chemprop's default 3.</p>
+<p>The methods that do cut layer count — CIN's ring 2-cells at 2 layers, HIMP's junction trees at 2–3 — do it by making each layer reach <em>further</em>. That helps optimization and FLOPs. It does nothing for the cache, because cache hit rate is governed by receptive-field <b>radius</b>, not by layer count. Those are different quantities, and conflating them was the original error behind this entire line of investigation.</p>
+<h2>Reproducing</h2>
+<pre><code>python scripts/depth_accuracy.py      # the truncation table
+python scripts/wo_distill_pooled.py   # the identifiable readout refit
+python scripts/tension.py             # the headroom/cost correlation
+python scripts/depth_sweep.py         # from-scratch training at each depth</code></pre>
+<p>Every results JSON carries its caveat in a top-level <code>caveat</code> field, so the depth-6-training caveat travels with the numbers rather than living only in this post.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../quantization-asymmetry/index.html"><small>← 05</small><b>The cache tolerates 4 bits. The weights don&#39;t.</b></a>
+      <a class="next" href="../hashimoto/index.html"><small>07 →</small><b>Chemprop is already computing the Hashimoto matrix, in the wrong factorization</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 11 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg><a href="../featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg><a href="../exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg><a href="../kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg><a href="../kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><a href="../quantization-asymmetry/index.html">The cache tolerates 4 bits. The weights don&#39;t.</a></li>
+    <li class="cur"><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><b>The depth experiment that didn&#39;t work</b></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg><a href="../hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><a href="../rwse-radius/index.html">The one feature that attacks radius</a></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><a href="../uncertainty-blind/index.html">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</a></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><a href="../scaffold-split/index.html">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg><a href="../mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>
