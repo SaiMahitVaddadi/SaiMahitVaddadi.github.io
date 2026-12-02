@@ -12,6 +12,7 @@
   "/blog/bo-vs-slsqp-vs-de/",
   "/blog/bonds-alone-are-worse/",
   "/blog/can-your-fingerprint-tell-reactions-apart/",
+  "/blog/cliffs-stay-hard/",
   "/blog/count-the-hydrogens/",
   "/blog/datasets-are-a-handful-of-centres/",
   "/blog/depth-experiment/",
@@ -71,7 +72,7 @@
   "/projects/rgd1/",
   "/resume/"
  ],
- "built": 69,
+ "built": 70,
  "posts": [
   "same-reaction-different-numbers",
   "eight-atom-mappers",
@@ -115,6 +116,7 @@
   "against-ecfp4",
   "the-win-was-width",
   "uniqueness-proves-nothing",
+  "cliffs-stay-hard",
   "every-verdict-is-inconclusive"
  ],
  "external_origins": [],
