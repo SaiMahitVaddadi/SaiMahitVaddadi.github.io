@@ -237,8 +237,12 @@ def build(target: str, out: Path) -> dict:
     groups = group_by_series(posts, cfg["series"])
     primary, extra = groups[0], [g for g in groups[1:] if g["posts"]]
     all_groups = group_by_series(load_posts("dev", {"draft_posts": True}), cfg["series"])
-    # only the primary series was ever live on prod, so only its URLs need a redirect stub there
-    all_slugs = [p["slug"] for p in all_groups[0]["posts"]]
+    # Only the primary series was ever live on prod, so only its URLs need a redirect stub there --
+    # and only the posts that were actually live then.  prod.stub_slugs freezes that set: deriving it
+    # from the series would publish the slug of every primary-series post written after the split.
+    all_slugs = cfg.get("prod", {}).get(
+        "stub_slugs", [p["slug"] for p in all_groups[0]["posts"]]
+    )
     # the canvas pages link to the primary series ("a 26-post series"), so count that one only
     n_posts = len(primary["posts"]) or len(all_groups[0]["posts"])
 
