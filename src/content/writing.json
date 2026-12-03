@@ -1,8 +1,10 @@
 {
  "_about": "Writing-page copy (HTML allowed), editable in the CMS. Used by templates/writing.html (dev: full index) and templates/writing_overview.html (prod: overview).",
+ "index_title": "Writing",
+ "index_lede": "Notes from the work, in series. Each post is built around one or two results, and most of the figures are drawn from the data rather than redrawn from a paper.",
+ "index_sub": "Nothing here is a tutorial. Where something failed, the post says so and shows the measurement that caught it.",
  "series_title": "Reaction data, honestly",
  "lede": "What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what \"similar reaction\" means.",
- "index_sub": "Each post is built around one or two results, with interactive figures drawn from the data itself.",
  "overview_sub": "Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.",
  "overview_heading": "What I write about",
  "overview_note_before": "Posts are in progress. In the meantime,",

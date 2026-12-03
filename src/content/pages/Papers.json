@@ -5,7 +5,7 @@
   {
    "key": "Papers.001",
    "where": "div",
-   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: none\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Papers</a>\n        <a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
+   "text": "\n        <a href=\"Main.dc.html\" style=\"color: #122323; text-decoration: none\">Projects</a>\n        <a href=\"Papers.dc.html\" style=\"color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px\" aria-current=\"page\">Papers</a>\n        <span class=\"nv\" data-nv><a href=\"Writing.dc.html\" style=\"color: #122323; text-decoration: none\">Writing</a><!--nav-writing--></span>\n        <a href=\"Cv.dc.html\" style=\"color: #122323; text-decoration: none\">CV</a>\n        <a href=\"About.dc.html\" style=\"color: #122323; text-decoration: none\">About</a>\n        <a href=\"Consulting.dc.html\" style=\"color: #122323; text-decoration: none\">Consulting</a>\n        <a href=\"MorphogenHome.dc.html\" style=\"color: #122323; text-decoration: none\">Morphogen</a>\n      "
   },
   {
    "key": "Papers.002",

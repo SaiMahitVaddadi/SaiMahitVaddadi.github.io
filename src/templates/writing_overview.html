@@ -3,11 +3,14 @@
 <div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
 {{ header | safe }}
 <main id="main-content" class="w-main w-overview">
-  <div class="w-side">
-    <p class="w-eyebrow"><span></span>Writing</p>
-    <h1 class="w-h1 m-rise">{{ copy.series_title | safe }}</h1>
-    <p class="w-lede">{{ copy.lede | safe }}</p>
-    <p class="w-sub">{{ copy.overview_sub | safe }}</p>
+
+  <header class="w-top">
+    <div class="w-top-text">
+      <p class="w-eyebrow"><span></span>Writing</p>
+      <h1 class="w-h1 m-rise">{{ copy.series_title | safe }}</h1>
+      <p class="w-lede">{{ copy.lede | safe }}</p>
+      <p class="w-sub">{{ copy.overview_sub | safe }}</p>
+    </div>
     <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads, data, atom maps, kinetics and reaction space, flowing into one series">
       <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
       <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
@@ -21,11 +24,12 @@
       <circle class="m-pulse" cx="300" cy="95" r="7" fill="#F6B84D"/>
       <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">soon</text>
     </svg>
-  </div>
-  <section class="w-ov" aria-label="What I write about">
-    <h2 class="w-ov-h">{{ copy.overview_heading | safe }}</h2>
+  </header>
+
+  <section class="w-ov" aria-labelledby="w-ov-h">
+    <h2 class="w-ov-h" id="w-ov-h">{{ copy.overview_heading | safe }}</h2>
     <ul class="w-ov-list">
-      {% for t in thread_order %}<li class="w-ov-card m-rise" style="animation-delay:{{ loop.index0 * 0.08 }}s;border-top-color:{{ threads[t].colour }}">
+      {% for t in thread_order %}<li class="w-ov-card m-rise" id="t-{{ t }}" style="animation-delay:{{ loop.index0 * 0.08 }}s;border-top-color:{{ threads[t].colour }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg>
         <div><h3>{{ threads[t].label }}</h3><p>{{ threads[t].blurb }}</p></div>
       </li>

@@ -216,7 +216,35 @@ def build(target: str, out: Path) -> dict:
         return {"site": site, "target": target, "route": route, "extra_css": [], "extra_head": [], "scripts": [], "tail": [],
                 "u": lambda p: rel(route, p, file_style)}
 
+    def nav_writing() -> str:
+        """The Writing dropdown for the ribbon, built from site.json so it cannot drift.
+
+        Dev lists the series; prod lists the topics shown on the overview, because the series
+        names are themselves dev-only content and the ribbon is on every public page.
+        """
+        dot = lambda c: f'<i style="background:{c}"></i>'
+        dev_items = "".join(
+            f'<a data-dev-only href="/blog/#s-{g["id"]}">'
+            f'{dot(threads[g["threads"][0]]["colour"]) if g.get("threads") else ""}'
+            f'<span>{html.escape(g["title"])}</span><b>{len(g["posts"])}</b></a>'
+            for g in groups if g["posts"]
+        )
+        prod_items = "".join(
+            f'<a data-prod-only href="/blog/#t-{t}">{dot(threads[t]["colour"])}'
+            f'<span>{html.escape(threads[t]["label"])}</span></a>'
+            for t in primary["threads"]
+        )
+        total = sum(len(g["posts"]) for g in groups)
+        allrow = (f'<a class="nv-all" href="Writing.dc.html"><span>All writing</span>'
+                  f'<b data-dev-only>{total}</b></a>')
+        return ('<button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" '
+                'aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+                'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="m6 9 6 6 6-6"/></svg></button>'
+                f'<div class="nv-pop" id="nv-pop">{allrow}{dev_items}{prod_items}</div>')
+
     def prep(markup: str, route: str) -> str:
+        markup = markup.replace("<!--nav-writing-->", nav_writing())
         # data-if-app / data-if-noapp: InteractiveRxn app links vs the "coming soon" stand-in
         markup = strip_marked(markup, "data-if-noapp" if app_avail else "data-if-app")
         markup = markup.replace(" data-if-app", "").replace(" data-if-noapp", "")
@@ -268,7 +296,7 @@ def build(target: str, out: Path) -> dict:
                    page_style=re.sub(r"body\{margin:0;?", "body{", d["style"]), markup=prep(d["markup"], route), prerender="",
                    props_json=json.dumps(d["props"]).replace("'", "&#39;"),
                    app_link=rel(route, "/interactiverxn/", file_style) if (app_avail and (page.get("app_banner") or route == "/projects/")) else None,
-                   scripts=["/assets/dc.js", f"/assets/dc/{jsname}.js"])
+                   scripts=["/assets/dc.js", f"/assets/dc/{jsname}.js", "/assets/nav.js"])
         if target == "dev" and route.startswith("/consulting/") and dc == "ConsultPublic":
             ctx["dev_note"] = "this is the page visitors get on every /consulting/ route"
         write(route, env.get_template("dc_page.html").render(**ctx))
@@ -293,18 +321,23 @@ def build(target: str, out: Path) -> dict:
                        header=prep(header, route), footer=prep(footer, route),
                        app_link=None, extra_css=["/blog/assets/rxfig.css"],
                        extra_head=[f"<script>{theme}window.RXFIG_APP={json.dumps(app_base)};</script>"],
-                       scripts=["/blog/assets/rxfig.mjs"])
+                       scripts=["/blog/assets/rxfig.mjs", "/assets/nav.js"])
             write(route, env.get_template("post.html").render(**ctx))
     # writing index (its copy is in src/content/writing.json, editable in the CMS)
     ctx = shell("/blog/")
     ctx["copy"] = json.loads((SRC / "content" / "writing.json").read_text())
     pp = primary["posts"]
-    ctx.update(title="Writing · Reaction data, honestly — Mahit Vaddadi",
-               description=f"A {len(pp)}-post series on reaction data: thermochemistry, atom maps, kinetics and reaction space, with interactive figures.",
+    ctx.update(title="Writing — Mahit Vaddadi",
+               description=f"{sum(len(g['posts']) for g in groups)} posts in {len([g for g in groups if g['posts']])} series: reaction data, Chemprop performance, molecular and antibody fingerprints, with interactive figures.",
                posts=pp, total=len(pp), threads=threads, thread_order=primary["threads"], icons=icons, extra_series=extra,
+               series_groups=[g for g in groups if g["posts"]],
+               all_threads=[t for t in threads if any(p["thread"] == t for g in groups for p in g["posts"])],
+               all_total=sum(len(g["posts"]) for g in groups),
+               all_minutes=sum(p["read_minutes"] for g in groups for p in g["posts"]),
+               all_figures=sum(p["n_figs"] for g in groups for p in g["posts"]),
                n_figures=sum(p["n_figs"] for p in pp), total_minutes=sum(p["read_minutes"] for p in pp),
                header=prep(header, "/blog/"), footer=prep(footer, "/blog/"), extra_css=["/blog/assets/rxfig.css"],
-               extra_head=[f"<script>{theme}window.RXFIG_APP=null;</script>"], scripts=["/blog/assets/rxfig.mjs", "/assets/writing.js"])
+               extra_head=[f"<script>{theme}window.RXFIG_APP=null;</script>"], scripts=["/blog/assets/rxfig.mjs", "/assets/nav.js", "/assets/writing.js"])
     if target == "prod" and cfg.get("prod", {}).get("writing") == "overview":
         ctx.update(title="Writing — Mahit Vaddadi",
                    description="Notes on reaction data, atom maps, kinetics and what 'similar reaction' means. First posts soon.",
