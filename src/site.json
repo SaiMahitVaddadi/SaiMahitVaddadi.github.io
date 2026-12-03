@@ -38,6 +38,7 @@
       [", and <a href=\"Colophon.dc.html\">Morphogen</a>, the generator that grew this site\\.", ", a reaction viewer and atom-mapping benchmark (in progress)."],
       [" Written up as <a href=\"Writing.dc.html\">a \\d+-post series</a>\\.", ""]
     ],
+    "stub_slugs": ["same-reaction-different-numbers", "eight-atom-mappers", "mapper-agreement-beats-confidence", "the-bug-in-my-metric", "right-looking-maps-wrong-arrows", "ml-as-priors-not-answers", "experiments-for-information-conditions-for-robustness", "bo-vs-slsqp-vs-de", "which-map-keeps-its-neighbours", "who-owns-reaction-data", "open-data-landscape", "reaction-datasets-are-islands", "count-the-hydrogens", "barrier-trends-survive-the-level-of-theory", "the-spread-ranks-errors", "searching-a-reaction-network-on-a-budget", "one-edit-away-reaction-cliffs", "can-your-fingerprint-tell-reactions-apart", "a-butina-cutoff-is-not-a-dial", "which-reaction-split-is-hard", "rgd1-style-cards-for-every-dataset", "how-big-is-reaction-space", "datasets-are-a-handful-of-centres", "is-a-barrier-the-sum-of-its-parts", "when-a-balancer-cant-balance", "the-reverse-barrier-is-free"],
     "redirect_hidden": {"/consulting/": "/", "/about/colophon/": "/about/", "/blog/*": "/blog/",
                         "/projects/lillyprop/": "/projects/", "/projects/abgym/": "/projects/"}
   },
