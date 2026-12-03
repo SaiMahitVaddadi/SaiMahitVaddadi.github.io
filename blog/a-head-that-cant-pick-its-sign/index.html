@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A zero-shot head with real signal that can&#39;t pick its own sign — Mahit Vaddadi</title>
+<meta name="description" content="Across four FLAb assays the a-priori scoring heads reach |rho| of 0.22 to 0.35 — genuine signal, no labels used. But the sign flips between assays and doesn&#39;t track the property: two binding-affinity assays disagree with each other. A head whose sign must be learned from the assay predicts perturbation magnitude, not fitness.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A zero-shot head with real signal that can&#39;t pick its own sign — Mahit Vaddadi">
+<meta property="og:description" content="Across four FLAb assays the a-priori scoring heads reach |rho| of 0.22 to 0.35 — genuine signal, no labels used. But the sign flips between assays and doesn&#39;t track the property: two binding-affinity assays disagree with each other. A head whose sign must be learned from the assay predicts perturbation magnitude, not fitness.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/a-head-that-cant-pick-its-sign/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 6h5"/><path d="M9.5 3.5v5"/><path d="M14 18h5"/></svg><a href="../index.html">Antibody fingerprints, measured</a> · 04 of 6 · Antibody fingerprints · 2026-12-02 · 6 min read</p>
+    <h1 class="v3-h1 m-rise">A zero-shot head with real signal that can&#39;t pick its own sign</h1>
+    <p class="v3-dek">Across four FLAb assays the a-priori scoring heads reach |rho| of 0.22 to 0.35 — genuine signal, no labels used. But the sign flips between assays and doesn't track the property: two binding-affinity assays disagree with each other. A head whose sign must be learned from the assay predicts perturbation magnitude, not fitness.</p>
+    <div class="v3-body">
+<p>A zero-shot head scores a variant without ever seeing a label. The fingerprint carries two: a <b>physico</b> head, which scores a substitution by how far it moves the local physicochemical environment, and a <b>displacement</b> head, which scores the geometric size of the perturbation in fingerprint space. Both are defined a priori — no fitting, no assay, no training data.</p>
+<p>The first number out of them looked like success: across four FLAb assays, |ρ| between <b>0.22 and 0.35</b>. For a head with no access to labels, on real antibody measurements, that is real signal — comparable to what the environment potential reached on synthetic data, where the answer was planted.</p>
+<p>Then I printed the signs.</p>
+<figure class="rxf" data-rxfig="fig/p48_signs.json"><figcaption>Figure 1. Magnitude of the correlation for each head on four FLAb assays; the sign is in the assay label because the sign is the finding. The two koenig rows come from the same antibody and the same paper, measuring different properties. The two Kd rows measure the same property on different systems — and disagree.</figcaption></figure>
+<h2>The sign is not predictable from anything available</h2>
+<p>koenig2017 binding: <b>−0.222</b>. koenig2017 expression: <b>+0.315</b>. warszawski2019 binding: <b>−0.280</b>. hutchinson2023 binding: <b>+0.323</b>. The displacement head follows the same pattern of signs, so this is not one head's quirk.</p>
+<p>If the sign tracked the property — negative for affinity, positive for expression, say — the head would be usable: you would look up which property the assay measures and apply the known sign. It doesn't. <b>Two binding-affinity assays carry opposite signs.</b> Whatever determines the direction is a property of the system, the construct, or how that particular assay reports its numbers, not of the biophysical quantity being measured.</p>
+<p>And it cannot be read off the assay's own metadata either. FLAb mixes Kd values, melting temperatures, titres and ELISA signals, and several report in directions where larger is worse; but the two disagreeing assays are both Kd, so even normalising the reporting direction would not fix this.</p>
+<h2>Why that disqualifies it</h2>
+<p>To use these heads you need the sign, and the only way to get the sign is to look at labelled data from that assay. Which means:</p>
+<p><b>It is not a zero-shot predictor of fitness.</b> It is a zero-shot predictor of <em>perturbation magnitude</em> — of how big a change a mutation makes — with the question of whether that change helps or hurts left open. Those are different quantities, and only the first is label-free.</p>
+<p>The distinction has a practical consequence. One labelled variant is not enough to fix a sign reliably; you need enough to establish a direction against noise, and by then you are in the few-shot regime where you may as well fit a model. A head that needs a handful of labels to orient itself is competing with few-shot fitting, not with zero-shot scoring, and against that competition it has no advantage.</p>
+<h2>The same wall, from the other side</h2>
+<p>This is the second time this project hit the same structural limit. An earlier branch tried to find a "relevance subspace" — directions in fingerprint space along which fitness varies — by an eigenproblem on the representation. That formulation is <b>sign-blind</b>: an eigenvector and its negation are the same subspace, while fitness is signed. The subspace it found lost to a random projection of the same rank.</p>
+<p>Both failures are the same shape. Geometry in a representation tells you <em>how far</em>; fitness asks <em>which way</em>. Nothing in the construction of a descriptor knows which direction in sequence space is better, because "better" is defined by the assay and not by the molecule. Unsupervised structure gives magnitude; direction has to come from labels or from a model trained on them.</p>
+<p>That is worth stating plainly because the appeal of a priori heads is precisely that they promise to skip the labels. On this evidence they cannot, and the way the failure appears — strong |ρ|, inconsistent sign — is easy to mistake for success if you report magnitudes averaged across assays. Which, had I reported |ρ| alone, I would have done.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../the-planted-truth/index.html"><small>← 03</small><b>The planted truth was my own fingerprint, so of course it won</b></a>
+      <a class="next" href="../reading-flab-carefully/index.html"><small>05 →</small><b>Half an assay can disappear without raising an error</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 6 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M20 4v16"/><path d="M4 9h4"/><path d="M16 9h4"/><path d="M4 15h4"/><path d="M16 15h4"/><circle cx="12" cy="12" r="2.5"/></svg><a href="../a-gate-before-the-data/index.html">A label-free gate, and it refuted two of my own predictions on the first run</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 19 5"/><path d="M19 5h-5"/><path d="M19 5v5"/><path d="M4 19 12 12" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="1.2"/></svg><a href="../what-makes-a-space-sub-additive/index.html">Three suspects for sub-additivity, and only one of them did it</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-7"/><path d="M12 13c0-3-2.5-4-4.5-4 0 2.5 1.5 4 4.5 4z"/><path d="M12 13c0-3 2.5-4 4.5-4 0 2.5-1.5 4-4.5 4z"/><path d="M5 20h14"/></svg><a href="../the-planted-truth/index.html">The planted truth was my own fingerprint, so of course it won</a></li>
+    <li class="cur"><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 6h5"/><path d="M9.5 3.5v5"/><path d="M14 18h5"/></svg><b>A zero-shot head with real signal that can&#39;t pick its own sign</b></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8 13h7"/><path d="M8 16.5h4"/></svg><a href="../reading-flab-carefully/index.html">Half an assay can disappear without raising an error</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v12"/><path d="M17 3v12"/><path d="M7 15c0 3 2 5 5 5s5-2 5-5"/><path d="M4.5 6h5"/><path d="M14.5 6h5"/><path d="M4.5 10h5"/><path d="M14.5 10h5"/></svg><a href="../the-infrastructure-was-the-result/index.html">The geometry claims held, the predictive claims didn&#39;t</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

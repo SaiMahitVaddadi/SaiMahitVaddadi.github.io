@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A label-free gate, and it refuted two of my own predictions on the first run — Mahit Vaddadi</title>
+<meta name="description" content="Before any antibody fitness data, a harness that asks whether a representation can even see a point mutation: collision rate, resolution ratio and additivity. It immediately killed my collision-engineering plan — folded k-mer hashes are additive at 128 bits — and showed my own region-pooled fingerprint averaging a third of each mutation away.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A label-free gate, and it refuted two of my own predictions on the first run — Mahit Vaddadi">
+<meta property="og:description" content="Before any antibody fitness data, a harness that asks whether a representation can even see a point mutation: collision rate, resolution ratio and additivity. It immediately killed my collision-engineering plan — folded k-mer hashes are additive at 128 bits — and showed my own region-pooled fingerprint averaging a third of each mutation away.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/a-gate-before-the-data/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M20 4v16"/><path d="M4 9h4"/><path d="M16 9h4"/><path d="M4 15h4"/><path d="M16 15h4"/><circle cx="12" cy="12" r="2.5"/></svg><a href="../index.html">Antibody fingerprints, measured</a> · 01 of 6 · Antibody fingerprints · 2026-12-02 · 7 min read</p>
+    <h1 class="v3-h1 m-rise">A label-free gate, and it refuted two of my own predictions on the first run</h1>
+    <p class="v3-dek">Before any antibody fitness data, a harness that asks whether a representation can even see a point mutation: collision rate, resolution ratio and additivity. It immediately killed my collision-engineering plan — folded k-mer hashes are additive at 128 bits — and showed my own region-pooled fingerprint averaging a third of each mutation away.</p>
+    <div class="v3-body">
+<p>An antibody fingerprint has an easier job than a molecular one in some ways and a much harder one in others. The sequences in an assay are nearly identical — one residue apart, often — and the property can change by orders of magnitude. So the first question is not "does it predict" but something cruder: <b>when one residue changes, does the vector move?</b></p>
+<p>That question has no labels in it. It can be asked of any representation, on any antibody, before a single fitness value is loaded. So I built the harness that asks it first, and ran every representation through it as a gate.</p>
+<h2>What the fingerprint is</h2>
+<p>abfp is region-aware. An antibody is not a bag of residues: it is framework and CDR loops under IMGT numbering, and almost everything a developability model cares about is region-local — germline deviation per region, per-region net charge and pI, liability motifs (NG/NS deamidation, DG/DP isomerisation, N-glycosylation sequons, free cysteine, exposed Met and Trp), CDR3 length on its own because it is often the single most predictive scalar in the whole descriptor set.</p>
+<p>Blocks of those per-region features are aggregated into a fixed-length vector, in three input tiers — sequence only, sequence plus structure, structure — with a strict mode that refuses to silently substitute a placeholder when a structure-derived channel is unavailable. There are two modes: <b>absolute</b>, the fingerprint of a sequence, and <b>delta</b>, the difference from a reference sequence, which is what a mutational series actually needs.</p>
+<h2>Three label-free measurements</h2>
+<ul>
+<li><b>Collision rate.</b> What fraction of single mutants land on exactly the wild type's vector? If the representation cannot tell a variant from its parent, no model downstream can.</li>
+<li><b>Resolution ratio.</b> How far apart are mutants relative to the spread of the space — a scale-free version of "is there room in here".</li>
+<li><b>Additivity.</b> On a construction where mutations genuinely add, does the distance for one mutation scale the way an additive space demands, against a 1/√k reference? Below 1.0 means the representation is averaging part of each mutation away.</li>
+</ul>
+<p>Run on trastuzumab's VH with 250 single mutants, no labels anywhere:</p>
+<figure class="rxf" data-rxfig="fig/p45_additivity.json"><figcaption>Figure 1. Additivity for eight representations on 250 single mutants of trastuzumab VH. 1.0 is fully additive; below 1.0 the representation is losing part of each mutation. The length-only control is there to prove the measurement can fail — every mutant collides with the wild type, and it scores zero.</figcaption></figure>
+<h2>Refutation one: folded hashes are not blind to point mutations</h2>
+<p>I had pitched a whole programme of collision engineering, on the strength of an intuition imported from small molecules: fold a hash down far enough and single mutations get crushed together, so you should design the fold deliberately. The harness says no. Folded 3-mer hashes come out at additivity <b>1.031</b> at 128 bits and <b>1.019</b> at 1024, with a <b>zero</b> collision rate at both widths.</p>
+<p>The reason is a counting argument I should have done before proposing the programme. A 120-residue chain produces about 118 3-mer tokens. A drug-like molecule produces orders of magnitude more substructures per bit of fingerprint. Protein sequence space is sparse against the fold in a way small-molecule substructure space is not, so the small-molecule collision intuition simply does not transfer. The collision-engineering idea needs a different justification than discriminability, or it needs dropping.</p>
+<h2>Refutation two: my own fingerprint is sub-additive at 0.65</h2>
+<p>The full sequence-tier fingerprint scores <b>0.653</b>. Region-mean aggregation averages away about a third of a single mutation's displacement — one residue changes, the region mean barely moves, the vector barely moves. Delta mode recovers part of it, to <b>0.753</b>, and not all.</p>
+<p>This is the exact failure mode I had warned about two messages earlier in the design discussion, and then walked straight into when I wrote the aggregation. The number is now pinned by a test, so any fix has to move it rather than argue with it.</p>
+<p>And note what it means for the comparison: one-hot encoding, the dumbest possible representation, scores <b>0.886</b> — better than anything in the package. That is a warning sign three posts before the benchmark confirms it.</p>
+<h2>Why a gate, and not just a benchmark</h2>
+<p>Every one of these numbers is label-free. None of them required an assay, a split, a model, or a single fitness measurement, and the whole table runs in seconds on one antibody. Yet it caught two false beliefs of mine on its first execution, one of which would have sent me off building a collision-engineering machine for a problem that does not exist.</p>
+<p>The general version: if your representation has a property it needs in order for the downstream task to be possible at all, measure that property directly, before the task. A benchmark score mixes representation, model, split and noise into one number, and a number like 0.653 — "a third of every mutation is being averaged away" — can hide inside it indefinitely.</p>
+<p>The next post is about the one cause of that 0.653 I was able to establish, and the two plausible causes that turned out to be wrong.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <span></span>
+      <a class="next" href="../what-makes-a-space-sub-additive/index.html"><small>02 →</small><b>Three suspects for sub-additivity, and only one of them did it</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 6 posts</p>
+    <ol class="v3-series">
+    <li class="cur"><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M20 4v16"/><path d="M4 9h4"/><path d="M16 9h4"/><path d="M4 15h4"/><path d="M16 15h4"/><circle cx="12" cy="12" r="2.5"/></svg><b>A label-free gate, and it refuted two of my own predictions on the first run</b></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 19 5"/><path d="M19 5h-5"/><path d="M19 5v5"/><path d="M4 19 12 12" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="1.2"/></svg><a href="../what-makes-a-space-sub-additive/index.html">Three suspects for sub-additivity, and only one of them did it</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-7"/><path d="M12 13c0-3-2.5-4-4.5-4 0 2.5 1.5 4 4.5 4z"/><path d="M12 13c0-3 2.5-4 4.5-4 0 2.5-1.5 4-4.5 4z"/><path d="M5 20h14"/></svg><a href="../the-planted-truth/index.html">The planted truth was my own fingerprint, so of course it won</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 6h5"/><path d="M9.5 3.5v5"/><path d="M14 18h5"/></svg><a href="../a-head-that-cant-pick-its-sign/index.html">A zero-shot head with real signal that can&#39;t pick its own sign</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8 13h7"/><path d="M8 16.5h4"/></svg><a href="../reading-flab-carefully/index.html">Half an assay can disappear without raising an error</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v12"/><path d="M17 3v12"/><path d="M7 15c0 3 2 5 5 5s5-2 5-5"/><path d="M4.5 6h5"/><path d="M14.5 6h5"/><path d="M4.5 10h5"/><path d="M14.5 10h5"/></svg><a href="../the-infrastructure-was-the-result/index.html">The geometry claims held, the predictive claims didn&#39;t</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>

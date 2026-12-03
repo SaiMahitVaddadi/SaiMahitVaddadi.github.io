@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three suspects for sub-additivity, and only one of them did it — Mahit Vaddadi</title>
+<meta name="description" content="Pooling width doesn&#39;t cause sub-additivity — the exponent is invariant to it. Arithmetic-mean distance only fakes it, as an artifact of the statistic. Truncating a reduction below the intrinsic dimension genuinely does it: additivity falls from 0.88 to 0.52 while the collision count stays at exactly zero throughout.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Three suspects for sub-additivity, and only one of them did it — Mahit Vaddadi">
+<meta property="og:description" content="Pooling width doesn&#39;t cause sub-additivity — the exponent is invariant to it. Arithmetic-mean distance only fakes it, as an artifact of the statistic. Truncating a reduction below the intrinsic dimension genuinely does it: additivity falls from 0.88 to 0.52 while the collision count stays at exactly zero throughout.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/what-makes-a-space-sub-additive/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 19 5"/><path d="M19 5h-5"/><path d="M19 5v5"/><path d="M4 19 12 12" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="1.2"/></svg><a href="../index.html">Antibody fingerprints, measured</a> · 02 of 6 · Antibody fingerprints · 2026-12-02 · 6 min read</p>
+    <h1 class="v3-h1 m-rise">Three suspects for sub-additivity, and only one of them did it</h1>
+    <p class="v3-dek">Pooling width doesn't cause sub-additivity — the exponent is invariant to it. Arithmetic-mean distance only fakes it, as an artifact of the statistic. Truncating a reduction below the intrinsic dimension genuinely does it: additivity falls from 0.88 to 0.52 while the collision count stays at exactly zero throughout.</p>
+    <div class="v3-body">
+<p>The previous post left a number that needed explaining: the region-pooled fingerprint loses about a third of each point mutation. The obvious response is to guess the cause and fix it. I had three candidate causes, and two of them were wrong in ways worth writing down, because both are the kind of wrong that survives if you only ever measure the end-to-end score.</p>
+<h2>Suspect 1: pooling width. Acquitted</h2>
+<p>The intuitive story is that region-mean aggregation dilutes a mutation in proportion to how many residues share its bin — a 30-residue framework region swallows one substitution more thoroughly than a 6-residue loop. If that were the mechanism, changing the bin width should change the additivity.</p>
+<p>So I made the granularity a knob (<code>bins_per_region</code>) and swept it. The additivity exponent is <b>invariant</b> to it. Finer bins do change what the fingerprint represents, and they do not change how much of a mutation survives aggregation. The dilution story is appealing and it is not what is happening.</p>
+<h2>Suspect 2: the distance statistic. Acquitted, and it was faking evidence</h2>
+<p>The second candidate turned out to be an artifact in my own measurement rather than a property of any representation. Summarising a set of pairwise distances with an arithmetic mean produces a sub-additive-looking exponent on constructions that are additive by definition — the statistic manufactures the effect.</p>
+<p>This one is worth dwelling on, because for a while it was <em>supporting evidence</em> for a conclusion I wanted. A measurement that produces the result you expect on a case where you know the answer is the only way to catch this, which is why the harness carries references whose answers are known in advance. An additive construction that measures as sub-additive is a broken instrument, not a discovery.</p>
+<h2>Suspect 3: under-dimensioning. Convicted</h2>
+<p>The real cause is dimensional. Take an additive construction, reduce it with PCA, and truncate below its intrinsic dimension. Additivity falls monotonically as components are removed — <b>0.88</b> at twenty components down to <b>0.52</b> at one — and it falls because a mutation's displacement is being projected onto a subspace too small to hold it. Part of every mutation is pushed into the discarded directions and vanishes.</p>
+<p>The detail that makes this worth a post is what the other diagnostics do while it happens:</p>
+<p><b>The collision rate stays at exactly zero the whole way down.</b> Not low — zero, at every number of components. The coordinates are continuous, so no two mutants ever land on precisely the same point, and a collision count has nothing to report. A representation can be quietly destroying a third, or half, of every mutation's signal while scoring perfectly on the diagnostic most people would reach for first.</p>
+<p>That is the transferable finding. Collision counting is the standard way to ask whether a representation can distinguish things, and it is the right question for a <em>discrete</em> space — hashed fingerprints, folded bit vectors, tokenised anything. In a continuous space it answers nothing, and you need a magnitude-sensitive measurement instead. Additivity is one; there are others; the requirement is that it be sensitive to how far things move, not just to whether they coincide.</p>
+<h2>What it means for the fingerprint</h2>
+<p>The diagnosis says the region-pooled fingerprint is under-dimensioned for the job: 299 dimensions carrying a 120-residue mutational space, with the pooling fixing which directions survive. Delta mode helps because it removes the common component and spends the available dimensions on the difference, which is the thing being predicted — 0.653 to 0.753 — but it cannot create directions that the aggregation never kept.</p>
+<p>The honest fix is more dimensions before pooling, not cleverer pooling. I did not get to test that, because by the time the diagnosis was finished the real data had arrived and made the question academic. That is the next post.</p>
+<h2>The pattern across all three</h2>
+<p>Two of the three suspects were eliminated by measuring the thing they predicted rather than by reasoning about them, and the only one that survived had a signature no one would have looked for — a diagnostic that stays perfect while the property it is standing in for degrades. The cost of the whole investigation was a few hours against a construction whose answer I already knew. The cost of skipping it would have been a redesign of the pooling, which was innocent.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../a-gate-before-the-data/index.html"><small>← 01</small><b>A label-free gate, and it refuted two of my own predictions on the first run</b></a>
+      <a class="next" href="../the-planted-truth/index.html"><small>03 →</small><b>The planted truth was my own fingerprint, so of course it won</b></a>
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 6 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M20 4v16"/><path d="M4 9h4"/><path d="M16 9h4"/><path d="M4 15h4"/><path d="M16 15h4"/><circle cx="12" cy="12" r="2.5"/></svg><a href="../a-gate-before-the-data/index.html">A label-free gate, and it refuted two of my own predictions on the first run</a></li>
+    <li class="cur"><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 19 5"/><path d="M19 5h-5"/><path d="M19 5v5"/><path d="M4 19 12 12" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="1.2"/></svg><b>Three suspects for sub-additivity, and only one of them did it</b></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-7"/><path d="M12 13c0-3-2.5-4-4.5-4 0 2.5 1.5 4 4.5 4z"/><path d="M12 13c0-3 2.5-4 4.5-4 0 2.5-1.5 4-4.5 4z"/><path d="M5 20h14"/></svg><a href="../the-planted-truth/index.html">The planted truth was my own fingerprint, so of course it won</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 6h5"/><path d="M9.5 3.5v5"/><path d="M14 18h5"/></svg><a href="../a-head-that-cant-pick-its-sign/index.html">A zero-shot head with real signal that can&#39;t pick its own sign</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8 13h7"/><path d="M8 16.5h4"/></svg><a href="../reading-flab-carefully/index.html">Half an assay can disappear without raising an error</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#8A1C4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v12"/><path d="M17 3v12"/><path d="M7 15c0 3 2 5 5 5s5-2 5-5"/><path d="M4.5 6h5"/><path d="M14.5 6h5"/><path d="M4.5 10h5"/><path d="M14.5 10h5"/></svg><a href="../the-infrastructure-was-the-result/index.html">The geometry claims held, the predictive claims didn&#39;t</a></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+</body>
+</html>
