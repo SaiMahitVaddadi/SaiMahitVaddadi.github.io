@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descriptors against a learned compression of themselves — Mahit Vaddadi</title>
+<meta name="description" content="CheMeleon&#39;s pretraining target is the Mordred descriptor set, so the sharp comparison is the descriptors themselves. At 10 training molecules raw Mordred wins 0.662 to 0.556; by 500 the 300-dim distillation wins 0.896 to 0.877. The untrained control answers whether the learning contributes: yes, by 0.21 Spearman at k=10.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Descriptors against a learned compression of themselves — Mahit Vaddadi">
+<meta property="og:description" content="CheMeleon&#39;s pretraining target is the Mordred descriptor set, so the sharp comparison is the descriptors themselves. At 10 training molecules raw Mordred wins 0.662 to 0.556; by 500 the 300-dim distillation wins 0.896 to 0.877. The untrained control answers whether the learning contributes: yes, by 0.21 Spearman at k=10.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/descriptors-vs-their-own-compression/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <span class="nv" data-nv><a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../index.html"><span>All writing</span><b>57</b></a><a href="../index.html#s-reaction-data"><i style="background:#007273"></i><span>Reaction data, honestly</span><b>30</b></a><a href="../index.html#s-chemprop-caching"><i style="background:#5A3E9B"></i><span>Caching and quantizing Chemprop</span><b>12</b></a><a href="../index.html#s-molecular-fingerprints"><i style="background:#1C5D99"></i><span>New molecular fingerprints</span><b>7</b></a><a href="../index.html#s-antibody-fingerprints"><i style="background:#8A1C4B"></i><span>Antibody fingerprints, measured</span><b>8</b></a></div></span>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h7"/><path d="M3.5 10h7"/><path d="M3.5 13h7"/><path d="M3.5 16h7"/><path d="M13.5 10.5h7"/><path d="M13.5 13.5h7"/><path d="m10.8 7.4 2.4 3"/><path d="m10.8 15.6 2.4-2"/></svg><a href="../index.html">Caching and quantizing Chemprop</a> · 12 of 12 · GNN performance · 2026-12-03 · 7 min read</p>
+    <h1 class="v3-h1 m-rise">Descriptors against a learned compression of themselves</h1>
+    <p class="v3-dek">CheMeleon's pretraining target is the Mordred descriptor set, so the sharp comparison is the descriptors themselves. At 10 training molecules raw Mordred wins 0.662 to 0.556; by 500 the 300-dim distillation wins 0.896 to 0.877. The untrained control answers whether the learning contributes: yes, by 0.21 Spearman at k=10.</p>
+    <div class="v3-body">
+<p>CheMeleon is a D-MPNN pretrained on about a million PubChem molecules to regress <b>Mordred descriptors</b>. The thesis is appealing: deterministic descriptors are a low-noise pretraining target, unlike noisy assay data or biased QM. It reports strong win rates on Polaris and MoleculeACE.</p>
+<p>Which raises the comparison nobody seems to run. If the model's entire pretraining objective is "predict these 1,375 descriptors", then the obvious baseline is <b>those 1,375 descriptors</b>. A learned compression of a thing should be measured against the thing.</p>
+<p>I couldn't download the weights — Zenodo is blocked from my environment, definitively, at the proxy. But the question doesn't need them. The objective is reproducible: Mordred, Chemprop's D-MPNN and molecule data are all to hand, so I trained one on the same objective rather than not running the experiment.</p>
+<h2>The setup</h2>
+<p>Distil on 3,000 MUV molecules — predict the standardised Mordred vector from the graph — then freeze the encoder and use its 300-dimensional readout on a <em>different</em> dataset, ESOL's measured log solubility. The distillation pool and the downstream set are disjoint, so nothing leaks. Held-out Spearman at four training sizes, against three baselines:</p>
+<ul>
+<li><b>Mordred raw</b>, 1,375 dims — the pretraining target itself.</li>
+<li><b>The distilled D-MPNN</b>, 300 dims.</li>
+<li><b>An identically shaped untrained D-MPNN</b>, 300 dims — the control that says whether the <em>learning</em> did anything, as opposed to the architecture and the pooling.</li>
+<li><b>Morgan counts</b>, 2,048 dims — the field's default.</li>
+</ul>
+<figure class="rxf" data-rxfig="fig/p57_crossover.json"><figcaption>Figure 1. Held-out Spearman on ESOL against the number of training molecules, for each frozen representation. Distillation is on 3,000 MUV molecules — about three orders of magnitude less than CheMeleon's pretraining.</figcaption></figure>
+<h2>The compression crosses over</h2>
+<p>At <b>k = 10</b> the raw descriptors win, 0.662 against 0.556. At <b>k = 500</b> the distillation wins, 0.896 against 0.877. The lines cross between 50 and 200.</p>
+<p>That is a more useful answer than "which is better", because it names the condition. The trade is low-<i>k</i> performance for high-<i>k</i> headroom:</p>
+<ul>
+<li><b>1,375 individually meaningful descriptors regularise well on ten examples.</b> Each column means something on its own, so a linear model on them is choosing among interpretable directions and is hard to overfit catastrophically.</li>
+<li><b>A 300-dimensional learned embedding needs data to exploit.</b> Its directions are mixtures, chosen to reconstruct descriptors in general rather than to be individually predictive here, and with ten labels there isn't enough signal to find the useful combination.</li>
+</ul>
+<p>So the practical rule is set by your label budget, not by which representation is fashionable: under a few dozen labels, reach for the descriptors; past a few hundred, the compression has more room.</p>
+<h2>The control earns its keep</h2>
+<p>An untrained network with the same architecture, same dimension, same pooling scores <b>0.344</b> at k = 10 against the distilled model's <b>0.556</b> — a gain of 0.21 Spearman from the pretraining alone, held at every training size.</p>
+<p>This is the control that matters for any "foundation model" claim, because a randomly initialised message-passing network is not a weak baseline. It is a random nonlinear projection of a graph, and those are often surprisingly good: here the untrained net beats Morgan counts from k = 50 upward, while having learned nothing at all.</p>
+<p>Which is worth sitting with. <b>Both graph variants beat Morgan everywhere</b>, including the one with random weights. If your comparison is "pretrained GNN versus fingerprints" and you skip the untrained control, part of what you are measuring is simply that a graph network pools a molecule better than a hashed substructure count — not that the pretraining worked.</p>
+<p>Here it did work, and the control is how I can say so.</p>
+<h2>Training moves the orientation, not the dimension</h2>
+<p>One more number, because it points somewhere. The intrinsic dimension of the embedding space is <b>3.88</b> untrained and <b>3.94</b> distilled, against raw Mordred's <b>4.82</b>.</p>
+<p>Distillation barely changes the dimension of the manifold; it changes which directions inside it are useful. The architecture and the pooling set the dimension, and the training rotates the coordinates. It also means the compression really is a compression — the learned space is lower-dimensional than the descriptor set it was trained to reproduce, which is consistent with Mordred's 1,375 columns being heavily redundant.</p>
+<h2>What this is not</h2>
+<ul>
+<li><b>It is not a CheMeleon evaluation.</b> Three thousand molecules and 26 epochs against roughly a million. This answers whether distilling these descriptors helps <em>at this scale</em>, and says nothing about what the full pretraining achieves.</li>
+<li><b>The crossover point should move with pretraining scale</b>, and which way it moves is the interesting unknown. More pretraining could push the crossover left, making the embedding win even at ten labels; or the low-<i>k</i> advantage of individually meaningful columns could be structural and survive any amount of it. I can't tell from this.</li>
+<li><b>One downstream task</b>, one property, one split regime. ESOL is small and solubility is close to what descriptors were designed for, which may flatter the raw set.</li>
+</ul>
+<p>The bug I fixed on the way is a decent closing note: the embedder assumed protein sequences, because it was written for antibodies, which made the chemistry comparison impossible until the input kind was made explicit rather than guessed. A string like <code>ACDEF</code> parses under both readers and gives you different molecules — and nothing errors.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../mean-pooling/index.html"><small>← 11</small><b>Mean pooling is why your GNN can&#39;t count atoms</b></a>
+      
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 12 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M3.5 9.5h8M3.5 14.5h8M3.5 19.5h8"/><path d="M15.5 7.5h5v9h-5z"/><path d="M18 10.5v3"/></svg><a href="../featurizer-redundancy/index.html">Your featurizer computes 102 distinct atom vectors 57,000 times</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-5l-5-4V7M12 16.5l5-4V7"/><circle cx="12" cy="21.5" r="1.3"/><circle cx="7" cy="5.5" r="1.5"/><circle cx="17" cy="5.5" r="1.5"/></svg><a href="../exact-caching/index.html">A D-MPNN is a non-backtracking walk, so you can cache it exactly</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M15.5 17l4 4M19.5 17l-4 4"/></svg><a href="../kv-cache-intuitions/index.html">Why KV-cache intuitions don&#39;t transfer to graph networks</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M13.5 2.5l-5 9h4l-2 7 7-10h-4z"/></svg><a href="../kernel-fixes/index.html">Two one-line fixes worth 4.6×, and one that looks right and isn&#39;t</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3v18h17"/><path d="M6 19.5V15h3.5v-4h3.5V6.5h4.5"/></svg><a href="../quantization-asymmetry/index.html">The cache tolerates 4 bits. The weights don&#39;t.</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16"/><path d="M8.5 18.5l3.5 3.5 3.5-3.5"/></svg><a href="../depth-experiment/index.html">The depth experiment that didn&#39;t work</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M4.5 12h15M12 4.5v15"/><circle cx="8.2" cy="8.2" r="1.2"/><circle cx="15.8" cy="15.8" r="1.2"/></svg><a href="../hashimoto/index.html">Chemprop is already computing the Hashimoto matrix, in the wrong factorization</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2 2.6"/><path d="M12 12l4.5-3 1 5-5 1z"/></svg><a href="../rwse-radius/index.html">The one feature that attacks radius</a></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5v13M4.5 5.5h5M4.5 18.5h5"/><path d="M15 8.5v7M12.5 8.5h5M12.5 15.5h5"/><path d="M3 21L21 3"/></svg><a href="../uncertainty-blind/index.html">Chemprop ships eleven uncertainty estimators, and none of them can see a molecule</a></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7.5" r="3.5"/><circle cx="6.5" cy="16.5" r="3.5"/><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M15.5 9.5h5.5v5h-5.5z" stroke-dasharray="2 2"/></svg><a href="../scaffold-split/index.html">Half of FreeSolv shares one &#34;scaffold&#34;, and it is the empty string</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16l-6 8v6.5l-4 2v-8.5z"/><path d="M15 19.5h6"/><circle cx="18" cy="16.8" r="0.9"/><circle cx="18" cy="22.2" r="0.9"/></svg><a href="../mean-pooling/index.html">Mean pooling is why your GNN can&#39;t count atoms</a></li>
+    <li class="cur"><span class="n">12</span><svg viewBox="0 0 24 24" fill="none" stroke="#5A3E9B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h7"/><path d="M3.5 10h7"/><path d="M3.5 13h7"/><path d="M3.5 16h7"/><path d="M13.5 10.5h7"/><path d="M13.5 13.5h7"/><path d="m10.8 7.4 2.4 3"/><path d="m10.8 15.6 2.4-2"/></svg><b>Descriptors against a learned compression of themselves</b></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

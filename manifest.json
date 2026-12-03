@@ -21,6 +21,7 @@
   "/blog/count-the-hydrogens/",
   "/blog/datasets-are-a-handful-of-centres/",
   "/blog/depth-experiment/",
+  "/blog/descriptors-vs-their-own-compression/",
   "/blog/eight-atom-mappers/",
   "/blog/every-verdict-is-inconclusive/",
   "/blog/exact-caching/",
@@ -84,7 +85,7 @@
   "/projects/rgd1/",
   "/resume/"
  ],
- "built": 82,
+ "built": 83,
  "posts": [
   "same-reaction-different-numbers",
   "eight-atom-mappers",
@@ -141,7 +142,8 @@
   "what-a-split-is-promising",
   "a-split-card",
   "a-sequence-morgan-is-just-kmers",
-  "shell-and-hop"
+  "shell-and-hop",
+  "descriptors-vs-their-own-compression"
  ],
  "external_origins": [],
  "dev_only_rules": {
