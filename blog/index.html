@@ -27,7 +27,7 @@
       <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
         <a href="../projects/" style="color: #122323; text-decoration: none">Projects</a>
         <a href="../papers/" style="color: #122323; text-decoration: none">Papers</a>
-        <a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a>
+        <span class="nv" data-nv><a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="./"><span>All writing</span></a><a href="./#t-data"><i style="background:#007273"></i><span>Data</span></a><a href="./#t-maps"><i style="background:#B33A1A"></i><span>Atom maps</span></a><a href="./#t-kinetics"><i style="background:#915B00"></i><span>Kinetics &amp; search</span></a><a href="./#t-space"><i style="background:#122323"></i><span>Reaction space</span></a></div></span>
         <a href="../resume/" style="color: #122323; text-decoration: none">CV</a>
         <a href="../about/" style="color: #122323; text-decoration: none">About</a>
         
@@ -37,11 +37,14 @@
   </header>
 
 <main id="main-content" class="w-main w-overview">
-  <div class="w-side">
-    <p class="w-eyebrow"><span></span>Writing</p>
-    <h1 class="w-h1 m-rise">Reaction data, honestly</h1>
-    <p class="w-lede">What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what "similar reaction" means.</p>
-    <p class="w-sub">Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.</p>
+
+  <header class="w-top">
+    <div class="w-top-text">
+      <p class="w-eyebrow"><span></span>Writing</p>
+      <h1 class="w-h1 m-rise">Reaction data, honestly</h1>
+      <p class="w-lede">What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what "similar reaction" means.</p>
+      <p class="w-sub">Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.</p>
+    </div>
     <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads, data, atom maps, kinetics and reaction space, flowing into one series">
       <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
       <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
@@ -61,23 +64,24 @@
       <circle class="m-pulse" cx="300" cy="95" r="7" fill="#F6B84D"/>
       <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">soon</text>
     </svg>
-  </div>
-  <section class="w-ov" aria-label="What I write about">
-    <h2 class="w-ov-h">What I write about</h2>
+  </header>
+
+  <section class="w-ov" aria-labelledby="w-ov-h">
+    <h2 class="w-ov-h" id="w-ov-h">What I write about</h2>
     <ul class="w-ov-list">
-      <li class="w-ov-card m-rise" style="animation-delay:0.0s;border-top-color:#007273">
+      <li class="w-ov-card m-rise" id="t-data" style="animation-delay:0.0s;border-top-color:#007273">
         <svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
         <div><h3>Data</h3><p>Where reaction numbers come from, and how much they disagree.</p></div>
       </li>
-      <li class="w-ov-card m-rise" style="animation-delay:0.08s;border-top-color:#B33A1A">
+      <li class="w-ov-card m-rise" id="t-maps" style="animation-delay:0.08s;border-top-color:#B33A1A">
         <svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg>
         <div><h3>Atom maps</h3><p>Which atom becomes which, and what breaks when the map is wrong.</p></div>
       </li>
-      <li class="w-ov-card m-rise" style="animation-delay:0.16s;border-top-color:#915B00">
+      <li class="w-ov-card m-rise" id="t-kinetics" style="animation-delay:0.16s;border-top-color:#915B00">
         <svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg>
         <div><h3>Kinetics &amp; search</h3><p>Rates, optimisers and searching reaction networks on a budget.</p></div>
       </li>
-      <li class="w-ov-card m-rise" style="animation-delay:0.24s;border-top-color:#122323">
+      <li class="w-ov-card m-rise" id="t-space" style="animation-delay:0.24s;border-top-color:#122323">
         <svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg>
         <div><h3>Reaction space</h3><p>Fingerprints, maps and splits: what &#39;similar reaction&#39; means.</p></div>
       </li>
