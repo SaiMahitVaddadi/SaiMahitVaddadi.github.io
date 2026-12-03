@@ -3,12 +3,21 @@
 <div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
 {{ header | safe }}
 <main id="main-content" class="w-main">
-  <div class="w-side">
-    <p class="w-eyebrow"><span></span>Writing · a series</p>
-    <h1 class="w-h1 m-rise">{{ copy.series_title | safe }}</h1>
-    <p class="w-lede">{{ copy.lede | safe }}</p>
-    <p class="w-sub">{{ copy.index_sub | safe }}</p>
-    <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads — data, atom maps, kinetics and reaction space — flowing into one series, with a molecule and an energy barrier along the way">
+
+  <header class="w-top">
+    <div class="w-top-text">
+      <p class="w-eyebrow"><span></span>Writing</p>
+      <h1 class="w-h1 m-rise">{{ copy.index_title | default(copy.series_title) | safe }}</h1>
+      <p class="w-lede">{{ copy.index_lede | default(copy.lede) | safe }}</p>
+      <p class="w-sub">{{ copy.index_sub | safe }}</p>
+      <div class="w-stats" aria-label="Everything here, in numbers">
+        <div><b>{{ all_total }}</b><span>posts</span></div>
+        <div><b>{{ series_groups | length }}</b><span>series</span></div>
+        <div><b>{{ all_figures }}</b><span>interactive figures</span></div>
+        <div><b>{{ all_minutes }}</b><span>minutes to read all</span></div>
+      </div>
+    </div>
+    <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Threads flowing into one body of writing, with a molecule and an energy barrier along the way">
       <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
       <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
       <g fill="none" stroke-width="2.4" stroke-linecap="round">
@@ -19,64 +28,56 @@
       {% endfor %}
       <path d="M300 95 c10-28 22-28 32 0" fill="none" stroke="#122323" stroke-width="1.6" class="m-draw" pathLength="1"/>
       <circle class="m-pulse" cx="300" cy="95" r="7" fill="#F6B84D"/>
-      <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">{{ total }} posts</text>
+      <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">{{ all_total }} posts</text>
     </svg>
-    <div class="w-stats" aria-label="The series in numbers">
-      <div><b>{{ total }}</b><span>posts</span></div>
-      <div><b>{{ n_figures }}</b><span>interactive figures</span></div>
-      <div><b>{{ total_minutes }}</b><span>minutes to read all</span></div>
-    </div>
-    <div class="w-chips" role="group" aria-label="Filter posts by thread">
-      <button type="button" class="w-chip" data-thread="all" aria-pressed="true">All</button>
-      {% for t in thread_order %}<button type="button" class="w-chip" data-thread="{{ t }}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg>{{ threads[t].label }}</button>
-      {% endfor %}
-    </div>
-    <p class="w-count" aria-live="polite">Showing all {{ total }} posts</p>
-    <ul class="w-threads">
-      {% for t in thread_order %}<li><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg><span><b>{{ threads[t].label }}.</b> {{ threads[t].blurb }}</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-  <ol class="w-list w-filter">
-  {% for p in posts %}
-    <li class="w-item" data-thread="{{ p.thread }}">
-      <span class="w-n"><b style="color:{{ threads[p.thread].colour }}">{{ '%02d' % p.part }}</b><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg></span>
-      <div>
-        <h2><a href="{{ u('/blog/' ~ p.slug ~ '/') }}">{{ p.title }}</a></h2>
-        <p>{{ p.blurb }}</p>
-        <p class="w-m"><span class="w-tag"><i style="background:{{ threads[p.thread].colour }}"></i>{{ threads[p.thread].label }}</span><span>{{ p.read_minutes }} min read</span><span>{{ p.n_figs }} figure{{ '' if p.n_figs == 1 else 's' }}</span>{% if p.status != 'published' %}<b style="color:#AF7100">draft</b>{% endif %}</p>
+  </header>
+
+  <div class="w-cols">
+    <nav class="w-rail" aria-label="Writing">
+      <p class="w-rail-h">Series</p>
+      <ul class="w-jump">
+        {% for g in series_groups %}<li><a href="#s-{{ g.id }}" data-jump="s-{{ g.id }}">
+          <i style="background:{{ threads[g.threads[0]].colour if g.threads else '#122323' }}"></i>
+          <span>{{ g.title }}</span><b>{{ g.posts | length }}</b></a></li>
+        {% endfor %}
+      </ul>
+      <p class="w-rail-h" id="w-filter-h">Filter by thread</p>
+      <div class="w-chips" role="group" aria-labelledby="w-filter-h">
+        <button type="button" class="w-chip" data-thread="all" aria-pressed="true">All</button>
+        {% for t in all_threads %}<button type="button" class="w-chip" data-thread="{{ t }}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg>{{ threads[t].label }}</button>
+        {% endfor %}
       </div>
-      {% if p.hero %}<a class="w-prev" href="{{ u('/blog/' ~ p.slug ~ '/') }}" aria-label="Open {{ p.title }}" tabindex="-1"><figure class="rxf" data-rxfig="{{ u('/blog/' ~ p.slug ~ '/' ~ p.hero) }}" data-rxfig-preview></figure></a>{% endif %}
-    </li>
-  {% endfor %}
-  </ol>
-  {% for s in extra_series %}
-  <section class="w-more" aria-labelledby="series-{{ s.id }}">
-    <p class="w-eyebrow"><span></span>Writing · a second series</p>
-    <h2 class="w-h2" id="series-{{ s.id }}">{{ s.title }}</h2>
-    <p class="w-lede">{{ s.lede }}</p>
-    <div class="w-stats" aria-label="This series in numbers">
-      <div><b>{{ s.posts | length }}</b><span>posts</span></div>
-      <div><b>{{ s.posts | sum(attribute='read_minutes') }}</b><span>minutes to read all</span></div>
-    </div>
-    <ul class="w-threads">
-      {% for t in s.threads %}<li><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[t].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons['thread-' ~ t] | safe }}</svg><span><b>{{ threads[t].label }}.</b> {{ threads[t].blurb }}</span></li>
-      {% endfor %}
-    </ul>
-    <ol class="w-list">
-    {% for p in s.posts %}
-      <li class="w-item">
-        <span class="w-n"><b style="color:{{ threads[p.thread].colour }}">{{ '%02d' % p.part }}</b><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg></span>
-        <div>
-          <h3><a href="{{ u('/blog/' ~ p.slug ~ '/') }}">{{ p.title }}</a></h3>
-          <p>{{ p.blurb }}</p>
-          <p class="w-m"><span class="w-tag"><i style="background:{{ threads[p.thread].colour }}"></i>{{ threads[p.thread].label }}</span><span>{{ p.read_minutes }} min read</span>{% if p.status != 'published' %}<b style="color:#AF7100">draft</b>{% endif %}</p>
+      <p class="w-count" aria-live="polite">Showing all {{ all_total }} posts</p>
+    </nav>
+
+    <div class="w-body w-filter">
+      {% for g in series_groups %}
+      <section class="w-series" id="s-{{ g.id }}" aria-labelledby="sh-{{ g.id }}" data-series="{{ g.id }}">
+        <div class="w-shead">
+          <p class="w-eyebrow"><span style="background:{{ threads[g.threads[0]].colour if g.threads else '#122323' }}"></span>Series {{ loop.index }} of {{ series_groups | length }}</p>
+          {% if loop.first %}<h2 class="w-sh" id="sh-{{ g.id }}">{{ g.title }}</h2>{% else %}<h2 class="w-sh" id="sh-{{ g.id }}">{{ g.title }}</h2>{% endif %}
+          <p class="w-slede">{{ g.lede }}</p>
+          <p class="w-smeta"><span>{{ g.posts | length }} post{{ '' if g.posts | length == 1 else 's' }}</span><span>{{ g.posts | sum(attribute='read_minutes') }} min</span>
+            {% for t in g.threads %}<span class="w-tag"><i style="background:{{ threads[t].colour }}"></i>{{ threads[t].label }}</span>{% endfor %}</p>
         </div>
-      </li>
-    {% endfor %}
-    </ol>
-  </section>
-  {% endfor %}
+        <ol class="w-list">
+        {% for p in g.posts %}
+          <li class="w-item" data-thread="{{ p.thread }}">
+            <span class="w-n"><b style="color:{{ threads[p.thread].colour }}">{{ '%02d' % p.part }}</b><svg viewBox="0 0 24 24" fill="none" stroke="{{ threads[p.thread].colour }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[p.slug] | safe }}</svg></span>
+            <div>
+              <h3><a href="{{ u('/blog/' ~ p.slug ~ '/') }}">{{ p.title }}</a></h3>
+              <p>{{ p.blurb }}</p>
+              <p class="w-m"><span class="w-tag"><i style="background:{{ threads[p.thread].colour }}"></i>{{ threads[p.thread].label }}</span><span>{{ p.read_minutes }} min read</span>{% if p.n_figs %}<span>{{ p.n_figs }} figure{{ '' if p.n_figs == 1 else 's' }}</span>{% endif %}{% if p.status != 'published' %}<b style="color:#AF7100">draft</b>{% endif %}</p>
+            </div>
+            {% if p.hero %}<a class="w-prev" href="{{ u('/blog/' ~ p.slug ~ '/') }}" aria-label="Open {{ p.title }}" tabindex="-1"><figure class="rxf" data-rxfig="{{ u('/blog/' ~ p.slug ~ '/' ~ p.hero) }}" data-rxfig-preview></figure></a>{% endif %}
+          </li>
+        {% endfor %}
+        </ol>
+      </section>
+      {% endfor %}
+      <p class="w-empty" hidden>No posts in that thread.</p>
+    </div>
+  </div>
 </main>
 {{ footer | safe }}
 </div>

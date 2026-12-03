@@ -165,3 +165,56 @@ img,svg{max-width:100%}
 .w-prev .rxf-body,.w-prev .rxf-panel{width:100%;height:100%}
 .w-prev svg{display:block;width:100%!important;height:128px!important;max-height:128px}
 @media (max-width:760px){.w-prev svg{height:118px!important}}
+
+/* ---- ribbon: the Writing dropdown (nav.js enhances it; CSS alone keeps it reachable) */
+.nv{position:relative;display:inline-flex;align-items:center;gap:2px}
+.nv-tog{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:6px}
+.nv-tog svg{width:15px;height:15px;transition:transform .16s ease}
+.nv-tog:hover{color:var(--ink);background:#12232310}
+.nv-tog:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nv-tog[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nv-pop{position:absolute;top:calc(100% + 10px);left:-10px;z-index:40;min-width:270px;padding:7px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 34px #1223231f;display:flex;flex-direction:column;gap:1px}
+.nv:not(.nv-js) .nv-pop{display:none}
+.nv:not(.nv-js):hover .nv-pop,.nv:not(.nv-js):focus-within .nv-pop{display:flex}
+.nv-pop[hidden]{display:none}
+.nv-pop a{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 11px;border-radius:8px;text-decoration:none;color:var(--ink);font:500 14px/1.3 var(--font-display)}
+.nv-pop a:hover,.nv-pop a:focus-visible{background:#0072730f;outline:none}
+.nv-pop a:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
+.nv-pop i{width:9px;height:9px;border-radius:50%;display:block}
+.nv-pop b{font:500 12px var(--font-mono);color:var(--muted)}
+.nv-all{grid-template-columns:minmax(0,1fr) auto!important;border-bottom:1px solid var(--rule);border-radius:8px 8px 0 0!important;margin-bottom:4px;padding-bottom:11px!important}
+@media (max-width:720px){.nv-pop{left:auto;right:-10px}}
+
+/* ---- writing index: full-width intro, sticky rail, one section per series */
+.w-main{display:block}
+.w-top{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start;justify-content:space-between;padding-bottom:36px;border-bottom:1px solid var(--rule)}
+.w-top-text{flex:1 1 440px;min-width:0}
+.w-top .w-hero{flex:0 1 360px;margin-top:6px}
+.w-top .w-stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px}
+.w-cols{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;padding-top:36px}
+.w-rail{flex:1 1 260px;min-width:0;position:sticky;top:24px}
+@media (max-width:980px){.w-rail{position:static}}
+.w-rail-h{margin:0 0 10px;font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.w-jump{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--rule)}
+.w-jump a{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:600 14.5px/1.3 var(--font-display)}
+.w-jump a:hover{color:var(--accent)}
+.w-jump a[aria-current="true"]{color:var(--accent)}
+.w-jump i{width:9px;height:9px;border-radius:50%;display:block}
+.w-jump b{font:500 12px var(--font-mono);color:var(--muted)}
+.w-rail .w-chips{margin-top:0}
+.w-body{flex:999 1 600px;min-width:0}
+.w-series{padding-top:4px;scroll-margin-top:20px}
+.w-series+.w-series{margin-top:56px}
+.w-series[hidden]{display:none}
+.w-shead{padding-bottom:4px}
+.w-sh{margin:10px 0 10px;font:700 clamp(26px,3.2vw,34px)/1.12 var(--font-display);letter-spacing:-.02em}
+.w-slede{margin:0 0 12px;font-size:17px;line-height:1.55;color:var(--muted);max-width:62ch}
+.w-smeta{margin:0;font:400 12.5px var(--font-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.w-series .w-list{border-bottom:1px solid var(--rule)}
+.w-series .w-item h3{margin:0 0 6px;font:700 20px/1.22 var(--font-display)}
+.w-series .w-item h3 a{color:var(--ink);text-decoration:none}
+.w-series .w-item h3 a:hover{color:var(--accent)}
+.w-empty{margin:24px 0 0;font:400 15px var(--font-mono);color:var(--muted)}
+@media (max-width:760px){.w-top .w-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.w-overview .w-ov{padding-top:36px}
+.w-ov-card{scroll-margin-top:24px}
