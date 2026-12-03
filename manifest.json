@@ -5,6 +5,7 @@
   "/about/",
   "/about/colophon/",
   "/blog/",
+  "/blog/a-bond-rooted-reaction-fingerprint/",
   "/blog/a-butina-cutoff-is-not-a-dial/",
   "/blog/a-fingerprint-rooted-at-bonds/",
   "/blog/a-gate-before-the-data/",
@@ -48,6 +49,7 @@
   "/blog/the-reverse-barrier-is-free/",
   "/blog/the-spread-ranks-errors/",
   "/blog/the-win-was-width/",
+  "/blog/two-notations-one-vector/",
   "/blog/uncertainty-blind/",
   "/blog/uniqueness-proves-nothing/",
   "/blog/what-makes-a-space-sub-additive/",
@@ -78,7 +80,7 @@
   "/projects/rgd1/",
   "/resume/"
  ],
- "built": 76,
+ "built": 78,
  "posts": [
   "same-reaction-different-numbers",
   "eight-atom-mappers",
@@ -129,7 +131,9 @@
   "the-planted-truth",
   "a-head-that-cant-pick-its-sign",
   "reading-flab-carefully",
-  "the-infrastructure-was-the-result"
+  "the-infrastructure-was-the-result",
+  "a-bond-rooted-reaction-fingerprint",
+  "two-notations-one-vector"
  ],
  "external_origins": [],
  "dev_only_rules": {
