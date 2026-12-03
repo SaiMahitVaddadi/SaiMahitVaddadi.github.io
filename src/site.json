@@ -104,6 +104,11 @@
       "title": "New molecular fingerprints",
       "lede": "Chemistry happens at bonds, so I built a Morgan fingerprint rooted at bonds instead of atoms, and a third that hashes both notations into one vector — then benchmarked them against scikit-fingerprints on eight MoleculeNet sets and all 30 MoleculeACE activity-cliff sets, with an equivalence margin fixed in advance. A negative result, carefully: the one apparent win turned out to be vector width.",
       "threads": ["molfp"]
+    },
+    "antibody-fingerprints": {
+      "title": "Antibody fingerprints, measured",
+      "lede": "A region-aware fingerprint for antibody sequences, and a label-free harness built to try to break it before any dataset was involved. The harness won: the fingerprint loses to one-hot encoding on real FLAb fitness, the zero-shot heads cannot pick their own sign, and the planted truth that made it look good was the fingerprint’s own construction.",
+      "threads": ["abfp"]
     }
   },
 
@@ -113,6 +118,7 @@
     "kinetics": {"label": "Kinetics & search", "colour": "#915B00", "blurb": "Rates, optimisers and searching reaction networks on a budget."},
     "space": {"label": "Reaction space", "colour": "#122323", "blurb": "Fingerprints, maps and splits: what 'similar reaction' means."},
     "gnn-perf": {"label": "GNN performance", "colour": "#5A3E9B", "blurb": "Caching, kernels and quantization in a message-passing network — and the ideas measurement killed."},
-    "molfp": {"label": "Molecular fingerprints", "colour": "#1C5D99", "blurb": "Rooting a fingerprint at bonds instead of atoms, and what a margin fixed in advance says about it."}
+    "molfp": {"label": "Molecular fingerprints", "colour": "#1C5D99", "blurb": "Rooting a fingerprint at bonds instead of atoms, and what a margin fixed in advance says about it."},
+    "abfp": {"label": "Antibody fingerprints", "colour": "#8A1C4B", "blurb": "Descriptors for antibody sequences, and the measurements that kept refuting them."}
   }
 }

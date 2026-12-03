@@ -48,5 +48,11 @@
  "the-win-was-width": "<rect x='3.5' y='7.5' width='6' height='9' rx='1'/><rect x='12.5' y='4.5' width='8' height='15' rx='1'/><path d='M10 12h2'/>",
  "uniqueness-proves-nothing": "<circle cx='7' cy='7' r='3'/><circle cx='17' cy='7' r='3'/><circle cx='7' cy='17' r='3'/><circle cx='15.6' cy='17' r='3'/><circle cx='18.4' cy='17' r='3'/>",
  "every-verdict-is-inconclusive": "<path d='M4 18h16'/><path d='M4 15.5v5'/><path d='M20 15.5v5'/><path d='M9 7.5a3 3 0 1 1 3 3v2'/><circle cx='12' cy='14.6' r='0.6'/>",
- "cliffs-stay-hard": "<circle cx='6' cy='15' r='2.6'/><circle cx='18' cy='6' r='2.6'/><path d='M12 3.5v17' stroke-dasharray='2 2'/><path d='M3.5 20.5h17'/>"
+ "cliffs-stay-hard": "<circle cx='6' cy='15' r='2.6'/><circle cx='18' cy='6' r='2.6'/><path d='M12 3.5v17' stroke-dasharray='2 2'/><path d='M3.5 20.5h17'/>",
+ "a-gate-before-the-data": "<path d='M4 4v16'/><path d='M20 4v16'/><path d='M4 9h4'/><path d='M16 9h4'/><path d='M4 15h4'/><path d='M16 15h4'/><circle cx='12' cy='12' r='2.5'/>",
+ "what-makes-a-space-sub-additive": "<path d='M4 19 19 5'/><path d='M19 5h-5'/><path d='M19 5v5'/><path d='M4 19 12 12' stroke-dasharray='2 2'/><circle cx='12' cy='12' r='1.2'/>",
+ "the-planted-truth": "<path d='M12 20v-7'/><path d='M12 13c0-3-2.5-4-4.5-4 0 2.5 1.5 4 4.5 4z'/><path d='M12 13c0-3 2.5-4 4.5-4 0 2.5-1.5 4-4.5 4z'/><path d='M5 20h14'/>",
+ "a-head-that-cant-pick-its-sign": "<path d='M4 12h16'/><path d='M7 6h5'/><path d='M9.5 3.5v5'/><path d='M14 18h5'/>",
+ "reading-flab-carefully": "<path d='M5 4h9l5 5v11H5z'/><path d='M14 4v5h5'/><path d='M8 13h7'/><path d='M8 16.5h4'/>",
+ "the-infrastructure-was-the-result": "<path d='M7 3v12'/><path d='M17 3v12'/><path d='M7 15c0 3 2 5 5 5s5-2 5-5'/><path d='M4.5 6h5'/><path d='M14.5 6h5'/><path d='M4.5 10h5'/><path d='M14.5 10h5'/>"
 }
