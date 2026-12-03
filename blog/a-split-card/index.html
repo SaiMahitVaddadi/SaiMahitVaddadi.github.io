@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A split card, and the audit that fills it in — Mahit Vaddadi</title>
+<meta name="description" content="Four integrity checks that should return exactly zero, a leakage ratio against the random baseline, mechanism coverage against a group-null, and three baselines that catch a split which looks hard and isn&#39;t. If the audit fails you change the split, never the model.">
+<meta name="author" content="Mahit Vaddadi">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A split card, and the audit that fills it in — Mahit Vaddadi">
+<meta property="og:description" content="Four integrity checks that should return exactly zero, a leakage ratio against the random baseline, mechanism coverage against a group-null, and three baselines that catch a split which looks hard and isn&#39;t. If the audit fails you change the split, never the model.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/blog/a-split-card/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../assets/rxfig.css">
+<script>window.RXFIG_THEME={ink:'#122323',muted:'#4D5F5F',rule:'#C5D5D5',bg:'#EEF8F8',accent:'#B33A1A'};window.RXFIG_APP="../../interactiverxn/";</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="devbar" role="note"><span>Dev build</span> · private preview, not the public site</div>
+
+<div style="background:#EEF8F8;color:#122323;font-family:'STIX Two Text',Georgia,serif">
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../index.html" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../projects/index.html" style="color: #122323; text-decoration: none">Projects</a>
+        <a href="../../papers/index.html" style="color: #122323; text-decoration: none">Papers</a>
+        <span class="nv" data-nv><a href="../index.html" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../index.html"><span>All writing</span><b>56</b></a><a href="../index.html#s-reaction-data"><i style="background:#007273"></i><span>Reaction data, honestly</span><b>30</b></a><a href="../index.html#s-chemprop-caching"><i style="background:#5A3E9B"></i><span>Caching and quantizing Chemprop</span><b>11</b></a><a href="../index.html#s-molecular-fingerprints"><i style="background:#1C5D99"></i><span>New molecular fingerprints</span><b>7</b></a><a href="../index.html#s-antibody-fingerprints"><i style="background:#8A1C4B"></i><span>Antibody fingerprints, measured</span><b>8</b></a></div></span>
+        <a href="../../resume/index.html" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/index.html" style="color: #122323; text-decoration: none">About</a>
+        <a href="../../consulting/index.html" style="color: #122323; text-decoration: none">Consulting</a>
+        <a href="../../about/colophon/index.html" style="color: #122323; text-decoration: none">Morphogen</a>
+      </div>
+    </nav>
+  </header>
+
+
+<main id="main-content" class="v3-main">
+  <article class="v3-article">
+    <p class="v3-meta"><span class="bar"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M7 9.5h4"/><path d="M7 13h4"/><path d="M7 16h2.5"/><path d="m14 12.5 1.6 1.6 3-3.4"/></svg><a href="../index.html">Reaction data, honestly</a> · 30 of 30 · Reaction space · 2026-12-03 · 7 min read</p>
+    <h1 class="v3-h1 m-rise">A split card, and the audit that fills it in</h1>
+    <p class="v3-dek">Four integrity checks that should return exactly zero, a leakage ratio against the random baseline, mechanism coverage against a group-null, and three baselines that catch a split which looks hard and isn't. If the audit fails you change the split, never the model.</p>
+    <div class="v3-body">
+<p>A split is a claim, and the previous post was about which claim each kind makes. This one is the paperwork: what you have to measure before the claim is worth anything, and what you write down so a reader can check it.</p>
+<p>The rule that makes the whole thing work: <b>if the audit finds leakage above your target, you change <i>k</i> or the cutoff. You never change the model.</b> The moment the model is adjusted in response to the audit, the audit has become part of training and the test set is spent.</p>
+<h2>Integrity: four numbers that must be zero</h2>
+<p>Not small — zero. Each is a bug if it isn't.</p>
+<ul>
+<li><b>Shared <code>reaction_id</code> across folds.</b> Non-zero means a conformer ensemble spans train and test.</li>
+<li><b>Shared undirected reaction key.</b> Non-zero means a reaction appears in one fold and its reverse in another.</li>
+<li><b>Shared scaffold key</b>, where the split claims to be a scaffold split. Non-zero means the grouping didn't hold.</li>
+<li><b>Map-invariance of the key.</b> Re-serialise a sample of reactions with shuffled atom-map integers and re-derive their keys; any key that changes means you are grouping on numbering rather than chemistry. Test this before trusting a single group count.</li>
+</ul>
+<p>The fourth is the one people skip, and it is the one that silently inflates group counts: two serialisations of the same reaction differ in their map integers, and a key that isn't invariant to relabelling will treat them as different chemistry.</p>
+<p>A related caution on the keys themselves: a Weisfeiler–Leman hash is a <em>key</em>, not a proof of isomorphism. If a group looks suspiciously large, compare a canonical form for a sample of its members rather than trusting the hash.</p>
+<h2>Leakage ratio: how close is the nearest training reaction?</h2>
+<p>Integrity checks catch exact leaks. The soft ones need a distance: for each test reaction, the similarity to its nearest training reaction, summarised as a distribution and divided by the same quantity under a random split of the same data.</p>
+<p>A ratio near 1 means the split is doing nothing, whatever it is called. This is also the check that catches the high-<i>k</i> singleton regime from the last post, where a scaffold split has quietly become a random split while keeping its name.</p>
+<p>Report the distribution, not just the median. A split can have a respectable median distance and a fat tail of near-duplicates, and that tail is where the optimistic part of the test score lives.</p>
+<h2>Coverage: is the test set chemistry or an accident?</h2>
+<p>A structural split redistributes mechanism classes whether you want it to or not. Compare the mechanism composition of each fold against a <b>group-null</b> — the distribution you would get by assigning whole groups at random — with a chi-squared test, rather than against a row-level null, which ignores that groups move as units and will flag significance everywhere.</p>
+<p>What you are looking for is a test fold that has accidentally become one mechanism. That is a legitimate experiment if you meant it, and a misleading headline number if you didn't.</p>
+<h2>Three baselines, which are cheaper than the model</h2>
+<p>Every split gets these before anything is trained:</p>
+<ul>
+<li><b>Constant</b> — predict the training mean. Sets the scale of the label's own spread.</li>
+<li><b>Mechanism mean</b> — predict each test reaction's mechanism-class mean from training. If the model barely beats this, the model is a lookup table for mechanism type.</li>
+<li><b>Nearest neighbour</b> — predict the label of the nearest training reaction. This is the leakage ratio expressed in the units of the task: a strong nearest-neighbour baseline on a split you called hard means the split isn't.</li>
+</ul>
+<p>These three catch the failure that benchmark tables are worst at showing — a split that looks hard because error went up, when error went up because the label distribution shifted rather than because the chemistry did. <a href="../which-reaction-split-is-hard/">Holding out the top 20% of the label</a> cost 2.5–3.5× while every structural split cost at most 1.7×, and only the baselines tell those two apart.</p>
+<h2>The card</h2>
+<p>One per split, published with the numbers it produced:</p>
+<table>
+<thead><tr><th>Field</th><th>Why a reader needs it</th></tr></thead>
+<tbody>
+<tr><td>Key type: CGR or per-side; directed or undirected</td><td>Per-side and CGR keys are different equivalence relations</td></tr>
+<tr><td>Depth <i>k</i>, cutoff, fingerprint</td><td>The dial settings the result depends on</td></tr>
+<tr><td>Mechanism-label convention</td><td>The three disagree on 73% of rows</td></tr>
+<tr><td>Achieved fold fractions</td><td>Oversized groups make the target unreachable; the miss is data</td></tr>
+<tr><td>Largest-group share</td><td>Says whether one class dominates the split</td></tr>
+<tr><td>The four integrity zeros</td><td>Evidence the split is what it says</td></tr>
+<tr><td>Leakage ratio vs the random baseline</td><td>Whether the split moved anything</td></tr>
+<tr><td>The three baselines</td><td>Whether a higher error means harder chemistry</td></tr>
+<tr><td>Seeds, and group-order randomisation</td><td>Largest-first assignment biases rare chemistry into test</td></tr>
+</tbody>
+</table>
+<h2>Evaluate over groups, not rows</h2>
+<p>One last thing that is easy to get wrong after doing everything else right: when you bootstrap the test error, resample <b>test groups</b>, not test rows. Rows inside a group are not independent — that was the entire premise of grouping them — so a row bootstrap reports a confidence interval that is too narrow, on a split specifically built to make rows dependent.</p>
+<p>A number is worth what its audit is worth. All of the above costs less than one training run, and unlike the training run it tells you what the next number means.</p>
+
+    </div>
+    <nav class="v3-pager" aria-label="Previous and next post">
+      <a href="../what-a-split-is-promising/index.html"><small>← 29</small><b>Six ways to split a reaction dataset, and what each one is promising</b></a>
+      
+    </nav>
+  </article>
+  <aside class="v3-aside" aria-label="The series">
+    <p class="v3-series-h">The series · 30 posts</p>
+    <ol class="v3-series">
+    <li><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M4 7h16"/><path d="M4 7l-2.5 6h5z"/><path d="M20 7l-2.5 7h5z"/></svg><a href="../same-reaction-different-numbers/index.html">Same reaction, different numbers</a></li>
+    <li><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="3" r="1"/><circle cx="19.8" cy="7.5" r="1"/><circle cx="19.8" cy="16.5" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="4.2" cy="16.5" r="1"/><circle cx="4.2" cy="7.5" r="1"/><path d="M9 12l2 2 4-4"/></svg><a href="../eight-atom-mappers/index.html">Eight atom mappers, 2,100 reactions, and the rule-based one wins</a></li>
+    <li><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/><path d="M10.6 12.2l1.2 1.3 2-2.4"/></svg><a href="../mapper-agreement-beats-confidence/index.html">Two mappers agreeing beats any single mapper&#39;s confidence</a></li>
+    <li><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="4.5" ry="6"/><path d="M12 7.5v12M9 6l-1.5-2.5M15 6l1.5-2.5M7.5 11H4M7.5 15.5H4.5M16.5 11H20M16.5 15.5h3"/></svg><a href="../the-bug-in-my-metric/index.html">The bug in my metric</a></li>
+    <li><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c0-7 5-11 12-11"/><path d="M13.5 3.5 16 6l-2.5 2.5"/><path d="M14 14l6 6M20 14l-6 6"/></svg><a href="../right-looking-maps-wrong-arrows/index.html">A right-looking map can push electrons the wrong way</a></li>
+    <li><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c4 0 5-11 9.5-11s5.5 11 9.5 11"/><path d="M2.5 19.5h19"/><circle cx="15.5" cy="13" r="1.6"/><path d="M15.5 4v4" stroke-dasharray="1.4 1.8"/></svg><a href="../ml-as-priors-not-answers/index.html">ML as priors, not answers</a></li>
+    <li><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6" transform="rotate(-30 12 12)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><a href="../experiments-for-information-conditions-for-robustness/index.html">Choose experiments for information, and conditions for robustness</a></li>
+    <li><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19"/><path d="M4 18c2-2 4-9 8-12"/><path d="M7 19c1.5-5 3-10 5-13" stroke-dasharray="1.6 2"/><path d="M20 18c-2-3-5-9-8-12"/><circle cx="12" cy="6" r="1.6"/></svg><a href="../bo-vs-slsqp-vs-de/index.html">Bayesian optimisation vs SLSQP vs differential evolution on a real mechanism</a></li>
+    <li><span class="n">09</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.6"/><circle cx="11" cy="5.5" r="1.6"/><circle cx="9.5" cy="11.5" r="1.6"/><circle cx="17" cy="16" r="1.6"/><circle cx="14" cy="19.5" r="1.6"/><path d="M7.4 7.4l2.2-1.2M7.2 9l1.4 1.5M10.9 7.1l-.6 2.8M15.6 17.2l-.6 1"/></svg><a href="../which-map-keeps-its-neighbours/index.html">Which map of reaction space keeps its neighbours?</a></li>
+    <li><span class="n">10</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg><a href="../who-owns-reaction-data/index.html">Who owns reaction data? Licences across the thermo and kinetics datasets</a></li>
+    <li><span class="n">11</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19.5l6-9 4 5 3-3.5 7 7.5z"/><circle cx="17.5" cy="6" r="2"/></svg><a href="../open-data-landscape/index.html">Bond dissociation, A-factors and selectivity: the open data landscape</a></li>
+    <li><span class="n">12</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14.5c0-3 2.5-5.5 5-5.5s4 2.5 4 5.5"/><path d="M13.5 14.5c0-2 1.6-3.8 3.5-3.8s3.5 1.8 3.5 3.8"/><path d="M2 18c1.5 0 1.5-1.2 3-1.2S6.5 18 8 18s1.5-1.2 3-1.2S12.5 18 14 18s1.5-1.2 3-1.2S18.5 18 20 18s1.5-1.2 2-1.2"/></svg><a href="../reaction-datasets-are-islands/index.html">Reaction datasets are islands</a></li>
+    <li><span class="n">13</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 8v8M15 8v8M9 12h6"/></svg><a href="../count-the-hydrogens/index.html">Count the hydrogens</a></li>
+    <li><span class="n">14</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19c3 0 4.5-10 9.5-10s6.5 10 9.5 10"/><path d="M2.5 15c3 0 4.5-10 9.5-10s6.5 10 9.5 10" stroke-dasharray="1.6 2"/><path d="M12 5v4"/></svg><a href="../barrier-trends-survive-the-level-of-theory/index.html">Barrier trends survive the level of theory; the offset doesn&#39;t</a></li>
+    <li><span class="n">15</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M6 17v-3M5 14h2M5 17h2M11 17v-6M10 11h2M10 17h2M16 17V6.5M15 6.5h2M15 17h2"/></svg><a href="../the-spread-ranks-errors/index.html">An ensemble&#39;s spread ranks its errors; it doesn&#39;t size them</a></li>
+    <li><span class="n">16</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="12" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="11" cy="18" r="1.8"/><circle cx="19" cy="12" r="1.8"/><path d="M6.1 10.8l3.4-3.4M12.6 7.2l4.8 3.8"/><path d="M6.1 13.2l3.4 3.4M12.6 16.8l4.8-3.8" stroke-dasharray="1.4 1.8"/></svg><a href="../searching-a-reaction-network-on-a-budget/index.html">Searching a reaction network on a budget</a></li>
+    <li><span class="n">17</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h7v12.5h12"/><path d="M9.5 7l3 3" /><circle cx="5.5" cy="4.5" r="1.4"/><circle cx="15.5" cy="17" r="1.4"/></svg><a href="../one-edit-away-reaction-cliffs/index.html">One edit away: reaction cliffs and what fingerprints see</a></li>
+    <li><span class="n">18</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19.5c-1.3-2-2-4.3-2-7a7 7 0 0 1 14 0"/><path d="M9.5 20.5c-1-2-1.5-4.4-1.5-8a4 4 0 0 1 8 0c0 2.5-.3 4.5-1 6.5"/><path d="M12 12.5c0 3 .3 5.7 1 8"/><path d="M18.6 15.5c.2 1.5.2 3-.2 4.5"/></svg><a href="../can-your-fingerprint-tell-reactions-apart/index.html">Can your reaction fingerprint tell two reactions apart?</a></li>
+    <li><span class="n">19</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 12l4-3"/><path d="M12 2.5v1.5M21.5 12H20M12 21.5V20M2.5 12H4M18.7 5.3l-1 1M5.3 5.3l1 1"/></svg><a href="../a-butina-cutoff-is-not-a-dial/index.html">A Butina cutoff is not a dial</a></li>
+    <li><span class="n">20</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h7"/><path d="M10 12c3 0 4-6 8.5-6"/><path d="M10 12c3 0 4 6 8.5 6"/><path d="M16.5 4l2 2-2 2M16.5 16l2 2-2 2"/></svg><a href="../which-reaction-split-is-hard/index.html">Your split is less hard than you think</a></li>
+    <li><span class="n">21</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="16" rx="1.5"/><rect x="9" y="2" width="12" height="16" rx="1.5"/><path d="M12 7h6M12 10.5h6M12 14h4"/></svg><a href="../rgd1-style-cards-for-every-dataset/index.html">RGD1-style cards for every reaction dataset</a></li>
+    <li><span class="n">22</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="1.6 2"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="1 2.6"/><path d="M12 10V2.5M13.7 13.3l6 4"/></svg><a href="../how-big-is-reaction-space/index.html">How big is reaction space? RGD-1 to RGD-3</a></li>
+    <li><span class="n">23</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M5 18V6M9 18v-7M13 18v-3.5M17 18v-2M20 18v-1"/></svg><a href="../datasets-are-a-handful-of-centres/index.html">Most reaction datasets are a handful of reaction centres</a></li>
+    <li><span class="n">24</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 17c3 0 4-10 8.5-10s5.5 10 8.5 10"/><path d="M9 4h6M12 1.5v5"/></svg><a href="../is-a-barrier-the-sum-of-its-parts/index.html">Is a barrier the sum of its parts?</a></li>
+    <li><span class="n">25</span><svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9h6M2.5 13h6"/><path d="M10 11h4m-2-2 2 2-2 2"/><circle cx="18" cy="8" r="2.6"/><circle cx="18" cy="15.5" r="2.6" stroke-dasharray="2 2"/><path d="M21.5 18.5 14.5 12.5" stroke-dasharray="2 2"/></svg><a href="../when-a-balancer-cant-balance/index.html">What a balancer does when it can&#39;t balance</a></li>
+    <li><span class="n">26</span><svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17.5h19"/><path d="M3.5 15c3.5 0 4-9 8.5-9s5 6 8.5 6"/><path d="M12 6v-4"/><path d="M5.5 15v-3.5M18.5 12v-1.5"/></svg><a href="../the-reverse-barrier-is-free/index.html">The reverse barrier is already in your data</a></li>
+    <li><span class="n">27</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/><path d="M6 9v5"/><rect x="14.5" y="4.5" width="5" height="5" rx="1"/><rect x="14.5" y="14.5" width="5" height="5" rx="1"/><path d="M17 9.5v5"/><path d="M8.5 11.5h4"/></svg><a href="../a-bond-rooted-reaction-fingerprint/index.html">Turn the reaction inside out: a bond-rooted fingerprint</a></li>
+    <li><span class="n">28</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><rect x="3" y="15" width="4" height="4" rx="1"/><path d="M7 7.5 12 11"/><path d="M7 16 12 13"/><rect x="13" y="8.5" width="7" height="7" rx="1"/></svg><a href="../two-notations-one-vector/index.html">Two notations in one vector, and who gets to pull the similarity</a></li>
+    <li><span class="n">29</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="3 2"/><circle cx="6" cy="7" r="1.8"/><circle cx="6" cy="14" r="1.8"/><circle cx="6.5" cy="19" r="1.2"/><circle cx="18" cy="8" r="1.8"/><circle cx="17.5" cy="15" r="1.2"/></svg><a href="../what-a-split-is-promising/index.html">Six ways to split a reaction dataset, and what each one is promising</a></li>
+    <li class="cur"><span class="n">30</span><svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M7 9.5h4"/><path d="M7 13h4"/><path d="M7 16h2.5"/><path d="m14 12.5 1.6 1.6 3-3.4"/></svg><b>A split card, and the audit that fills it in</b></li>
+    </ol>
+  </aside>
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../index.html" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono. Colors solved for contrast by <a href="../../about/colophon/index.html">Morphogen</a>.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../index.html">Home</a><a href="../../projects/index.html">Projects</a><a href="../../papers/index.html">Papers and talks</a><a href="../index.html">Writing</a><a href="../../resume/index.html">CV</a><a href="../../about/index.html">About</a><a href="../../consulting/index.html">Consulting</a><a href="../../about/colophon/index.html">Morphogen</a><a href="../../about/index.html#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../assets/rxfig.mjs" type="module"></script>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

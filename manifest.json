@@ -10,6 +10,8 @@
   "/blog/a-fingerprint-rooted-at-bonds/",
   "/blog/a-gate-before-the-data/",
   "/blog/a-head-that-cant-pick-its-sign/",
+  "/blog/a-sequence-morgan-is-just-kmers/",
+  "/blog/a-split-card/",
   "/blog/against-ecfp4/",
   "/blog/barrier-trends-survive-the-level-of-theory/",
   "/blog/bo-vs-slsqp-vs-de/",
@@ -43,6 +45,7 @@
   "/blog/same-reaction-different-numbers/",
   "/blog/scaffold-split/",
   "/blog/searching-a-reaction-network-on-a-budget/",
+  "/blog/shell-and-hop/",
   "/blog/the-bug-in-my-metric/",
   "/blog/the-infrastructure-was-the-result/",
   "/blog/the-planted-truth/",
@@ -52,6 +55,7 @@
   "/blog/two-notations-one-vector/",
   "/blog/uncertainty-blind/",
   "/blog/uniqueness-proves-nothing/",
+  "/blog/what-a-split-is-promising/",
   "/blog/what-makes-a-space-sub-additive/",
   "/blog/when-a-balancer-cant-balance/",
   "/blog/which-map-keeps-its-neighbours/",
@@ -80,7 +84,7 @@
   "/projects/rgd1/",
   "/resume/"
  ],
- "built": 78,
+ "built": 82,
  "posts": [
   "same-reaction-different-numbers",
   "eight-atom-mappers",
@@ -133,7 +137,11 @@
   "reading-flab-carefully",
   "the-infrastructure-was-the-result",
   "a-bond-rooted-reaction-fingerprint",
-  "two-notations-one-vector"
+  "two-notations-one-vector",
+  "what-a-split-is-promising",
+  "a-split-card",
+  "a-sequence-morgan-is-just-kmers",
+  "shell-and-hop"
  ],
  "external_origins": [],
  "dev_only_rules": {
