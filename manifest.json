@@ -14,9 +14,16 @@
   "/projects/interactiverxn/",
   "/projects/model-gateway/",
   "/projects/rgd1/",
-  "/resume/"
+  "/research/",
+  "/research/atom-maps/",
+  "/research/card-games/",
+  "/research/falling-apart/",
+  "/research/network-search/",
+  "/research/rough-guess/",
+  "/resume/",
+  "/work/"
  ],
- "built": 50,
+ "built": 57,
  "posts": [],
  "external_origins": [],
  "dev_only_rules": {},

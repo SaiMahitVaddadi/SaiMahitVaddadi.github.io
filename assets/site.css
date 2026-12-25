@@ -220,7 +220,7 @@ img,svg{max-width:100%}
 .w-ov-card{scroll-margin-top:24px}
 
 /* ---------------------------------------------------------------------------------------------------
-   Field layout. The art itself (palette, easing, reveal rules) is generated into field.css by Morphogen;
+   Field layout. The art itself (palette, easing, reveal rules) is generated into field.css by the site generator;
    this is only where the plates sit on the page. Both layers are decorative: they are aria-hidden, they
    never take pointer events, and the page reads exactly the same with the canvas missing.
    --------------------------------------------------------------------------------------------------- */

@@ -5,7 +5,6 @@
 
 ## Pages
 
-- https://saimahitvaddadi.github.io/
 - https://saimahitvaddadi.github.io/projects/
 - https://saimahitvaddadi.github.io/projects/egat/
 - https://saimahitvaddadi.github.io/projects/egat-molecules/
@@ -18,3 +17,11 @@
 - https://saimahitvaddadi.github.io/papers/
 - https://saimahitvaddadi.github.io/resume/
 - https://saimahitvaddadi.github.io/about/
+- https://saimahitvaddadi.github.io/
+- https://saimahitvaddadi.github.io/work/
+- https://saimahitvaddadi.github.io/research/
+- https://saimahitvaddadi.github.io/research/atom-maps/
+- https://saimahitvaddadi.github.io/research/network-search/
+- https://saimahitvaddadi.github.io/research/rough-guess/
+- https://saimahitvaddadi.github.io/research/falling-apart/
+- https://saimahitvaddadi.github.io/research/card-games/

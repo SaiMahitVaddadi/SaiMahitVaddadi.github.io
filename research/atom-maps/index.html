@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom maps, Mahit Vaddadi</title>
+<meta name="description" content="Which atom maps can you trust? One tool gets 73% of hard maps right. Keep only the maps two tools agree on, and it’s 86%.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/research/atom-maps/">
+<meta property="og:title" content="Atom maps, Mahit Vaddadi">
+<meta property="og:description" content="Which atom maps can you trust? One tool gets 73% of hard maps right. Keep only the maps two tools agree on, and it’s 86%.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/research/atom-maps/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/field.css">
+<link rel="stylesheet" href="../../assets/folio/folio.css">
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../../work/" style="color: #122323; text-decoration: none">Day work</a><a href="../" aria-current="page" class="fo-here" style="color: #122323; text-decoration: none">Own AI</a>
+        <a href="../../papers/" style="color: #122323; text-decoration: none">Papers</a>
+        <span class="nv" data-nv><a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../../blog/"><span>All writing</span></a><a href="../../blog/#t-data"><i style="background:#007273"></i><span>Data</span></a><a href="../../blog/#t-maps"><i style="background:#B33A1A"></i><span>Atom maps</span></a><a href="../../blog/#t-kinetics"><i style="background:#915B00"></i><span>Kinetics &amp; search</span></a><a href="../../blog/#t-space"><i style="background:#122323"></i><span>Reaction space</span></a></div></span>
+        <a href="../../resume/" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/" style="color: #122323; text-decoration: none">About</a>
+        
+        
+      </div>
+    </nav>
+  </header>
+
+<main id="main-content" class="fo">
+<section class="fo-band fo-top is-night"><div class="fo-wrap"><p class="fo-label"><a href="../">Own AI</a> / Atom maps</p><h1>Which atom maps can you trust?</h1><p class="fo-lead">One tool gets 73% of hard maps right. Keep only the maps two tools agree on, and it’s 86%.</p></div></section>
+<section class="fo-band is-night fo-proof" aria-label="The result"><div class="fo-wrap"><figure><div class="fo-shot" role="img" aria-label="Maps exactly right, percent of those kept. Six tools agree: 93.4. Two tools agree: 85.6. One tool on its own: 72.8."><div class="fo-pic fo-bars fo-big"><div class="fo-row is-ours" style="--i:0"><span class="fo-n">Six tools agree <small>33% kept</small></span><span class="fo-track"><i style="width:93.40%"></i></span><b>93.4</b></div><div class="fo-row is-ours" style="--i:1"><span class="fo-n">Two tools agree <small>71% kept</small></span><span class="fo-track"><i style="width:85.60%"></i></span><b>85.6</b></div><div class="fo-row" style="--i:2"><span class="fo-n">One tool on its own <small>all kept</small></span><span class="fo-track"><i style="width:72.80%"></i></span><b>72.8</b></div><p class="fo-unit">Maps exactly right, percent of those kept. Longer is better.</p></div></div><details><summary>The numbers</summary><table><thead><tr><th scope="col"></th><th scope="col">Maps exactly right, percent of those kept</th></tr></thead><tbody><tr><th scope="row">Six tools agree</th><td>93.4</td></tr><tr><th scope="row">Two tools agree</th><td>85.6</td></tr><tr><th scope="row">One tool on its own</th><td>72.8</td></tr></tbody></table></details></figure><div class="fo-side"><h2>What it can’t claim</h2><ul><li>Agreement costs coverage. Two tools keep 71% of the maps, six keep 33%.</li><li>Tools can agree and still be wrong. Every tool we checked missed the Claisen reaction.</li><li>These count heavy atoms. With every hydrogen counted, two tools that agree are fully right 74% of the time.</li><li>A rule-based tool that isn’t mine, AtomMap, gets 82% right with no filter.</li></ul><h2>How it was tested</h2><p>1,200 computed reaction steps from RGD1 whose true maps are known. Each tool saw them with the maps taken off.</p><p class="fo-links"><a class="fo-more" href="../../interactiverxn/benchmark.html">Read the full test</a><a class="fo-more" href="../../interactiverxn/reactions.html">See the reactions</a></p></div></div></section>
+<section class="fo-band is-night fo-next"><div class="fo-wrap"><a href="../network-search/"><span>Next</span> How much of a network do you have to check?</a></div></section>
+
+</main>
+<footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../">Home</a><a href="../../work/">Day work</a><a href="../">Own AI</a><a href="../../papers/">Papers and talks</a><a href="../../blog/">Writing</a><a href="../../resume/">CV</a><a href="../../about/">About</a><a href="../../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+
+
+<script src="../../assets/motion.js" defer></script>
+<script src="../../assets/field.js" defer></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/folio/folio.js"></script>
+</body>
+</html>
