@@ -1,4 +1,5 @@
 // Mechanism section: inferred curved arrows, what changed, and a reactant -> product morph.
+import { inferInBrowser } from './your-reaction.js';
 import { drawSide, drawArrows, arrowGeometry, sourceAtoms, loadOctet, octetReady, COLOURS, bondKey, esc, shellHalos, setDrawStyle, styleWeight, styleZoom } from './mech-render.js';
 
 const $ = (id) => document.getElementById(id);
@@ -64,9 +65,9 @@ export function pick(r) {
   draw();
 }
 
-export function showFlow(flow, label, smiles) {
+export function showFlow(flow, label, smiles, mapLabel = 'Your map') {
   // a reaction from outside the list (CSV row, custom input)
-  custom = { id: 'custom', name: label, domain: 'your reaction', note: '', gold: smiles, flow, tools: {} };
+  custom = { id: 'custom', name: label, domain: 'your reaction', note: '', gold: smiles, flow, tools: {}, mapLabel };
   cur = custom; source = 'gold'; anim.t = 0;
   renderList();
   draw();
@@ -86,7 +87,7 @@ function draw() {
   $('mx-sub').textContent = [cur.domain, cur.note].filter(Boolean).join(' — ');
   // mapper choice
   const tools = Object.entries(cur.tools || {});
-  $('mx-src').innerHTML = `<button type="button" class="chip" data-src="gold" aria-pressed="${source === 'gold'}">${cur.id === 'custom' ? 'Your map' : cur.set === 'hstudy' ? 'Hydrogens explicit (as published)' : 'Curated map'}</button>` +
+  $('mx-src').innerHTML = `<button type="button" class="chip" data-src="gold" aria-pressed="${source === 'gold'}">${cur.id === 'custom' ? esc(cur.mapLabel || 'Your map') : cur.set === 'hstudy' ? 'Hydrogens explicit (as published)' : 'Curated map'}</button>` +
     tools.map(([t, v]) => `<button type="button" class="chip" data-src="${t}" aria-pressed="${source === t}" title="${esc(v.smiles)}">${TOOL_NAMES[t] || t} <span aria-label="${v.same ? 'matches the curated map' : 'differs from the curated map'}" class="${v.same ? 'ok' : 'bad'}">${v.same ? '✓' : '✗'}</span></button>`).join('');
   $('mx-srcrow').hidden = !tools.length;
   const { flow, smiles } = current();
@@ -292,8 +293,8 @@ async function copyCdxml() {
   copy(O.toCdxml(mol, O.DEFAULT_STYLE), 'CDXML (paste into Octet-Draw or ChemDraw)');
 }
 
-// ---------------------------------------------------------------- custom input (needs the backend)
-// The backend is used only when it answers: ?api=<url>, or the same origin if it serves /api/health.
+// ---------------------------------------------------------------- custom input
+// Worked out in the browser (js/your-reaction.js) unless a local backend answers. The backend is used only when it answers: ?api=<url>, or the same origin if it serves /api/health.
 let API = null;
 export function apiBase() { return API; }
 export const apiReady = (async () => {
@@ -314,10 +315,11 @@ export const apiReady = (async () => {
 async function runCustom() {
   const smi = $('mx-smi').value.trim();
   if (!smi) return;
+  await apiReady;
   const base = apiBase();
   $('mx-cstatus').className = 'status';
   $('mx-cstatus').textContent = 'Inferring arrows…';
-  if (base === null) { $('mx-cstatus').textContent = 'This needs the InteractiveRxn backend (it maps the reaction and infers the arrows). Run it locally — see “Run it yourself” — then open this page with ?api=http://localhost:8000.'; return; }
+  if (base === null) { await inferInBrowser(smi, 'Your reaction', (t, err) => { $('mx-cstatus').className = 'status' + (err ? ' err' : ''); $('mx-cstatus').textContent = t; }); return; }
   try {
     const r = await fetch(base + '/api/mapping/electron-flow', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reaction: smi }) });
     if (!r.ok) throw new Error((await r.json()).detail || r.statusText);

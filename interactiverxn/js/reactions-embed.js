@@ -4,12 +4,21 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// The plot's extent. A handful of reactions can sit in an island far from all the rest (10 of
+// 1,600 on the default map) and squash everything else into a corner, so an island holding under
+// 1% of the points, across a gap of over 30% of the range, is left outside the first view.
 export function extentOf(rows) {
   const pts = rows.filter((r) => r.xy).map((r) => r.xy);
-  const q = (arr, f) => { const a = [...arr].sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.max(0, Math.round(f * (a.length - 1))))]; };
-  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-  const [ax, bx, ay, by] = [q(xs, 0.005), q(xs, 0.995), q(ys, 0.005), q(ys, 0.995)], px = (bx - ax) * 0.04, py = (by - ay) * 0.04;
-  return [ax - px, bx + px, ay - py, by + py];
+  const span = (k) => {
+    const v = pts.map((p) => p[k]).sort((x, y) => x - y), n = v.length, few = Math.max(1, Math.floor(0.01 * n));
+    let lo = 0, hi = n - 1; const gap = 0.3 * (v[hi] - v[lo]);
+    for (let i = 1; i <= few && i < n; i++) { if (v[i] - v[i - 1] > gap) lo = i; if (v[n - i] - v[n - 1 - i] > gap) hi = n - 1 - i; }
+    const pad = (v[hi] - v[lo]) * 0.04 || 1;
+    return [v[lo] - pad, v[hi] + pad];
+  };
+  const ext = [...span(0), ...span(1)];
+  ext.outside = pts.filter(([x, y]) => x < ext[0] || x > ext[1] || y < ext[2] || y > ext[3]).length;
+  return ext;
 }
 
 export async function initEmbed(S, redraw) {
@@ -33,7 +42,8 @@ export async function initEmbed(S, redraw) {
     const f = E.fps[fpSel.value];
     $('rx-mapscore').innerHTML = `<b>${esc(f.name)} + ${esc(E.methods[meSel.value])}</b> (${esc(f.note)}; ${esc(f.metric)} distance). `
       + `Neighbours kept: <b>${(100 * m.knn10).toFixed(0)}%</b> of each reaction’s 10 nearest neighbours in fingerprint space are also among its 10 nearest on the map. `
-      + `Trustworthiness: <b>${m.trust.toFixed(2)}</b> (1 = no reaction is placed among neighbours it does not really have).`;
+      + `Trustworthiness: <b>${m.trust.toFixed(2)}</b> (1 = no reaction is placed among neighbours it does not really have).`
+      + (S.ext.outside ? ` ${S.ext.outside} reactions sit far from the rest, outside this view: scroll to zoom out and see them.` : '');
     document.querySelectorAll('#rx-compare td[data-k]').forEach((tr) => tr.classList.toggle('sel', tr.dataset.k === key));
     redraw();
   };

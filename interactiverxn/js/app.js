@@ -1,6 +1,7 @@
 // Wires the Mechanism and Networks sections, the Draw section's automatic atom
 // mapping, and the benchmark teaser. The Draw section itself is the inline script.
 import { initMechanism, pick as pickMechanism, showFlow, apiBase } from './mechanism.js';
+import { inferInBrowser } from './your-reaction.js';
 import { initNetworks } from './networks.js';
 import { FORMATS, detect, selfiesToSmiles, parseXYZ, molblockAtoms, is3D, viewer3d } from './formats.js';
 
@@ -37,7 +38,7 @@ const strip = (s) => String(s || '').replace(/:\d+\]/g, ']');
 async function inferAndShow(smi, label, statusEl) {
   const base = apiBase();
   const say = (t, err) => { const el = statusEl || $('mx-cstatus'); el.className = 'status' + (err ? ' err' : ''); el.textContent = t; };
-  if (base === null) { say('Inferring arrows for a new reaction needs the InteractiveRxn backend, which maps the reaction first. Run it locally and open this page with ?api=http://localhost:8000.', true); $('mx-smi').value = smi; $('mechanism').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (base === null) { $('mx-smi').value = smi; $('mechanism').scrollIntoView({ behavior: 'smooth' }); await inferInBrowser(smi, label, say); return; }
   say('Mapping and inferring arrows…');
   try {
     const r = await fetch(base + '/api/mapping/electron-flow', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reaction: smi }) });
@@ -69,7 +70,8 @@ async function drawMapping(d) {
   }
   const base = apiBase();
   if (base === null) {
-    box.innerHTML = `<h3>Atom map</h3><p class="small" style="margin:0">Your reaction is drawn, but there’s no map to show yet. Mapping runs in the backend: <code>POST /api/mapping/map</code> tries every installed mapper (RXNMapper, LocalMapper, Indigo…) and only accepts a map when they agree. This static copy of the site has no backend. Run it locally (see <a href="#run">Run it yourself</a>) and open the page with <code>?api=http://localhost:8000</code> to map any reaction you type.</p>`;
+    box.innerHTML = `<h3>Atom map</h3><p class="small" style="margin-top:0">Your reaction is drawn. This page can also work out which bonds change and draw the curved arrows, right in your browser.</p><div class="row"><button type="button" class="btn" id="dmap-open">Show its curved arrows →</button></div>`;
+    $('dmap-open').onclick = () => inferAndShow(d.smiles, 'Your reaction');
     return;
   }
   box.innerHTML = '<h3>Atom map</h3><p class="status">Mapping with every installed mapper…</p>';

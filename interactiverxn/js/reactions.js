@@ -1,6 +1,6 @@
 // The reaction explorer: a UMAP map of the 2,100 gold reactions, a sortable table, and a detail
 // panel that draws the gold-mapped reaction and shows how each mapper did on it.
-import { initEmbed } from './reactions-embed.js';
+import { initEmbed, extentOf } from './reactions-embed.js';
 import { drawSide, loadOctet, setDrawStyle, octetReady, styleWeight, styleZoom, arrowGeometry, drawArrows, sourceAtoms, shellHalos, COLOURS, bondKey } from './mech-render.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,12 +19,10 @@ const S = { rows: [], tools: [], view: null, sel: null, sort: { key: 'id', dir: 
   S.tools = d.tools;
   S.rows = d.reactions.map((r) => ({ ...r, nbonds: nb(r.bf) }));
   $('rx-method').textContent = 'Map: ' + d.umap;
-  // robust extent (0.5th-99.5th percentile): a few far-out reactions would otherwise squash the rest
-  const pts = S.rows.filter((r) => r.xy).map((r) => r.xy);
-  const q = (arr, f) => { const a = [...arr].sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.max(0, Math.round(f * (a.length - 1))))]; };
-  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-  const [ax, bx, ay, by] = [q(xs, 0.005), q(xs, 0.995), q(ys, 0.005), q(ys, 0.995)], px = (bx - ax) * 0.04, py = (by - ay) * 0.04;
-  S.ext = [ax - px, bx + px, ay - py, by + py];
+  S.ext = extentOf(S.rows);
+  // a copy of the site may leave a set out (the public one has no literature rows): no box for it then
+  const have = new Set(S.rows.map((r) => r.set));
+  document.querySelectorAll('[data-set]').forEach((x) => { if (!have.has(x.dataset.set)) x.closest('label').remove(); });
   wire();
   update();
   initEmbed(S, () => { $('rx-method').textContent = ''; drawMap(); });
@@ -65,7 +63,7 @@ function colourOf(r) {
 function drawKey() {
   const c = $('rx-c').value;
   let html = '';
-  if (c === 'set') html = Object.values(SETS).map(([n, col]) => `<span><i style="background:${col}"></i>${n}</span>`).join('');
+  if (c === 'set') html = Object.entries(SETS).filter(([k]) => S.rows.some((r) => r.set === k)).map(([, v]) => v).map(([n, col]) => `<span><i style="background:${col}"></i>${n}</span>`).join('');
   else if (c === 'bf') html = [1, 2, 3, 4, 5].map((k) => `<span><i style="background:${BFC[k]}"></i>${k === 5 ? '5+' : k} bond${k > 1 ? 's' : ''}</span>`).join('');
   else html = `<span><i style="background:rgb(194,55,43)"></i>no mapper right</span><span><i style="background:rgb(112,96,60)"></i>half</span><span><i style="background:rgb(31,138,76)"></i>all mappers right</span><span>(${MEAS[m()]}; ${S.tools.length} mappers)</span>`;
   $('rx-key').innerHTML = html;
@@ -556,7 +554,7 @@ function wire() {
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
     const b = cv.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top, v = S.view || { k: 1, x: 0, y: 0 };
-    const k2 = Math.max(1, Math.min(30, v.k * Math.exp(-e.deltaY * 0.0015)));
+    const k2 = Math.max(0.2, Math.min(30, v.k * Math.exp(-e.deltaY * 0.0015)));
     S.view = { k: k2, x: px - (px - v.x) * (k2 / v.k), y: py - (py - v.y) * (k2 / v.k) };
     drawMap();
   }, { passive: false });

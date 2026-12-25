@@ -74,7 +74,7 @@
     <div class="wrap">
       <p class="eyebrow">Part 1 · Draw</p>
       <h2>Molecules and reactions, in five drawing styles</h2>
-      <p class="sub">Every example is the backend’s own output, drawn by the app’s Python RDKit renderer in each of its five templates. Served from the repo, the page also draws any SMILES you type, using RDKit.js in your browser. Each reaction is atom-mapped too. The examples show what every mapper we tested made of them. With the backend running, a reaction you type is mapped automatically and only kept when the mappers agree.</p>
+      <p class="sub">Every example is the backend’s own output, drawn by the app’s Python RDKit renderer in each of its five templates. The page also draws any SMILES you type, using RDKit.js in your browser. Each reaction is atom-mapped too. The examples show what every mapper we tested made of them. For a reaction you type, the page can work out the curved arrows too.</p>
       <div class="panel">
         <div class="row" style="justify-content:space-between">
           <div class="seg" role="group" aria-label="What to draw">
@@ -156,7 +156,7 @@
       </div>
       <div class="panel" style="margin-top:16px">
         <h3>Your own reaction</h3>
-        <p class="small" style="margin-top:0">Paste a reaction SMILES. If it has atom maps they are used as given. If not, the backend maps it first, and only uses the result when its mappers agree. Then it infers the arrows.</p>
+        <p class="small" style="margin-top:0">Paste a reaction SMILES and see which bonds change and where the electrons go. It runs in your browser: nothing you type leaves this page. Atom-map numbers are used as given; without them, atoms are matched by the fewest bond changes, which is a guess. Write every species, so both sides balance.</p>
         <div class="row"><input type="text" id="mx-smi" spellcheck="false" autocomplete="off" placeholder="[CH3:1][Br:2].[OH-:3]>>[CH3:1][OH:3].[Br-:2]  or  CBr.[OH-]>>CO.[Br-]"><button type="button" class="btn primary" id="mx-go">Infer arrows</button></div>
         <p class="status" id="mx-cstatus" aria-live="polite"></p>
       </div>
