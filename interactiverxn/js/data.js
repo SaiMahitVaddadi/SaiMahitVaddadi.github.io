@@ -17,7 +17,7 @@ const sortState = { dt: { k: 'tier', dir: 1 }, sv: { k: 'Class', dir: 1 } };
 function tiers() {
   const by = (t) => D.tiers.filter((r) => r.tier === t);
   const desc = {
-    1: 'Open licences (CC BY, MIT, GPL): upload as public repos, keep the attribution.',
+    1: 'Open licences (CC BY, MIT, GPL): free to share and reuse with attribution, on the terms of each licence.',
     2: 'No licence in the source, ShareAlike or non-commercial: public but gated, so users accept the terms; removed if the authors object.',
     3: 'No redistribution allowed (NIST Kinetics, ReSpecTh, ATcT, …): scripts only, private repos, for development.',
   };
@@ -70,7 +70,7 @@ function spaces() {
     const ok = /tested here/i.test(s.status) && !/untested/i.test(s.status);
     return `<tr><td class="mono">${esc(s.Space)}</td><td>${esc(s.model)}</td><td>${esc(s.licence)}</td><td>${ok ? '<span class="built">tested</span> — ' : '<span class="script">untested</span> — '}${esc(s.status)}</td></tr>`;
   }).join('')}</tbody>`;
-  $('sp-models').textContent = `Model repos prepared: ${D.models.join(', ')}. Spaces run on Hugging Face's free CPU tier (they sleep when idle and take seconds to a couple of minutes to wake); always-on GPU hosting is a later, funded step.`;
+  $('sp-models').textContent = `Model repos prepared: ${D.models.join(', ')}. Spaces run on Hugging Face's free CPU tier (they sleep when idle and take seconds to a couple of minutes to wake).`;
 }
 
 function survey() {

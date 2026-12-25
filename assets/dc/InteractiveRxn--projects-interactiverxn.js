@@ -41,7 +41,7 @@ class Component extends DCLogic {
     if (S.smiles !== '' && S.smiles != null) {
       const hit = Object.keys(EX).find(k => EX[k].smi === S.smiles.trim());
       if (hit) { exKey = hit; drawNote = EX[hit].note; }
-      else drawNote = 'This mockup draws the examples only. On the live site, RDKit (about 7 MB, loaded once) draws any valid SMILES in your browser and explains what’s wrong with an invalid one.';
+      else drawNote = 'This page draws the examples only. The app loads RDKit (about 7 MB, once), draws any valid SMILES in your browser and explains what’s wrong with an invalid one.';
     }
     const ex = EX[exKey] || EX.aspirin;
     if (!drawNote) drawNote = ex.note;

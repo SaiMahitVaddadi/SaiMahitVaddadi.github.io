@@ -15,7 +15,7 @@
   <text x="80" y="250" font-family="Georgia, serif" font-size="88" font-weight="300" fill="#1A1A1A" letter-spacing="-2">Mahit Vaddadi</text>
 
   <!-- Role line -->
-  <text x="80" y="308" font-family="'Courier New', monospace" font-size="18" fill="#6B6660" letter-spacing="1">AI Scientist · Eli Lilly and Company</text>
+  <text x="80" y="308" font-family="'Courier New', monospace" font-size="18" fill="#6B6660" letter-spacing="1">AI/ML Engineer at Onebridge, working with Eli Lilly</text>
 
   <!-- Divider -->
   <rect x="80" y="336" width="1040" height="1" fill="#D9D4CB"/>
@@ -31,6 +31,6 @@
   <!-- Bottom rule -->
   <rect x="80" y="530" width="1040" height="1" fill="#D9D4CB"/>
 
-  <!-- Domain TODO -->
-  <text x="80" y="568" font-family="'Courier New', monospace" font-size="14" fill="#B33A1A" letter-spacing="1">TODO: [domain]</text>
+  <!-- Domain -->
+  <text x="80" y="568" font-family="'Courier New', monospace" font-size="14" fill="#B33A1A" letter-spacing="1">saimahitvaddadi.github.io</text>
 </svg>

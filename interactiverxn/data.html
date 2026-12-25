@@ -56,11 +56,11 @@
 <main class="wrap" style="padding-top:40px;padding-bottom:40px">
   <p class="eyebrow">Data · thermochemistry, kinetics, yield, selectivity</p>
   <h1 style="font-size:clamp(30px,4vw,46px)">The reaction-data collection</h1>
-  <p class="lede" style="max-width:860px">Every dataset this site draws on, prepared as Hugging Face dataset repos: tidy Parquet, a card with the licence and citation, and the script that rebuilds it from the original files. Three tiers decide where each one can go. The table is read straight from <code>hf_datasets/README.md</code> and each folder's card, so it matches what is in the repository.</p>
+  <p class="lede" style="max-width:860px">The open-licence datasets this site draws on, prepared as Hugging Face dataset repos: tidy Parquet, a card with the licence and citation, and the script that rebuilds it from the original files.</p>
   <div class="dt-note" id="dt-note"></div>
 
   <section class="dt-sec">
-    <h2>Three tiers</h2>
+    <h2>Open licences only</h2>
     <div class="dt-tiers" id="dt-tiers"></div>
   </section>
 
@@ -68,12 +68,12 @@
     <h2>Every folder</h2>
     <div class="dt-ctl">
       <label>Search <input type="search" id="dt-q" placeholder="name, licence, what…" size="24"></label>
-      <label>Tier <select id="dt-tier"><option value="">all</option><option value="1">1 · public</option><option value="2">2 · gated</option><option value="3">3 · private dev-only</option></select></label>
+      <label style="display:none">Tier <select id="dt-tier"><option value="">all</option></select></label>
       <label>Status <select id="dt-built"><option value="">all</option><option value="built">built here</option><option value="script">script only</option></select></label>
       <span class="small" id="dt-count" style="color:var(--muted)"></span>
     </div>
     <div class="dt-wrap"><table class="dt" id="dt-table"></table></div>
-    <p class="small" style="color:var(--muted)">"Built here" means the Parquet is in the folder; "script" means the source sits on Zenodo, figshare or another host this build could not reach, so the folder holds the card and <code>convert.py</code> to run after downloading. Nothing is uploaded yet: upload commands are in <code>hf_datasets/README.md</code>.</p>
+    <p class="small" style="color:var(--muted)">"Built here" means the Parquet is in the folder; "script" means the source sits on Zenodo, figshare or another host, so the folder holds the card and <code>convert.py</code> to run after downloading. Nothing is uploaded yet.</p>
   </section>
 
   <section class="dt-sec">

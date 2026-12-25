@@ -52,7 +52,7 @@ a{color:#007273}a:hover{color:#122323}
       <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
         <a href="../" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
         <a href="../../papers/" style="color: #122323; text-decoration: none">Papers</a>
-        <a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a>
+        <span class="nv" data-nv><a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../../blog/"><span>All writing</span></a><a href="../../blog/#t-data"><i style="background:#007273"></i><span>Data</span></a><a href="../../blog/#t-maps"><i style="background:#B33A1A"></i><span>Atom maps</span></a><a href="../../blog/#t-kinetics"><i style="background:#915B00"></i><span>Kinetics &amp; search</span></a><a href="../../blog/#t-space"><i style="background:#122323"></i><span>Reaction space</span></a></div></span>
         <a href="../../resume/" style="color: #122323; text-decoration: none">CV</a>
         <a href="../../about/" style="color: #122323; text-decoration: none">About</a>
         
@@ -97,7 +97,7 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+    <div class="four" style="gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
       <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">33</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">ADMET and physicochemical endpoints predicted at once, from a SMILES string</p></div>
       <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">1</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">model instead of one per assay — correlated assays are learned together</p></div>
       <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">2</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">versions in the open: ChemLab v1 and ChemLab v2 Federated</p></div>
@@ -134,11 +134,11 @@ a{color:#007273}a:hover{color:#122323}
     </section>
 
     <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Caveat</p>
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Sources</p>
       <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What this page is missing</h2>
-        <p style="margin: 0 0 16px"><b>I was not able to read the ChemLab whitepaper itself.</b> The PDF is served from a host that refuses automated requests, so everything above is drawn from Lilly’s public product pages, its platform partners’ documentation and press coverage — not from the primary document.</p>
-        <p style="margin: 0 0 16px">So treat the specifics here as public description rather than as a technical summary. The architecture details, the endpoint list, the uncertainty method and any performance numbers live in the whitepaper, and this page should be rewritten against it rather than around it.</p>
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Where this comes from</h2>
+        <p style="margin: 0 0 16px"><b>This page is a public description, not a technical summary.</b> It draws on Lilly’s public product pages, its platform partners’ documentation and press coverage, not on the whitepaper itself.</p>
+        <p style="margin: 0 0 16px">For the architecture, the full endpoint list, the uncertainty method and the performance numbers, read the whitepaper, linked below.</p>
       </div>
     </section>
 
@@ -146,7 +146,7 @@ a{color:#007273}a:hover{color:#122323}
       <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Read it</p>
       <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
         <p style="margin: 0 0 16px"><b>Lilly TuneLab ChemLab whitepaper.</b> Eli Lilly and Company, 2026. <a href="https://e.lilly/chemlab">e.lilly/chemlab</a></p>
-        <p style="margin: 0 0 16px">ChemLab runs on <a href="https://tunelab.lilly.com/">Lilly TuneLab</a>. Its sibling for antibodies has <a href="../ablab/">its own page</a>, and that one is backed by a preprint I could read in full.</p>
+        <p style="margin: 0 0 16px">ChemLab runs on <a href="https://tunelab.lilly.com/">Lilly TuneLab</a>. Its sibling for antibodies has <a href="../ablab/">its own page</a>.</p>
       </div>
     </section>
 
@@ -176,7 +176,7 @@ a{color:#007273}a:hover{color:#122323}
       <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
         <a href="../" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
         <a href="../../papers/" style="color: #122323; text-decoration: none">Papers</a>
-        <a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a>
+        <span class="nv" data-nv><a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../../blog/"><span>All writing</span></a><a href="../../blog/#t-data"><i style="background:#007273"></i><span>Data</span></a><a href="../../blog/#t-maps"><i style="background:#B33A1A"></i><span>Atom maps</span></a><a href="../../blog/#t-kinetics"><i style="background:#915B00"></i><span>Kinetics &amp; search</span></a><a href="../../blog/#t-space"><i style="background:#122323"></i><span>Reaction space</span></a></div></span>
         <a href="../../resume/" style="color: #122323; text-decoration: none">CV</a>
         <a href="../../about/" style="color: #122323; text-decoration: none">About</a>
         
@@ -221,7 +221,7 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+    <div class="four" style="gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
       <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">33</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">ADMET and physicochemical endpoints predicted at once, from a SMILES string</p></div>
       <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">1</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">model instead of one per assay — correlated assays are learned together</p></div>
       <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">2</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">versions in the open: ChemLab v1 and ChemLab v2 Federated</p></div>
@@ -258,11 +258,11 @@ a{color:#007273}a:hover{color:#122323}
     </section>
 
     <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Caveat</p>
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Sources</p>
       <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What this page is missing</h2>
-        <p style="margin: 0 0 16px"><b>I was not able to read the ChemLab whitepaper itself.</b> The PDF is served from a host that refuses automated requests, so everything above is drawn from Lilly’s public product pages, its platform partners’ documentation and press coverage — not from the primary document.</p>
-        <p style="margin: 0 0 16px">So treat the specifics here as public description rather than as a technical summary. The architecture details, the endpoint list, the uncertainty method and any performance numbers live in the whitepaper, and this page should be rewritten against it rather than around it.</p>
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">Where this comes from</h2>
+        <p style="margin: 0 0 16px"><b>This page is a public description, not a technical summary.</b> It draws on Lilly’s public product pages, its platform partners’ documentation and press coverage, not on the whitepaper itself.</p>
+        <p style="margin: 0 0 16px">For the architecture, the full endpoint list, the uncertainty method and the performance numbers, read the whitepaper, linked below.</p>
       </div>
     </section>
 
@@ -270,7 +270,7 @@ a{color:#007273}a:hover{color:#122323}
       <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Read it</p>
       <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
         <p style="margin: 0 0 16px"><b>Lilly TuneLab ChemLab whitepaper.</b> Eli Lilly and Company, 2026. <a href="https://e.lilly/chemlab">e.lilly/chemlab</a></p>
-        <p style="margin: 0 0 16px">ChemLab runs on <a href="https://tunelab.lilly.com/">Lilly TuneLab</a>. Its sibling for antibodies has <a href="../ablab/">its own page</a>, and that one is backed by a preprint I could read in full.</p>
+        <p style="margin: 0 0 16px">ChemLab runs on <a href="https://tunelab.lilly.com/">Lilly TuneLab</a>. Its sibling for antibodies has <a href="../ablab/">its own page</a>.</p>
       </div>
     </section>
 

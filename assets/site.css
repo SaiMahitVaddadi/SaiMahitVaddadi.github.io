@@ -248,6 +248,8 @@ html{overflow-x:clip}
    right, where the pattern can be read as a pattern. */
 .fld-band::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(90deg,#0C1313 0%,#0C1313F2 34%,#0C1313B3 56%,#0C131300 78%)}
+/* on a phone the words run the full width, so the ground has to as well */
+@media (max-width:700px){.fld-band::before{background:#0C1313DB}}
 .fld-band .fld-art{position:absolute;inset:0;z-index:-1;background:var(--fld-bg)}
 .fld-band .fld-art img,.fld-band .fld-art canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fld-cap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(54px,8vw,104px) 32px;
@@ -261,3 +263,7 @@ html{overflow-x:clip}
 .fld-ambient canvas,.fld-band canvas{opacity:0;transition:opacity .9s ease}
 .fld-ambient canvas[data-state=live],.fld-band canvas[data-state=live]{opacity:1}
 @media (prefers-reduced-motion:reduce){.fld-ambient canvas,.fld-band canvas{display:none}}
+
+/* four facts in a row: four across or two by two, never three and one */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
