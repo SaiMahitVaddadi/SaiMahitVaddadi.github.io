@@ -15,10 +15,10 @@
 }
 /* Reveals are scoped to html[data-motion], which only motion.js sets: with no JS, or under reduced motion,
    every section is simply visible. Transform only, so nothing reflows. */
-html[data-motion] [data-reveal] { opacity: 0; transform: translateY(16px); will-change: opacity, transform }
+html[data-motion] [data-reveal] { transform: translateY(16px); will-change: transform }
 html[data-motion] [data-reveal][data-revealed] {
-  opacity: 1; transform: none; will-change: auto;
-  transition: opacity var(--fld-dur) var(--fld-ease), transform var(--fld-dur) var(--fld-ease);
+  transform: none; will-change: auto;
+  transition: transform var(--fld-dur) var(--fld-ease);
   transition-delay: calc(var(--i, 0) * 60ms);
 }
-@media (prefers-reduced-motion: reduce) { html[data-motion] [data-reveal] { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { html[data-motion] [data-reveal] { transform: none } }

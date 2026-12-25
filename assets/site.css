@@ -225,6 +225,8 @@ img,svg{max-width:100%}
    never take pointer events, and the page reads exactly the same with the canvas missing.
    --------------------------------------------------------------------------------------------------- */
 main{position:relative}
+/* the ambient plate starts 56px above <main>, so without this it paints over the menu */
+header{position:relative;z-index:2}
 main > *{position:relative;z-index:1}
 
 /* Ambient hero field: a full-bleed backdrop behind the top of the page, faded out before the text column
