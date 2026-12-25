@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-reveal-scope="main &gt; *:not(.fld-ambient)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemLab — Mahit Vaddadi</title>
+<meta name="description" content="Lilly TuneLab&#39;s multi-task small-molecule model: 33 ADMET and physicochemical endpoints from a SMILES string, each with a calibrated uncertainty. Client work at Eli Lilly; I advised.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/projects/chemlab/">
+<meta property="og:title" content="ChemLab — Mahit Vaddadi">
+<meta property="og:description" content="Lilly TuneLab&#39;s multi-task small-molecule model: 33 ADMET and physicochemical endpoints from a SMILES string, each with a calibrated uncertainty. Client work at Eli Lilly; I advised.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/projects/chemlab/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/field.css">
+<style>
+body{background:#EEF8F8}
+a{color:#007273}a:hover{color:#122323}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mSpinR{to{transform:rotate(-360deg)}}
+@keyframes mDash{to{stroke-dashoffset:-48}}
+@keyframes mDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes mBreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-spin{transform-box:view-box;transform-origin:center;animation:mSpin 90s linear infinite}
+.m-spin-fast{transform-box:view-box;transform-origin:center;animation:mSpin 40s linear infinite}
+.m-spinr{transform-box:view-box;transform-origin:center;animation:mSpinR 60s linear infinite}
+.m-flow{stroke-dasharray:14 10;animation:mDash 2.4s linear infinite}
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mDraw 7s ease-in-out infinite alternate}
+.m-bob{transform-box:fill-box;transform-origin:center;animation:mBob 5s ease-in-out infinite}
+.m-pulse{animation:mPulse 2.2s ease-in-out infinite}
+.m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
+.m-rise{animation:mRise .9s ease-out both}
+@media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<div id="main-content"></div>
+
+<div id="dc-root" data-props='{}'><!--dc:pre--><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"></path></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="../../papers/" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../../resume/" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/" style="color: #122323; text-decoration: none">About</a>
+        
+        
+      </div>
+    </nav>
+  </header>
+
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-morphogen-art="orbital:20261221"></canvas></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+      <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="A molecule feeding a shared trunk that fans out into many property heads, each with an uncertainty bar" style="flex: 0 0 auto">
+        <rect x="0" y="0" width="240" height="240" rx="14" fill="#FFFFFF" stroke="#C5D5D5"></rect>
+        <g fill="none" stroke="#122323" stroke-width="3" stroke-linecap="round">
+          <path d="M42 96 60 78 84 88 88 114 66 128z"></path>
+          <circle cx="42" cy="96" r="5" fill="#007273" stroke="none"></circle>
+          <circle cx="88" cy="114" r="5" fill="#007273" stroke="none"></circle>
+          <path d="M88 114h22"></path>
+        </g>
+        <rect x="110" y="92" width="30" height="46" rx="5" fill="#122323"></rect>
+        <text x="125" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#EEF8F8">trunk</text>
+        <g stroke="#4D5F5F" stroke-width="2" fill="none">
+          <path d="M140 104 170 62"></path><path d="M140 112 170 96"></path><path d="M140 120 170 130"></path><path d="M140 128 170 164"></path>
+        </g>
+        <g>
+          <rect x="170" y="54" width="44" height="7" rx="3.5" fill="#DFEDED"></rect><rect x="170" y="54" width="30" height="7" rx="3.5" fill="#007273" class="m-pulse"></rect>
+          <rect x="170" y="88" width="44" height="7" rx="3.5" fill="#DFEDED"></rect><rect x="170" y="88" width="18" height="7" rx="3.5" fill="#007273" class="m-pulse" style="animation-delay:.4s"></rect>
+          <rect x="170" y="122" width="44" height="7" rx="3.5" fill="#DFEDED"></rect><rect x="170" y="122" width="38" height="7" rx="3.5" fill="#007273" class="m-pulse" style="animation-delay:.8s"></rect>
+          <rect x="170" y="156" width="44" height="7" rx="3.5" fill="#DFEDED"></rect><rect x="170" y="156" width="10" height="7" rx="3.5" fill="#F6B84D" class="m-pulse" style="animation-delay:1.2s"></rect>
+        </g>
+        <text x="120" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">SMILES in · many endpoints out</text>
+        <text x="120" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">each with its own confidence</text>
+      </svg>
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Client work · Eli Lilly</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">ChemLab</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">The small-molecule half of the same idea as AbLab: one multi-task model that predicts ADMET and physicochemical endpoints from a SMILES string, with a calibrated uncertainty beside every number.</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Multi-task · ADMET · federated · deployed on Lilly TuneLab</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="https://e.lilly/chemlab" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">ChemLab whitepaper</a>
+          <a href="../" style="font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px">All projects</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">33</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">ADMET and physicochemical endpoints predicted at once, from a SMILES string</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">1</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">model instead of one per assay — correlated assays are learned together</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">2</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">versions in the open: ChemLab v1 and ChemLab v2 Federated</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">3</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">whitepapers released alongside it, on construction, attribution and uncertainty</p></div>
+    </div>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>My part</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">I advised; the work is the team’s</h2>
+        <p style="margin: 0 0 16px"><b>I advised on this project and nothing more.</b> ChemLab is built and run by the Lilly TuneLab team, and none of the modelling, data or evaluation behind it is mine.</p>
+        <p style="margin: 0 0 16px">This is client work, so this page is deliberately thin: everything below comes from what Lilly and its platform partners have published publicly about ChemLab. There are no internal numbers, no unreleased results, and nothing from inside the programme.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The idea</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">One model across correlated assays</h2>
+        <p style="margin: 0 0 16px">A discovery team cares about a long list of small-molecule properties at once — solubility, lipophilicity, permeability, protein binding, metabolic stability, transporter activity and the safety-related liabilities. The usual approach is one model per assay, which throws away the fact that those assays are correlated and leaves the sparsely measured endpoints with almost nothing to learn from.</p>
+        <p style="margin: 0 0 16px">ChemLab instead predicts the whole panel simultaneously from a molecule’s SMILES string, learning across the correlated assays rather than training a separate model for each. Lilly describes the first version as predicting 33 ADMET endpoints with a Chemprop message-passing neural network; the platform’s integration partners list the same panel in operational terms — solubility, permeability, microsomal stability and clearance, hERG binding and other toxicity signals.</p>
+        <p style="margin: 0 0 16px">The shape is the same as <a href="../ablab/">AbLab</a>’s, and for the same reason: a shared representation underneath, per-assay heads on top, so partner data can be joined without forcing everyone’s assays into one harmonised column. ChemLab v2 Federated is the version trained on partner contributions, while the original single-task models stay available.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Uncertainty</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">A range beside the score</h2>
+        <p style="margin: 0 0 16px">The part worth drawing attention to is that every prediction carries a calibrated uncertainty estimate, so a scientist can see where the model is confident and where it is extrapolating.</p>
+        <p style="margin: 0 0 16px">That matters most exactly where these models are most useful and least reliable: novel chemistry, where internal data coverage is thin. A point estimate with no applicability domain invites a team to trust a number that the training set never supported; an interval lets low-confidence predictions on out-of-domain chemistry be handled differently from confident ones, and tells you where to spend an experiment.</p>
+        <p style="margin: 0 0 16px">Three whitepapers were released alongside the model, covering how it was built and tested, how it shows what influenced a prediction, and how uncertainty is estimated across ChemLab and the antibody models.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Caveat</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What this page is missing</h2>
+        <p style="margin: 0 0 16px"><b>I was not able to read the ChemLab whitepaper itself.</b> The PDF is served from a host that refuses automated requests, so everything above is drawn from Lilly’s public product pages, its platform partners’ documentation and press coverage — not from the primary document.</p>
+        <p style="margin: 0 0 16px">So treat the specifics here as public description rather than as a technical summary. The architecture details, the endpoint list, the uncertainty method and any performance numbers live in the whitepaper, and this page should be rewritten against it rather than around it.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Read it</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <p style="margin: 0 0 16px"><b>Lilly TuneLab ChemLab whitepaper.</b> Eli Lilly and Company, 2026. <a href="https://e.lilly/chemlab">e.lilly/chemlab</a></p>
+        <p style="margin: 0 0 16px">ChemLab runs on <a href="https://tunelab.lilly.com/">Lilly TuneLab</a>. Its sibling for antibodies has <a href="../ablab/">its own page</a>, and that one is backed by a preprint I could read in full.</p>
+      </div>
+    </section>
+
+    <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
+  <aside class="fld-band" data-reveal=""><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-morphogen-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |ψ|²; this band is two coherent sources added. Morphogen solves the parameters and the browser redraws them while you read.</b></p></aside></main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../">Home</a><a href="../">Projects</a><a href="../../papers/">Papers and talks</a><a href="../../blog/">Writing</a><a href="../../resume/">CV</a><a href="../../about/">About</a><a href="../../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div><!--/dc:pre--></div>
+<template id="dc-tpl"><div style="background: #EEF8F8; color: #122323; font-family: 'STIX Two Text', Georgia, serif">
+  <header style="border-bottom: 1px solid #C5D5D5">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
+      <a href="../../" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"/></svg>Mahit Vaddadi</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <a href="../" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Projects</a>
+        <a href="../../papers/" style="color: #122323; text-decoration: none">Papers</a>
+        <a href="../../blog/" style="color: #122323; text-decoration: none">Writing</a>
+        <a href="../../resume/" style="color: #122323; text-decoration: none">CV</a>
+        <a href="../../about/" style="color: #122323; text-decoration: none">About</a>
+        
+        
+      </div>
+    </nav>
+  </header>
+
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-morphogen-art="orbital:20261221"></canvas></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+      <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="A molecule feeding a shared trunk that fans out into many property heads, each with an uncertainty bar" style="flex: 0 0 auto">
+        <rect x="0" y="0" width="240" height="240" rx="14" fill="#FFFFFF" stroke="#C5D5D5"/>
+        <g fill="none" stroke="#122323" stroke-width="3" stroke-linecap="round">
+          <path d="M42 96 60 78 84 88 88 114 66 128z"/>
+          <circle cx="42" cy="96" r="5" fill="#007273" stroke="none"/>
+          <circle cx="88" cy="114" r="5" fill="#007273" stroke="none"/>
+          <path d="M88 114h22"/>
+        </g>
+        <rect x="110" y="92" width="30" height="46" rx="5" fill="#122323"/>
+        <text x="125" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#EEF8F8">trunk</text>
+        <g stroke="#4D5F5F" stroke-width="2" fill="none">
+          <path d="M140 104 170 62"/><path d="M140 112 170 96"/><path d="M140 120 170 130"/><path d="M140 128 170 164"/>
+        </g>
+        <g>
+          <rect x="170" y="54" width="44" height="7" rx="3.5" fill="#DFEDED"/><rect x="170" y="54" width="30" height="7" rx="3.5" fill="#007273" class="m-pulse"/>
+          <rect x="170" y="88" width="44" height="7" rx="3.5" fill="#DFEDED"/><rect x="170" y="88" width="18" height="7" rx="3.5" fill="#007273" class="m-pulse" style="animation-delay:.4s"/>
+          <rect x="170" y="122" width="44" height="7" rx="3.5" fill="#DFEDED"/><rect x="170" y="122" width="38" height="7" rx="3.5" fill="#007273" class="m-pulse" style="animation-delay:.8s"/>
+          <rect x="170" y="156" width="44" height="7" rx="3.5" fill="#DFEDED"/><rect x="170" y="156" width="10" height="7" rx="3.5" fill="#F6B84D" class="m-pulse" style="animation-delay:1.2s"/>
+        </g>
+        <text x="120" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">SMILES in · many endpoints out</text>
+        <text x="120" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4D5F5F">each with its own confidence</text>
+      </svg>
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+        <p style="margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Client work · Eli Lilly</p>
+        <h1 class="m-rise" style="margin: 8px 0 14px; font: 780 clamp(40px, 5.6vw, 68px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">ChemLab</h1>
+        <p style="margin: 0 0 14px; font-size: 20px; line-height: 1.5">The small-molecule half of the same idea as AbLab: one multi-task model that predicts ADMET and physicochemical endpoints from a SMILES string, with a calibrated uncertainty beside every number.</p>
+        <p style="margin: 0 0 20px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">Multi-task · ADMET · federated · deployed on Lilly TuneLab</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="https://e.lilly/chemlab" style="font: 600 15px 'Bricolage Grotesque', sans-serif; background: #122323; color: #EEF8F8; text-decoration: none; border-radius: 999px; padding: 12px 20px">ChemLab whitepaper</a>
+          <a href="../" style="font: 600 15px 'Bricolage Grotesque', sans-serif; border: 1px solid #122323; color: #122323; text-decoration: none; border-radius: 999px; padding: 11px 19px">All projects</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 64px; border-top: 1px solid #C5D5D5; border-bottom: 1px solid #C5D5D5; padding: 24px 0">
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">33</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">ADMET and physicochemical endpoints predicted at once, from a SMILES string</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">1</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">model instead of one per assay — correlated assays are learned together</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">2</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">versions in the open: ChemLab v1 and ChemLab v2 Federated</p></div>
+      <div><p style="margin: 0; font: 760 40px/1 'Bricolage Grotesque', sans-serif">3</p><p style="margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #4D5F5F">whitepapers released alongside it, on construction, attribution and uncertainty</p></div>
+    </div>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>My part</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">I advised; the work is the team’s</h2>
+        <p style="margin: 0 0 16px"><b>I advised on this project and nothing more.</b> ChemLab is built and run by the Lilly TuneLab team, and none of the modelling, data or evaluation behind it is mine.</p>
+        <p style="margin: 0 0 16px">This is client work, so this page is deliberately thin: everything below comes from what Lilly and its platform partners have published publicly about ChemLab. There are no internal numbers, no unreleased results, and nothing from inside the programme.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>The idea</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">One model across correlated assays</h2>
+        <p style="margin: 0 0 16px">A discovery team cares about a long list of small-molecule properties at once — solubility, lipophilicity, permeability, protein binding, metabolic stability, transporter activity and the safety-related liabilities. The usual approach is one model per assay, which throws away the fact that those assays are correlated and leaves the sparsely measured endpoints with almost nothing to learn from.</p>
+        <p style="margin: 0 0 16px">ChemLab instead predicts the whole panel simultaneously from a molecule’s SMILES string, learning across the correlated assays rather than training a separate model for each. Lilly describes the first version as predicting 33 ADMET endpoints with a Chemprop message-passing neural network; the platform’s integration partners list the same panel in operational terms — solubility, permeability, microsomal stability and clearance, hERG binding and other toxicity signals.</p>
+        <p style="margin: 0 0 16px">The shape is the same as <a href="../ablab/">AbLab</a>’s, and for the same reason: a shared representation underneath, per-assay heads on top, so partner data can be joined without forcing everyone’s assays into one harmonised column. ChemLab v2 Federated is the version trained on partner contributions, while the original single-task models stay available.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Uncertainty</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">A range beside the score</h2>
+        <p style="margin: 0 0 16px">The part worth drawing attention to is that every prediction carries a calibrated uncertainty estimate, so a scientist can see where the model is confident and where it is extrapolating.</p>
+        <p style="margin: 0 0 16px">That matters most exactly where these models are most useful and least reliable: novel chemistry, where internal data coverage is thin. A point estimate with no applicability domain invites a team to trust a number that the training set never supported; an interval lets low-confidence predictions on out-of-domain chemistry be handled differently from confident ones, and tells you where to spend an experiment.</p>
+        <p style="margin: 0 0 16px">Three whitepapers were released alongside the model, covering how it was built and tested, how it shows what influenced a prediction, and how uncertainty is estimated across ChemLab and the antibody models.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Caveat</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What this page is missing</h2>
+        <p style="margin: 0 0 16px"><b>I was not able to read the ChemLab whitepaper itself.</b> The PDF is served from a host that refuses automated requests, so everything above is drawn from Lilly’s public product pages, its platform partners’ documentation and press coverage — not from the primary document.</p>
+        <p style="margin: 0 0 16px">So treat the specifics here as public description rather than as a technical summary. The architecture details, the endpoint list, the uncertainty method and any performance numbers live in the whitepaper, and this page should be rewritten against it rather than around it.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
+      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Read it</p>
+      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
+        <p style="margin: 0 0 16px"><b>Lilly TuneLab ChemLab whitepaper.</b> Eli Lilly and Company, 2026. <a href="https://e.lilly/chemlab">e.lilly/chemlab</a></p>
+        <p style="margin: 0 0 16px">ChemLab runs on <a href="https://tunelab.lilly.com/">Lilly TuneLab</a>. Its sibling for antibodies has <a href="../ablab/">its own page</a>, and that one is backed by a preprint I could read in full.</p>
+      </div>
+    </section>
+
+    <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
+  <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-morphogen-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. Morphogen solves the parameters and the browser redraws them while you read.</b></p></aside></main>
+
+  <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+      <div style="max-width: 360px">
+        <a href="../../" style="font: 700 20px 'Bricolage Grotesque', sans-serif; color: #122323; text-decoration: none">Mahit Vaddadi</a>
+        <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4D5F5F">Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; align-content: flex-start">
+        <a href="../../">Home</a><a href="../">Projects</a><a href="../../papers/">Papers and talks</a><a href="../../blog/">Writing</a><a href="../../resume/">CV</a><a href="../../about/">About</a><a href="../../about/#contact">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px 'IBM Plex Mono', monospace; color: #4D5F5F">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+</div></template>
+
+<script src="../../assets/motion.js" defer></script>
+<script src="../../assets/field.js" defer></script>
+<script src="../../assets/dc.js"></script>
+<script src="../../assets/dc/ChemLab--projects-chemlab.js"></script>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

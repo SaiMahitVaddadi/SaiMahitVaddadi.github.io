@@ -1,0 +1,20 @@
+# Mahit Vaddadi
+
+> AI/ML engineer and computational chemist: reaction data, molecular ML, and the tooling around them.
+
+
+## Pages
+
+- https://saimahitvaddadi.github.io/
+- https://saimahitvaddadi.github.io/projects/
+- https://saimahitvaddadi.github.io/projects/egat/
+- https://saimahitvaddadi.github.io/projects/egat-molecules/
+- https://saimahitvaddadi.github.io/projects/egat-open-shell/
+- https://saimahitvaddadi.github.io/projects/rgd1/
+- https://saimahitvaddadi.github.io/projects/ablab/
+- https://saimahitvaddadi.github.io/projects/chemlab/
+- https://saimahitvaddadi.github.io/projects/model-gateway/
+- https://saimahitvaddadi.github.io/projects/interactiverxn/
+- https://saimahitvaddadi.github.io/papers/
+- https://saimahitvaddadi.github.io/resume/
+- https://saimahitvaddadi.github.io/about/

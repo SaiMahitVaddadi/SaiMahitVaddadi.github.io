@@ -1,0 +1,24 @@
+{
+ "target": "prod",
+ "routes": [
+  "/",
+  "/about/",
+  "/blog/",
+  "/papers/",
+  "/projects/",
+  "/projects/ablab/",
+  "/projects/chemlab/",
+  "/projects/egat-molecules/",
+  "/projects/egat-open-shell/",
+  "/projects/egat/",
+  "/projects/interactiverxn/",
+  "/projects/model-gateway/",
+  "/projects/rgd1/",
+  "/resume/"
+ ],
+ "built": 53,
+ "posts": [],
+ "external_origins": [],
+ "dev_only_rules": {},
+ "file_style_links": false
+}
