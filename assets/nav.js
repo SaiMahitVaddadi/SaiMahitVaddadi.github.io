@@ -32,3 +32,20 @@
     });
   });
 })();
+
+// The Menu button on a phone. It listens on the document, because some pages draw their header after this runs.
+(function () {
+  var set = function (nav, open) {
+    nav.setAttribute('data-mn', open ? 'open' : '');
+    nav.querySelector('.mn').setAttribute('aria-expanded', String(open));
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.mn'), open = document.querySelector('nav[data-mn="open"]');
+    if (b) { e.preventDefault(); set(b.closest('nav'), !open); }
+    else if (open && !open.contains(e.target)) set(open, false);
+  });
+  document.addEventListener('keydown', function (e) {
+    var open = e.key === 'Escape' && document.querySelector('nav[data-mn="open"]');
+    if (open) { set(open, false); open.querySelector('.mn').focus(); }
+  });
+})();
